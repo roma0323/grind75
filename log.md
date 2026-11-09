@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-10 | 1 | Two Sum | Array / Hash | 2 | ? | ? | AC | | 2026-11-14 |
 | 2026-11-09 | 1 | Two Sum | Array / Hash | 1 | ? | H | Fail→AC | syntax, index-vs-value | 2026-11-11 |
 
 - **Hint**: N = none · H = hint · S = read solution
