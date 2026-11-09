@@ -10,9 +10,12 @@ Problems are grouped by data structure / topic, one folder each at the repo root
 grind75/
 ├── README.md
 ├── log.md                 ← practice log
-└── hashmap/
-    ├── README.md          ← what the data structure is, when to use it, problem list
-    └── 0001-two-sum.py
+├── hashmap/
+│   ├── README.md          ← what the data structure is, when to use it, problem list
+│   └── 0001-two-sum.py
+└── stack/
+    ├── README.md
+    └── 0020-valid-parentheses.py
 ```
 
 Each problem `.py` file starts with the LeetCode problem + editorial links and holds two approaches, added at different times:

@@ -1,0 +1,44 @@
+# Stack（Python `list`）
+
+## 這是什麼
+
+**後進先出（LIFO, Last In First Out）**：像一疊盤子，最後放上去的最先拿走。只能從「頂端」放和拿。
+
+Python 直接用 `list` 當 stack，把尾端當頂端：
+
+```python
+stack = []
+stack.append("(")     # push：放到頂端
+stack[-1]             # peek：看頂端，不拿走
+stack.pop()           # pop：拿走頂端並回傳
+not stack             # 是否為空 → True / False
+```
+
+## 複雜度
+
+| 操作 | 複雜度 |
+|---|---|
+| push（`append`） | O(1) |
+| pop（`pop()`） | O(1) |
+| peek（`[-1]`） | O(1) |
+| 空間 | O(n) |
+
+> 只能從尾端操作。`pop(0)` / `insert(0, x)` 是 O(n)，那是 queue 的需求 → 用 `collections.deque`。
+
+## 什麼時候想到它
+
+- **配對 / 巢狀結構**：括號、HTML tag — 最近打開的要最先關掉
+- **「最近的那一個」**：處理新元素時，只需要跟最近還沒處理完的元素比
+- **撤銷 / 回溯**：undo、DFS 的迭代寫法
+- **Monotonic stack**：找「下一個更大 / 更小的元素」（之後的題目會遇到）
+
+## 常見陷阱
+
+- 空 stack 直接 `pop()` 或 `[-1]` → `IndexError`；先檢查 `if stack`
+- 迴圈結束後忘了檢查 stack 是否為空（例：`"(("` 沒有錯誤的 close，但仍然無效）
+
+## 題目
+
+| # | Problem | Difficulty | File |
+|---|---|---|---|
+| 20 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | Easy | [0020-valid-parentheses.py](0020-valid-parentheses.py) |
