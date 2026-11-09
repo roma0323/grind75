@@ -1,5 +1,7 @@
 """
 #1 Two Sum · Easy · Array / Hash
+Problem: https://leetcode.com/problems/two-sum/
+Editorial: https://leetcode.com/problems/two-sum/editorial/
 
 Approach 1 — Brute force
   Try 1 · 2026-11-09 · Accepted (after 1 runtime error)
