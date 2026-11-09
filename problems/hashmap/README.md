@@ -1,0 +1,57 @@
+# Hashmap（Python `dict`）
+
+## 這是什麼
+
+存「key → value」配對的資料結構。用 key 算出一個 hash 值，直接跳到存放位置，所以查找、新增、刪除**平均都是 O(1)**。
+
+```python
+seen = {}             # 空 dict
+seen[2] = 0           # 新增 / 更新：key 2 → value 0
+seen[2]               # 取值 → 0（key 不存在會 KeyError）
+seen.get(5, -1)       # 安全取值，不存在回傳 -1
+2 in seen             # 查 key 在不在 → True，O(1)
+del seen[2]           # 刪除
+for k, v in seen.items(): ...
+```
+
+## 複雜度
+
+| 操作 | dict | list |
+|---|---|---|
+| `x in ...` | O(1) | O(n) |
+| 用 key / index 取值 | O(1) | O(1)（index） |
+| 新增 | O(1) | O(1)（append） |
+| 空間 | O(n) | O(n) |
+
+> dict 的 O(1) 是**平均**；hash 碰撞極端時最壞 O(n)。面試講 "average O(1)" 比較精確。
+
+## 什麼時候想到它
+
+- 要快速回答「**之前看過 X 嗎？**」→ 存看過的東西（例：Two Sum 找 complement）
+- 要**計數**（每個元素出現幾次）
+- 要**分組**（同一個特徵的東西放一起）
+- 暴力解的瓶頸是「內層迴圈在找東西」→ 換成 dict 查，O(n²) 降成 O(n)
+
+核心取捨：**用空間換時間**。
+
+## 常用工具
+
+```python
+from collections import Counter, defaultdict
+
+Counter("aab")              # {'a': 2, 'b': 1}，計數
+groups = defaultdict(list)  # 不存在的 key 自動給 []
+groups["x"].append(1)       # 不會 KeyError
+```
+
+## 常見陷阱
+
+- key 不存在直接 `d[k]` → `KeyError`；用 `in`、`.get()` 或 `defaultdict`
+- key 必須 hashable：`int`、`str`、`tuple` 可以；`list`、`dict` 不行（要轉成 `tuple`）
+- 「先查再存」還是「先存再查」順序會影響答案（Two Sum：要先查，否則會配到自己）
+
+## 題目
+
+| # | Problem | Difficulty | File |
+|---|---|---|---|
+| 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | [0001-two-sum.py](0001-two-sum.py) |

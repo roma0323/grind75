@@ -4,7 +4,16 @@ tsing
 
 ## File convention
 
-Each `problems/*.py` file holds two approaches, added at different times:
+Problems are grouped by data structure / topic:
+
+```
+problems/
+└── hashmap/
+    ├── README.md          ← what the data structure is, when to use it, problem list
+    └── 0001-two-sum.py
+```
+
+Each problem `.py` file starts with the LeetCode problem + editorial links and holds two approaches, added at different times:
 
 1. **Brute force** — written first
 2. **Better solution** — added in a later try
