@@ -4,10 +4,12 @@ tsing
 
 ## File convention
 
-Problems are grouped by data structure / topic:
+Problems are grouped by data structure / topic, one folder each at the repo root:
 
 ```
-problems/
+grind75/
+├── README.md
+├── log.md                 ← practice log
 └── hashmap/
     ├── README.md          ← what the data structure is, when to use it, problem list
     └── 0001-two-sum.py
