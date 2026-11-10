@@ -35,7 +35,7 @@ class Solution:
     def maxProfit(self, prices: List[int]) -> int:
         min_price = prices[0]  # lowest price seen so far
         best = 0
-        for price in prices[1:]:
+        for price in prices:  # day 0 gives profit 0, harmless; avoids prices[1:] copy (O(n) space)
             best = max(best, price - min_price)  # sell today
             min_price = min(min_price, price)    # update after selling
         return best
