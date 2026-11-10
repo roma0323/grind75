@@ -32,13 +32,13 @@ class ListNode:
 class Solution:
     def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:
         nodes = []
-        for head in (list1, list2):
+        for head in (list1, list2):  # 外層跑兩次：第一次 head = list1，第二次 head = list2，同一段走訪不用寫兩遍
             while head:
-                nodes.append(head)
+                nodes.append(head)  # 放 node 本身，不是 head.val：題目要求用原本的 node 接起來
                 head = head.next
         if not nodes:
             return None
-        nodes.sort(key=lambda node: node.val)
+        nodes.sort(key=lambda node: node.val)  # lambda = 沒名字的短函式，等於 def f(node): return node.val；sort 用它的回傳值比大小
         for i in range(len(nodes) - 1):
             nodes[i].next = nodes[i + 1]
         nodes[-1].next = None  # old next pointer may still point somewhere
