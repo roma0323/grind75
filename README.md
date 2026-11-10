@@ -19,9 +19,12 @@ grind75/
 ├── linked-list/
 │   ├── README.md
 │   └── 0021-merge-two-sorted-lists.py
-└── stack/
+├── stack/
+│   ├── README.md
+│   └── 0020-valid-parentheses.py
+└── two-pointers/
     ├── README.md
-    └── 0020-valid-parentheses.py
+    └── 0125-valid-palindrome.py
 ```
 
 Each problem `.py` file starts with the LeetCode problem + editorial links and holds two approaches, added at different times:
