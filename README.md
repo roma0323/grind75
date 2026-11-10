@@ -10,6 +10,9 @@ Problems are grouped by data structure / topic, one folder each at the repo root
 grind75/
 ├── README.md
 ├── log.md                 ← practice log
+├── array/
+│   ├── README.md
+│   └── 0121-best-time-to-buy-and-sell-stock.py
 ├── hashmap/
 │   ├── README.md          ← what the data structure is, when to use it, problem list
 │   └── 0001-two-sum.py
