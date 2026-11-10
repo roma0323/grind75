@@ -13,6 +13,9 @@ grind75/
 ├── hashmap/
 │   ├── README.md          ← what the data structure is, when to use it, problem list
 │   └── 0001-two-sum.py
+├── linked-list/
+│   ├── README.md
+│   └── 0021-merge-two-sorted-lists.py
 └── stack/
     ├── README.md
     └── 0020-valid-parentheses.py
