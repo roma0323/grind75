@@ -38,7 +38,7 @@ class Solution:
                 head = head.next
         if not nodes:
             return None
-        nodes.sort(key=lambda node: node.val)  # lambda = 沒名字的短函式，等於 def f(node): return node.val；sort 用它的回傳值比大小
+        nodes.sort(key=lambda node: node.val)  # lambda = 沒名字的短函式，等於 def f(node): return node.val；sort 用它的回傳值比大小；不能寫 key=node.val：key 要的是函式，node.val 會當場被算成一個值（而且這時 node 還不存在）
         for i in range(len(nodes) - 1):
             nodes[i].next = nodes[i + 1]
         nodes[-1].next = None  # old next pointer may still point somewhere
