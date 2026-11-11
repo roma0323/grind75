@@ -22,6 +22,9 @@ grind75/
 ├── stack/
 │   ├── README.md
 │   └── 0020-valid-parentheses.py
+├── tree/
+│   ├── README.md
+│   └── 0226-invert-binary-tree.py
 └── two-pointers/
     ├── README.md
     └── 0125-valid-palindrome.py
