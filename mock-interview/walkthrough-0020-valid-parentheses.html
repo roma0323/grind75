@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valid Parentheses Walkthrough</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap">
+<style>
+  :root { --navy: #1f3a5f; --bar: #c9d3e0; --code-bg: #eef1f6; --muted: #666; }
+  @page { size: A4; margin: 22mm 18mm 20mm 18mm; }
+  body { font-family: "Source Serif 4", "Liberation Serif", serif; font-size: 10.5pt; line-height: 1.5; color: #111; background: #fff; margin: 0; }
+  h1 { font-family: "Source Sans 3", sans-serif; color: var(--navy); font-size: 17pt; margin: 0 0 6px; padding-bottom: 4px; border-bottom: 1.5px solid var(--navy); }
+  h2 { font-family: "Source Sans 3", sans-serif; color: var(--navy); font-size: 13pt; margin: 18px 0 8px; break-after: avoid; }
+  h2::before { content: ""; display: inline-block; width: 11px; height: 11px; background: var(--navy); margin-right: 7px; }
+  p { margin: 0 0 6px; text-align: justify; }
+  .dlg { border-left: 3px solid var(--bar); padding: 2px 0 2px 10px; margin: 6px 0 10px; }
+  .dlg p { margin: 0 0 6px; }
+  .I, .C { font-family: "Source Sans 3", sans-serif; font-weight: 700; color: var(--navy); }
+  .label { margin: 8px 0 2px; }
+  ul { margin: 2px 0 8px; padding-left: 26px; list-style: none; }
+  ul li { position: relative; margin-bottom: 2px; }
+  ul li::before { content: "·"; position: absolute; left: -14px; font-weight: 700; }
+  pre { background: var(--code-bg); font-family: "Source Code Pro", monospace; font-size: 8.8pt; line-height: 1.45; padding: 9px 14px; margin: 8px 0 10px; position: relative; break-inside: avoid; white-space: pre; }
+  pre::after { content: "Python"; position: absolute; top: 8px; right: 12px; font-family: "Source Sans 3", sans-serif; font-size: 8pt; color: #999; }
+  .kw { color: var(--navy); font-weight: 600; }
+  code { font-family: "Source Code Pro", monospace; font-size: 9pt; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 10pt; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 8px; }
+  thead th { font-weight: 400; border-top: 1.5px solid #222; border-bottom: 1px solid #ccc; }
+  tbody tr:last-child td { border-bottom: 1.5px solid #222; }
+  td:nth-child(2) { width: 50px; }
+  td:first-child { width: 110px; }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Walkthrough</h1>
+<p>A full 50‑minute round of Valid Parentheses (LeetCode 20, Easy). I is the interviewer, C is the candidate; minute marks follow the run sheet. The dialogue is condensed. On an Easy problem the score comes from asking, explaining and testing well, and from how many follow‑ups fit in the time left. Read it after the round, next to your own notes and the scoring sheet.</p>
+
+<h2>Behavioral (B 0‑5 min)</h2>
+<div class="dlg">
+<p><span class="I">I:</span> Before we start coding, tell me about a time you found a bug that other people had missed.</p>
+<p><span class="C">C:</span> Sure. During my internship I worked on a small team that maintained an internal tool for importing CSV files from customers. Some imports were failing about once a week, and the ticket had been reopened three times. My task was to find the root cause, not just retry the job. The hardest part was that the failures never happened on my machine. What I did was collect the twelve files that had failed and compare them with files that worked. I found that all of them had a quoted field containing a line break, and our parser split rows on every newline. I replaced the hand‑written split with the standard CSV library and added the twelve files as test cases. As a result, the failure rate went from about four a month to zero for the next three months, and the ticket was closed.</p>
+<p><span class="I">I:</span> How did you know it was zero?</p>
+<p><span class="C">C:</span> The import job writes a status row for every run. I counted failed rows per week before and after the fix: about one a week before, none in the thirteen weeks after.</p>
+<p><span class="I">I:</span> Thanks. Let’s move on to the coding problem.</p>
+</div>
+<p class="label">Notes:</p>
+<ul>
+<li>The answer follows situation, task, action, result, and states the hardest part without being asked.</li>
+<li>The probe asks for numbers: “How did you know it was zero?”</li>
+<li>The story is invented to show the structure. Use your own experience.</li>
+</ul>
+
+<h2>Clarifying the problem (0‑5 min)</h2>
+<div class="dlg">
+<p><span class="I">I:</span> I’ve pasted the problem into the doc. Take a moment to read it, and let me know if you have any questions.</p>
+<p><span class="C">C:</span> Thanks. So I get a string of brackets, and I return true if every open bracket is closed by the same type, in the right order. In the examples, <code>"()[]{}"</code> is true and <code>"(]"</code> is false. Is that right?</p>
+<p><span class="I">I:</span> Yes.</p>
+<p><span class="C">C:</span> Does the string contain only these six characters, or can there be letters and spaces too?</p>
+<p><span class="I">I:</span> Only the six bracket characters.</p>
+<p><span class="C">C:</span> What about something like <code>"([)]"</code>? The counts match, every type is opened and closed once, but they cross. Is that valid?</p>
+<p><span class="I">I:</span> No. A closing bracket has to close the most recent bracket that is still open.</p>
+<p><span class="C">C:</span> And nesting is fine, like <code>"{[]}"</code>?</p>
+<p><span class="I">I:</span> Yes, that’s valid.</p>
+<p><span class="C">C:</span> Can the string be empty, and what should I return then?</p>
+<p><span class="I">I:</span> The length is at least one. If it were empty, true would be fine.</p>
+<p><span class="C">C:</span> How long can the string be?</p>
+<p><span class="I">I:</span> Up to ten thousand characters.</p>
+</div>
+<p class="label">Notes:</p>
+<ul>
+<li>“Are the counts enough?” is the question that matters here. <code>"([)]"</code> separates a counting solution from a correct one, and asking it early saves a wrong approach later.</li>
+<li>Three cases are left for the testing phase because nobody asked about them: a string that starts with a closing bracket, a string that ends with brackets still open, and an odd length. The bugs later come from exactly these.</li>
+<li>The interviewer answers only what is asked.</li>
+</ul>
+<p class="label">Common mistakes:</p>
+<ul>
+<li>Saying “This is the stack problem” and starting to code.</li>
+<li>Asking only about characters and length, and never about the order of different types.</li>
+</ul>
+
+<h2>Approach (5‑15 min)</h2>
+<div class="dlg">
+<p><span class="C">C:</span> A first idea is to count each type: plus one for an open bracket, minus one for a close, and fail if a count goes negative. That’s O(n) time and O(1) space. But it says <code>"([)]"</code> is valid, because every count goes back to zero. Counting only works with one type of bracket, so I need to remember the order.</p>
+<p><span class="C">C:</span> A simple correct way: keep deleting adjacent pairs <code>"()"</code>, <code>"[]"</code> and <code>"{}"</code> until nothing changes. The string is valid if it ends up empty. Each round is O(n) and there can be n over 2 rounds, so it’s O(n squared) time. With ten thousand characters that’s too slow in the worst case, like a long run of nested brackets.</p>
+<p><span class="C">C:</span> A better option: the bracket I must close next is always the most recent one that is still open. Last in, first out, so a stack. I push every open bracket. For a closing bracket, the top of the stack must be its matching open bracket, and I pop it. At the end the stack must be empty. That’s one pass, O(n) time, and O(n) space for the stack. I think that’s the best trade‑off here. Does that sound good?</p>
+<p><span class="I">I:</span> Sounds good. Go ahead.</p>
+</div>
+<p class="label">Notes:</p>
+<ul>
+<li>Each approach gets one or two sentences: the idea, the complexity, the drawback.</li>
+<li>The candidate rejects the counting idea with a concrete counterexample, the one confirmed during clarification.</li>
+<li>“Most recent one still open” is the reason for the stack. Say the reason, not just the data structure.</li>
+<li>On an Easy problem this stage should take about 5 minutes. The time saved goes to follow‑ups.</li>
+</ul>
+
+<h2>Coding (15‑35 min)</h2>
+<div class="dlg">
+<p><span class="C">C:</span> I’ll call the function is_valid. First a dictionary from each closing bracket to its opening bracket, so I can check a match in O(1). Then I go through the string: a closing bracket must match what I pop; anything else is an opening bracket, so I push it.</p>
+</div>
+<pre><span class="kw">def</span> is_valid(s):
+    match = {")": "(", "]": "[", "}": "{"}
+    stack = []
+    <span class="kw">for</span> ch <span class="kw">in</span> s:
+        <span class="kw">if</span> ch <span class="kw">in</span> match:
+            <span class="kw">if</span> stack.pop() != match[ch]:
+                <span class="kw">return</span> False
+        <span class="kw">else</span>:
+            stack.append(ch)
+    <span class="kw">return</span> True</pre>
+<div class="dlg">
+<p><span class="C">C:</span> The dictionary goes from closing to opening, because the closing bracket is the one I’m holding when I need to look something up. I think that’s it. Let me test it.</p>
+</div>
+<p class="label">Notes:</p>
+<ul>
+<li>Variable names carry meaning: <code>match</code>, <code>stack</code>, <code>ch</code>.</li>
+<li>The candidate explains the direction of the dictionary, which is the one design choice in the code.</li>
+<li>This version has two bugs. The interviewer does not point them out; they are left for the testing phase.</li>
+</ul>
+
+<h2>Testing (35‑40 min)</h2>
+<div class="dlg">
+<p><span class="C">C:</span> First the given examples. <code>"()[]{}"</code>: I push <code>(</code>, then <code>)</code> pops <code>(</code>, which matches. Same for the other two pairs. The loop ends and I return true. Correct. <code>"(]"</code>: I push <code>(</code>, then <code>]</code> pops <code>(</code>, but <code>]</code> needs <code>[</code>, so I return false. Correct.</p>
+<p><span class="C">C:</span> And the crossing case, <code>"([)]"</code>: push <code>(</code>, push <code>[</code>, the stack is <code>( [</code>. Then <code>)</code> pops <code>[</code>, which doesn’t match, so false. Correct.</p>
+<p><span class="I">I:</span> OK. What does it return for <code>"(("</code>?</p>
+<p><span class="C">C:</span> Let me trace it. Push <code>(</code>, push <code>(</code>, the stack is <code>( (</code>. The loop ends, and I return true. That’s wrong: two brackets are still open. The expected answer is false.</p>
+<p><span class="C">C:</span> The problem is that I only check brackets when they close, never the ones left over. The fix is to return whether the stack is empty: <code>return not stack</code>.</p>
+<p><span class="C">C:</span> That makes me check the opposite case too: a closing bracket when nothing is open, like <code>"]"</code>. The stack is empty, and <code>stack.pop()</code> on an empty list raises an IndexError. So the code crashes instead of returning false. I could wrap it in try and except, but a clearer fix is to check the stack first: <code>if not stack or stack.pop() != match[ch]</code>. Because of short‑circuiting, pop only runs when the stack is not empty.</p>
+</div>
+<pre><span class="kw">def</span> is_valid(s):
+    match = {")": "(", "]": "[", "}": "{"}
+    stack = []
+    <span class="kw">for</span> ch <span class="kw">in</span> s:
+        <span class="kw">if</span> ch <span class="kw">in</span> match:
+            <span class="kw">if</span> <span class="kw">not</span> stack <span class="kw">or</span> stack.pop() != match[ch]:
+                <span class="kw">return</span> False
+        <span class="kw">else</span>:
+            stack.append(ch)
+    <span class="kw">return</span> <span class="kw">not</span> stack</pre>
+<div class="dlg">
+<p><span class="C">C:</span> Tracing again. <code>"(("</code>: the stack ends as <code>( (</code>, not empty, so false. Correct. <code>"]"</code>: the stack is empty, so false without calling pop. Correct. <code>"()[]{}"</code>: the stack is empty at the end, so true, still correct. <code>"{[]}"</code>: push <code>{</code>, push <code>[</code>, <code>]</code> pops <code>[</code>, <code>}</code> pops <code>{</code>, empty, true. Correct.</p>
+<p><span class="C">C:</span> One small optimization: an odd‑length string can never be valid, so I could return false right away. It doesn’t change the complexity, so I’d leave it out unless you want it.</p>
+<p><span class="C">C:</span> Time is O(n): one pass, and each character is pushed and popped at most once. Space is O(n) for the stack, in the worst case when every character is an open bracket.</p>
+</div>
+<p class="label">Notes:</p>
+<ul>
+<li>Passing the given examples proves little. The interviewer picks a test that matches a trap nobody asked about during clarification. Choosing that test is the interviewer’s job.</li>
+<li>The candidate says the stack contents aloud at every step, so the bug is visible the moment it happens.</li>
+<li>After the first bug, the candidate asks “what is the opposite case?” and finds the second bug unprompted. That turns one fix into a habit.</li>
+<li>After each bug: the cause first, then the possible fixes, then a choice with a reason.</li>
+<li>This is a 3 on Testing: the first edge case came from the interviewer. Offering <code>"(("</code> and <code>"]"</code> unprompted would be a 4.</li>
+</ul>
+<p class="label">Common mistakes:</p>
+<ul>
+<li>Tracing from memory (“the stack is empty at the end, so it’s fine”) instead of what the code actually does.</li>
+<li>Fixing the bug for that one test and not tracing the other examples again.</li>
+</ul>
+
+<h2>Follow‑up (40‑45 min)</h2>
+<div class="dlg">
+<p><span class="I">I:</span> Good. Now suppose there is only one type, round brackets. Can you do it without the stack?</p>
+<p><span class="C">C:</span> Yes, that’s the counting idea from earlier. I keep one counter: plus one for <code>(</code>, minus one for <code>)</code>. If it ever goes below zero, I return false; at the end it must be zero. With one type the order can’t cross, so the counter holds all the information. It’s O(n) time and O(1) space.</p>
+<p><span class="I">I:</span> And what if the string can contain other characters, like a line of code?</p>
+<p><span class="C">C:</span> Then I’d skip any character that is neither an open nor a close bracket. Right now my else branch pushes everything that isn’t a closing bracket, so I’d change it to check against a set of opening brackets. I’d also confirm with you whether brackets inside string literals should count, because that changes the problem.</p>
+<p><span class="I">I:</span> Makes sense. We’re at time, let’s stop here. Thank you.</p>
+</div>
+<p class="label">Notes:</p>
+<ul>
+<li>Easy problems often get two or three follow‑ups. Each spoken answer takes under a minute: the approach and its complexity.</li>
+<li>The first follow‑up reuses an approach the candidate rejected earlier. Saying why it now works shows the earlier rejection was reasoned, not guessed.</li>
+<li>In the second follow‑up the candidate points to the exact line of their own code that would break. Asking about string literals is better than picking an answer silently.</li>
+</ul>
+
+<div class="keep">
+<h2>Scoring example</h2>
+<table>
+<thead><tr><th>Dimension</th><th>Score</th><th>Observation</th></tr></thead>
+<tbody>
+<tr><td>Clarification</td><td>4</td><td>3 min: asked character set, crossing order, nesting, empty string, length; confirmed the examples in own words</td></tr>
+<tr><td>Communication</td><td>4</td><td>8 min: compared counting, pair deletion and stack, rejected counting with a counterexample</td></tr>
+<tr><td>Correctness</td><td>3</td><td>36 min: first version returned true for <code>"(("</code> and crashed on <code>"]"</code>; fixed both</td></tr>
+<tr><td>Complexity</td><td>4</td><td>10 min: gave time and space for all three approaches</td></tr>
+<tr><td>Code quality</td><td>3</td><td>20 min: clear names; explained the dictionary direction; used short‑circuit for the empty check</td></tr>
+<tr><td>Testing</td><td>3</td><td>36 min: traced the examples unprompted; first bug on my test case, found the second one unprompted</td></tr>
+<tr><td>Time</td><td>4</td><td>32 min: code done; reached two follow‑ups by 44 min</td></tr>
+</tbody>
+</table>
+</div>
+
+</body>
+</html>
