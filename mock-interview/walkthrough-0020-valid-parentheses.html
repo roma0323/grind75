@@ -39,26 +39,31 @@
 
 <h2>Behavioral (B 0‑5 min)</h2>
 <div class="dlg">
-<p><span class="I">I:</span> Before we start coding, tell me about a time you found a bug that other people had missed.</p>
+<p><span class="I">I:</span> Hi, thanks for joining. I’m Alex, a backend engineer on the payments team. Here’s the plan for today: about five minutes on your background, then one coding problem, and a few minutes at the end for your questions. Please think out loud while you work. I care more about how you get there than about the final code. Sound good?</p>
+<p><span class="C">C:</span> Sounds good, thank you.</p>
+<p><span class="I">I:</span> Great. Before we start coding, tell me about a time you found a bug that other people had missed.</p>
 <p><span class="C">C:</span> Sure. During my internship I worked on a small team that maintained an internal tool for importing CSV files from customers. Some imports were failing about once a week, and the ticket had been reopened three times. My task was to find the root cause, not just retry the job. The hardest part was that the failures never happened on my machine. What I did was collect the twelve files that had failed and compare them with files that worked. I found that all of them had a quoted field containing a line break, and our parser split rows on every newline. I replaced the hand‑written split with the standard CSV library and added the twelve files as test cases. As a result, the failure rate went from about four a month to zero for the next three months, and the ticket was closed.</p>
 <p><span class="I">I:</span> How did you know it was zero?</p>
 <p><span class="C">C:</span> The import job writes a status row for every run. I counted failed rows per week before and after the fix: about one a week before, none in the thirteen weeks after.</p>
-<p><span class="I">I:</span> Thanks. Let’s move on to the coding problem.</p>
+<p><span class="I">I:</span> And the tickets had been reopened three times before you. Why do you think the earlier fixes didn’t stick?</p>
+<p><span class="C">C:</span> I think each fix retried the failed job, and a retry worked sometimes because customers re‑exported the file. Nobody had the failing files side by side, so the pattern was invisible. Since then I keep failing inputs as test cases before I touch the code.</p>
+<p><span class="I">I:</span> That’s a good habit. Thanks. Let’s move on to the coding problem.</p>
 </div>
 <p class="label">Notes:</p>
 <ul>
+<li>The interviewer opens with their name, role and the plan for the hour. It lowers the candidate’s stress and sets the rule: think out loud.</li>
 <li>The answer follows situation, task, action, result, and states the hardest part without being asked.</li>
-<li>The probe asks for numbers: “How did you know it was zero?”</li>
+<li>The first probe asks for numbers: “How did you know it was zero?” The second asks for a lesson: “Why didn’t the earlier fixes stick?”</li>
 <li>The story is invented to show the structure. Use your own experience.</li>
 </ul>
 
 <h2>Clarifying the problem (0‑5 min)</h2>
 <div class="dlg">
-<p><span class="I">I:</span> I’ve pasted the problem into the doc. Take a moment to read it, and let me know if you have any questions.</p>
+<p><span class="I">I:</span> I’ve pasted the problem into the doc. You’re given a string <code>s</code> that contains only the characters <code>(</code>, <code>)</code>, <code>[</code>, <code>]</code>, <code>{</code> and <code>}</code>. Determine whether the input string is valid: open brackets must be closed by the same type of bracket, and in the correct order. There are two examples below it. Take a moment to read it, and let me know if you have any questions.</p>
 <p><span class="C">C:</span> Thanks. So I get a string of brackets, and I return true if every open bracket is closed by the same type, in the right order. In the examples, <code>"()[]{}"</code> is true and <code>"(]"</code> is false. Is that right?</p>
-<p><span class="I">I:</span> Yes.</p>
+<p><span class="I">I:</span> Yes, that’s right.</p>
 <p><span class="C">C:</span> Does the string contain only these six characters, or can there be letters and spaces too?</p>
-<p><span class="I">I:</span> Only the six bracket characters.</p>
+<p><span class="I">I:</span> Only the six bracket characters, as the statement says.</p>
 <p><span class="C">C:</span> What about something like <code>"([)]"</code>? The counts match, every type is opened and closed once, but they cross. Is that valid?</p>
 <p><span class="I">I:</span> No. A closing bracket has to close the most recent bracket that is still open.</p>
 <p><span class="C">C:</span> And nesting is fine, like <code>"{[]}"</code>?</p>
@@ -66,13 +71,15 @@
 <p><span class="C">C:</span> Can the string be empty, and what should I return then?</p>
 <p><span class="I">I:</span> The length is at least one. If it were empty, true would be fine.</p>
 <p><span class="C">C:</span> How long can the string be?</p>
-<p><span class="I">I:</span> Up to ten thousand characters.</p>
+<p><span class="I">I:</span> Up to ten thousand characters. Anything else?</p>
+<p><span class="C">C:</span> No, I think that’s enough to start.</p>
+<p><span class="I">I:</span> OK. How would you approach it?</p>
 </div>
 <p class="label">Notes:</p>
 <ul>
 <li>“Are the counts enough?” is the question that matters here. <code>"([)]"</code> separates a counting solution from a correct one, and asking it early saves a wrong approach later.</li>
 <li>Three cases are left for the testing phase because nobody asked about them: a string that starts with a closing bracket, a string that ends with brackets still open, and an odd length. The bugs later come from exactly these.</li>
-<li>The interviewer answers only what is asked.</li>
+<li>The interviewer reads the statement aloud once, then answers only what is asked. “Anything else?” gives one more chance without hinting at what is missing.</li>
 </ul>
 <p class="label">Common mistakes:</p>
 <ul>
@@ -83,15 +90,24 @@
 <h2>Approach (5‑15 min)</h2>
 <div class="dlg">
 <p><span class="C">C:</span> A first idea is to count each type: plus one for an open bracket, minus one for a close, and fail if a count goes negative. That’s O(n) time and O(1) space. But it says <code>"([)]"</code> is valid, because every count goes back to zero. Counting only works with one type of bracket, so I need to remember the order.</p>
-<p><span class="C">C:</span> A simple correct way: keep deleting adjacent pairs <code>"()"</code>, <code>"[]"</code> and <code>"{}"</code> until nothing changes. The string is valid if it ends up empty. Each round is O(n) and there can be n over 2 rounds, so it’s O(n squared) time. With ten thousand characters that’s too slow in the worst case, like a long run of nested brackets.</p>
-<p><span class="C">C:</span> A better option: the bracket I must close next is always the most recent one that is still open. Last in, first out, so a stack. I push every open bracket. For a closing bracket, the top of the stack must be its matching open bracket, and I pop it. At the end the stack must be empty. That’s one pass, O(n) time, and O(n) space for the stack. I think that’s the best trade‑off here. Does that sound good?</p>
-<p><span class="I">I:</span> Sounds good. Go ahead.</p>
+<p><span class="I">I:</span> Good catch. So what would a correct but simple version look like?</p>
+<p><span class="C">C:</span> A simple correct way: keep deleting adjacent pairs <code>"()"</code>, <code>"[]"</code> and <code>"{}"</code> until nothing changes. The string is valid if it ends up empty. Each round is O(n) and there can be n over 2 rounds, so it’s O(n squared) time.</p>
+<p><span class="I">I:</span> When does it actually need that many rounds?</p>
+<p><span class="C">C:</span> With deep nesting, like five thousand <code>(</code> followed by five thousand <code>)</code>. Each round only removes the one pair in the middle, so it takes five thousand rounds over a long string. That’s tens of millions of character steps, too slow in Python. Something like <code>"()()()"</code> would finish in one round.</p>
+<p><span class="I">I:</span> Right. Can you do better?</p>
+<p><span class="C">C:</span> Yes. The bracket I must close next is always the most recent one that is still open. Last in, first out, so a stack. I push every open bracket. For a closing bracket, the top of the stack must be its matching open bracket, and I pop it. At the end the stack must be empty. That’s one pass, O(n) time, and O(n) space for the stack.</p>
+<p><span class="I">I:</span> Why a stack, and not a queue?</p>
+<p><span class="C">C:</span> A queue would give me the oldest open bracket. In <code>"{[]}"</code>, when I see <code>]</code>, the oldest one is <code>{</code>, but the one I need to close is <code>[</code>, the newest. So it has to be last in, first out.</p>
+<p><span class="I">I:</span> And the worst case for the space?</p>
+<p><span class="C">C:</span> A string of only open brackets: everything is pushed and nothing is popped, so n entries. I think the stack is the best trade‑off here. Does that sound good?</p>
+<p><span class="I">I:</span> Sounds good. Go ahead and code it in the doc. Keep talking while you write.</p>
 </div>
 <p class="label">Notes:</p>
 <ul>
 <li>Each approach gets one or two sentences: the idea, the complexity, the drawback.</li>
 <li>The candidate rejects the counting idea with a concrete counterexample, the one confirmed during clarification.</li>
 <li>“Most recent one still open” is the reason for the stack. Say the reason, not just the data structure.</li>
+<li>The interviewer’s short questions (“When does it need that many rounds?”, “Why not a queue?”) check that the candidate understands the complexity and the choice, not just remembers them. Answer with a concrete input.</li>
 <li>On an Easy problem this stage should take about 5 minutes. The time saved goes to follow‑ups.</li>
 </ul>
 
@@ -110,12 +126,17 @@
             stack.append(ch)
     <span class="kw">return</span> True</pre>
 <div class="dlg">
-<p><span class="C">C:</span> The dictionary goes from closing to opening, because the closing bracket is the one I’m holding when I need to look something up. I think that’s it. Let me test it.</p>
+<p><span class="I">I:</span> Quick question: why does your dictionary go from closing to opening, and not the other way?</p>
+<p><span class="C">C:</span> Because the closing bracket is the one I’m holding when I need to look something up. When I see <code>)</code>, I ask “what should be on top?”, and <code>match[")"]</code> answers that in one step. The other direction would work too, but I’d have to compare against the top in a less direct way.</p>
+<p><span class="I">I:</span> Makes sense. Are you done?</p>
+<p><span class="C">C:</span> I think that’s it. Let me test it before I say yes.</p>
+<p><span class="I">I:</span> Sure, go ahead.</p>
 </div>
 <p class="label">Notes:</p>
 <ul>
 <li>Variable names carry meaning: <code>match</code>, <code>stack</code>, <code>ch</code>.</li>
-<li>The candidate explains the direction of the dictionary, which is the one design choice in the code.</li>
+<li>The interviewer asks about the one design choice in the code, the direction of the dictionary. Answer with the reason, then admit the other way would also work.</li>
+<li>To “Are you done?”, the candidate says they will test first. Saying “yes” before testing is a common way to lose points.</li>
 <li>This version has two bugs. The interviewer does not point them out; they are left for the testing phase.</li>
 </ul>
 
@@ -123,10 +144,11 @@
 <div class="dlg">
 <p><span class="C">C:</span> First the given examples. <code>"()[]{}"</code>: I push <code>(</code>, then <code>)</code> pops <code>(</code>, which matches. Same for the other two pairs. The loop ends and I return true. Correct. <code>"(]"</code>: I push <code>(</code>, then <code>]</code> pops <code>(</code>, but <code>]</code> needs <code>[</code>, so I return false. Correct.</p>
 <p><span class="C">C:</span> And the crossing case, <code>"([)]"</code>: push <code>(</code>, push <code>[</code>, the stack is <code>( [</code>. Then <code>)</code> pops <code>[</code>, which doesn’t match, so false. Correct.</p>
-<p><span class="I">I:</span> OK. What does it return for <code>"(("</code>?</p>
+<p><span class="I">I:</span> OK, those three work. What does it return for <code>"(("</code>?</p>
 <p><span class="C">C:</span> Let me trace it. Push <code>(</code>, push <code>(</code>, the stack is <code>( (</code>. The loop ends, and I return true. That’s wrong: two brackets are still open. The expected answer is false.</p>
 <p><span class="C">C:</span> The problem is that I only check brackets when they close, never the ones left over. The fix is to return whether the stack is empty: <code>return not stack</code>.</p>
-<p><span class="C">C:</span> That makes me check the opposite case too: a closing bracket when nothing is open, like <code>"]"</code>. The stack is empty, and <code>stack.pop()</code> on an empty list raises an IndexError. So the code crashes instead of returning false. I could wrap it in try and except, but a clearer fix is to check the stack first: <code>if not stack or stack.pop() != match[ch]</code>. Because of short‑circuiting, pop only runs when the stack is not empty.</p>
+<p><span class="I">I:</span> OK. Anything else you want to check while you’re there?</p>
+<p><span class="C">C:</span> Yes, that makes me check the opposite case too: a closing bracket when nothing is open, like <code>"]"</code>. The stack is empty, and <code>stack.pop()</code> on an empty list raises an IndexError. So the code crashes instead of returning false. I could wrap it in try and except, but a clearer fix is to check the stack first: <code>if not stack or stack.pop() != match[ch]</code>. Because of short‑circuiting, pop only runs when the stack is not empty.</p>
 </div>
 <pre><span class="kw">def</span> is_valid(s):
     match = {")": "(", "]": "[", "}": "{"}
@@ -140,14 +162,16 @@
     <span class="kw">return</span> <span class="kw">not</span> stack</pre>
 <div class="dlg">
 <p><span class="C">C:</span> Tracing again. <code>"(("</code>: the stack ends as <code>( (</code>, not empty, so false. Correct. <code>"]"</code>: the stack is empty, so false without calling pop. Correct. <code>"()[]{}"</code>: the stack is empty at the end, so true, still correct. <code>"{[]}"</code>: push <code>{</code>, push <code>[</code>, <code>]</code> pops <code>[</code>, <code>}</code> pops <code>{</code>, empty, true. Correct.</p>
+<p><span class="I">I:</span> Looks right. Is there anything you’d add for performance?</p>
 <p><span class="C">C:</span> One small optimization: an odd‑length string can never be valid, so I could return false right away. It doesn’t change the complexity, so I’d leave it out unless you want it.</p>
+<p><span class="I">I:</span> No need, it’s fine as is. Final complexity?</p>
 <p><span class="C">C:</span> Time is O(n): one pass, and each character is pushed and popped at most once. Space is O(n) for the stack, in the worst case when every character is an open bracket.</p>
 </div>
 <p class="label">Notes:</p>
 <ul>
 <li>Passing the given examples proves little. The interviewer picks a test that matches a trap nobody asked about during clarification. Choosing that test is the interviewer’s job.</li>
 <li>The candidate says the stack contents aloud at every step, so the bug is visible the moment it happens.</li>
-<li>After the first bug, the candidate asks “what is the opposite case?” and finds the second bug unprompted. That turns one fix into a habit.</li>
+<li>After the first bug, the interviewer only asks “Anything else you want to check?”. It is an open door, not a hint. The candidate asks “what is the opposite case?” and finds the second bug on their own.</li>
 <li>After each bug: the cause first, then the possible fixes, then a choice with a reason.</li>
 <li>This is a 3 on Testing: the first edge case came from the interviewer. Offering <code>"(("</code> and <code>"]"</code> unprompted would be a 4.</li>
 </ul>
@@ -163,13 +187,20 @@
 <p><span class="C">C:</span> Yes, that’s the counting idea from earlier. I keep one counter: plus one for <code>(</code>, minus one for <code>)</code>. If it ever goes below zero, I return false; at the end it must be zero. With one type the order can’t cross, so the counter holds all the information. It’s O(n) time and O(1) space.</p>
 <p><span class="I">I:</span> And what if the string can contain other characters, like a line of code?</p>
 <p><span class="C">C:</span> Then I’d skip any character that is neither an open nor a close bracket. Right now my else branch pushes everything that isn’t a closing bracket, so I’d change it to check against a set of opening brackets. I’d also confirm with you whether brackets inside string literals should count, because that changes the problem.</p>
-<p><span class="I">I:</span> Makes sense. We’re at time, let’s stop here. Thank you.</p>
+<p><span class="I">I:</span> Fair. Last one: imagine the input is a huge file streamed from disk, too big for memory. Does your solution still work?</p>
+<p><span class="C">C:</span> Mostly, yes. I only read each character once, from left to right, so I can process the stream chunk by chunk. The memory is the stack, which grows with the nesting depth, not with the file size. If the file is deeply nested, that can still be large. With only round brackets, the counter version needs O(1) memory for any file.</p>
+<p><span class="I">I:</span> Good. We’re at time on the problem. Do you have any questions for me?</p>
+<p><span class="C">C:</span> Yes. What does a typical first month look like for a new engineer on your team?</p>
+<p><span class="I">I:</span> You’d pair with someone on small bug fixes in the first two weeks, then take a small feature end to end. Thanks, it was nice talking to you. The recruiter will be in touch.</p>
+<p><span class="C">C:</span> Thank you, it was nice talking to you too.</p>
 </div>
 <p class="label">Notes:</p>
 <ul>
 <li>Easy problems often get two or three follow‑ups. Each spoken answer takes under a minute: the approach and its complexity.</li>
 <li>The first follow‑up reuses an approach the candidate rejected earlier. Saying why it now works shows the earlier rejection was reasoned, not guessed.</li>
 <li>In the second follow‑up the candidate points to the exact line of their own code that would break. Asking about string literals is better than picking an answer silently.</li>
+<li>The third follow‑up checks whether the candidate knows what the memory really depends on: nesting depth, not input size.</li>
+<li>The interviewer always leaves time for the candidate’s questions. Prepare one real question about the team or the work.</li>
 </ul>
 
 <div class="keep">
