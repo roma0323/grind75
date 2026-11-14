@@ -36,7 +36,7 @@ class Solution:
             return False
         count = {}
         for ch in s:
-            count[ch] = count.get(ch, 0) + 1
+            count[ch] = count.get(ch, 0) + 1  # get(ch, 0)：ch 已在 dict 就拿它的次數，不在就當 0；再 +1 存回去。直接寫 count[ch] += 1 第一次遇到 ch 會 KeyError
         for ch in t:
             count[ch] = count.get(ch, 0) - 1
             if count[ch] < 0:  # t has more of ch than s
