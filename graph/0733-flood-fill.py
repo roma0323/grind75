@@ -32,9 +32,9 @@ from typing import List
 
 # ---------- Approach 1: DFS (recursion) ----------
 class Solution:
-    def floodFill(self, image: List[List[int]], sr: int, sc: int, color: int) -> List[List[int]]:
+    def floodFill(self, image: List[List[int]], sr: int, sc: int, color: int) -> List[List[int]]:  # image: 二維 list（list 裡裝 list，每個是一列）；sr, sc: 起點的 row、column；color: 新顏色；-> 回傳改好的 image。型別只是說明，不寫也能跑
         original = image[sr][sc]
-        if original == color:
+        if original == color:  # ⚠ 邊界案例（我原本沒想到）：新顏色 == 原本顏色時，塗了等於沒塗，「顏色不對就停」永遠擋不住 → 無限遞迴；要直接 return
             return image
         rows, cols = len(image), len(image[0])
 
@@ -57,7 +57,7 @@ class Solution:
 class Solution:
     def floodFill(self, image: List[List[int]], sr: int, sc: int, color: int) -> List[List[int]]:
         original = image[sr][sc]
-        if original == color:
+        if original == color:  # ⚠ 邊界案例（我原本沒想到）：新顏色 == 原本顏色時，塗了等於沒塗，「顏色不對就停」永遠擋不住 → 無限遞迴；要直接 return
             return image
         rows, cols = len(image), len(image[0])
 
