@@ -1,0 +1,73 @@
+"""
+#733 Flood Fill · Easy · Graph / DFS / BFS / Matrix
+Problem: https://leetcode.com/problems/flood-fill/
+Editorial: https://leetcode.com/problems/flood-fill/editorial/
+
+Source: reference solutions written by Claude (not a practice attempt yet)
+
+Note: like Invert Binary Tree, there is no slower "brute force" — every pixel
+in the region must be visited once. The two approaches differ in HOW we visit.
+
+Edge case: if the start pixel already has `color`, return the image as-is.
+Otherwise recolored pixels would still match and we would loop forever.
+
+Approach 1 — DFS (recursion)
+  Recolor the current pixel, then recurse into the 4 neighbors (up, down,
+  left, right) that are inside the grid and still have the original color.
+  Complexity: O(m*n) time, O(m*n) space for the call stack in the worst case
+  Caveat: Python's default recursion limit is ~1000. A 50x50 snake-shaped
+  region is ~1300 deep and raised RecursionError in a local test; whether it
+  fails on LeetCode depends on the judge's limit. BFS avoids this entirely.
+
+Approach 2 — BFS (queue)
+  Same idea, but process pixels in waves with a queue instead of recursion.
+  No recursion-depth limit.
+  Complexity: O(m*n) time, O(m*n) space for the queue in the worst case
+
+Next: try 1 — write both from blank without looking
+"""
+from collections import deque
+from typing import List
+
+
+# ---------- Approach 1: DFS (recursion) ----------
+class Solution:
+    def floodFill(self, image: List[List[int]], sr: int, sc: int, color: int) -> List[List[int]]:
+        original = image[sr][sc]
+        if original == color:
+            return image
+        rows, cols = len(image), len(image[0])
+
+        def dfs(r, c):
+            if r < 0 or r >= rows or c < 0 or c >= cols:
+                return
+            if image[r][c] != original:
+                return
+            image[r][c] = color
+            dfs(r - 1, c)
+            dfs(r + 1, c)
+            dfs(r, c - 1)
+            dfs(r, c + 1)
+
+        dfs(sr, sc)
+        return image
+
+
+# ---------- Approach 2: BFS (queue) ----------
+class Solution:
+    def floodFill(self, image: List[List[int]], sr: int, sc: int, color: int) -> List[List[int]]:
+        original = image[sr][sc]
+        if original == color:
+            return image
+        rows, cols = len(image), len(image[0])
+
+        image[sr][sc] = color
+        queue = deque([(sr, sc)])
+        while queue:
+            r, c = queue.popleft()
+            for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < rows and 0 <= nc < cols and image[nr][nc] == original:
+                    image[nr][nc] = color  # recolor when enqueuing so it isn't added twice
+                    queue.append((nr, nc))
+        return image
