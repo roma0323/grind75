@@ -14,6 +14,9 @@ grind75/
 ├── array/
 │   ├── README.md
 │   └── 0121-best-time-to-buy-and-sell-stock.py
+├── binary-search/
+│   ├── README.md
+│   └── 0704-binary-search.py
 ├── hashmap/
 │   ├── README.md          ← what the data structure is, when to use it, problem list
 │   ├── 0001-two-sum.py
