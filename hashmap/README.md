@@ -55,3 +55,4 @@ groups["x"].append(1)       # 不會 KeyError
 | # | Problem | Difficulty | File |
 |---|---|---|---|
 | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | [0001-two-sum.py](0001-two-sum.py) |
+| 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | Easy | [0242-valid-anagram.py](0242-valid-anagram.py) |

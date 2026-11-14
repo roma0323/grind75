@@ -16,7 +16,8 @@ grind75/
 │   └── 0121-best-time-to-buy-and-sell-stock.py
 ├── hashmap/
 │   ├── README.md          ← what the data structure is, when to use it, problem list
-│   └── 0001-two-sum.py
+│   ├── 0001-two-sum.py
+│   └── 0242-valid-anagram.py
 ├── linked-list/
 │   ├── README.md
 │   └── 0021-merge-two-sorted-lists.py
