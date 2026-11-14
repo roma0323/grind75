@@ -35,7 +35,7 @@ class TreeNode:
 
 # ---------- Approach 1: Recursion (DFS) ----------
 class Solution:
-    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
+    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:  # self = 這個 Solution 物件本身（Python 自動傳入，用來呼叫 self.invertTree）；root = 要反轉的那棵樹的根 node，可能是 None
         if root is None:
             return None
         root.left, root.right = root.right, root.left
