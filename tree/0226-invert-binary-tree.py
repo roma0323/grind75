@@ -39,7 +39,7 @@ class Solution:
         if root is None:
             return None
         root.left, root.right = root.right, root.left
-        self.invertTree(root.left)
+        self.invertTree(root.left)  # 在 class 裡呼叫自己要寫 self.；如果是一般函式或 method 裡的內部函式，直接寫名字就好
         self.invertTree(root.right)
         return root
 
