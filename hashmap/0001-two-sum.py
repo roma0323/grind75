@@ -35,9 +35,9 @@ class Solution:
 # ---------- Approach 2: Better solution ----------
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        hashmap = {}
+        hashmap = {}  # 不是宣告，是先建立一個空 dict：迴圈裡要 in 查詢和存值，物件必須先存在；放在迴圈外才能跨回合記住
         for i in range(len(nums)):
-            complement = target - nums[i]
+            complement = target - nums[i]  # 賦值時就直接產生變數；每回合重新算，不需要事先建立
             if complement in hashmap:
                 return [i, hashmap[complement]]
             hashmap[nums[i]] = i
