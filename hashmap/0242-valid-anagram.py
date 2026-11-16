@@ -3,7 +3,7 @@
 Problem: https://leetcode.com/problems/valid-anagram/
 Editorial: https://leetcode.com/problems/valid-anagram/editorial/
 
-Source: reference solutions written by Claude (not a practice attempt yet)
+Source: Approach 1 & 2 are reference solutions written by Claude
 
 Approach 1 — Brute force (sort)
   Anagrams contain exactly the same letters, so after sorting they become the
@@ -19,7 +19,11 @@ Approach 2 — Better solution (count with a hashmap)
 Follow-up (Unicode): Approach 2 already works — a dict accepts any character
   as a key. A fixed array of 26 slots (count[ord(ch) - ord('a')]) would NOT.
 
-Next: try 1 — write both from blank without looking
+Try 1 · 2026-11-16 · Roma · Not accepted — idea right (two dicts + compare),
+  3 bugs: false/true 大小寫、+= 1 遇到新 key 會 KeyError、第二個迴圈用錯變數
+  (see "Try 1" at the bottom; mistakes marked with # ❌)
+
+Next: try 2 — 2026-11-18, redo from blank
 """
 
 
@@ -42,3 +46,32 @@ class Solution:
             if count[ch] < 0:  # t has more of ch than s
                 return False
         return True
+
+
+# ---------- Try 1 · 2026-11-16 · Roma 從空白寫（原樣保留，# ❌ 是要改的地方） ----------
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+      hashmap1= {}
+      hashmap2 = {}
+      if len(s)!= len(t):
+        return false                                # ❌ Python 是 False（大寫 F）；false 會 NameError
+      else:
+        for i in range(len(s)):                     # 走 index：i = 0,1,2…，再用 s[i] 拿字元。可以用，但下面的 for ch in s 更簡潔
+            hashmap1[s[i]] += 1                     # ❌ 第一次遇到這個字元時 key 不存在 → KeyError；改成 hashmap1[s[i]] = hashmap1.get(s[i], 0) + 1
+        for ch in t:                                # 直接走字元：ch 依序是 t 的每個字元，不需要 index
+            hashmap2 [s[i]] += 1                    # ❌ 用錯變數：這圈的字元是 ch，s[i] 是上個迴圈留下的最後一個字元 → 改成 hashmap2[ch]；同樣要用 .get(ch, 0) + 1
+        if  hashmap1!= hashmap2:                    # ✅ 兩個 dict 可以直接用 == / != 比較：key 和 value 全部一樣才相等
+           return false                             # ❌ False
+      return true                                   # ❌ True
+
+# 改好的版本（同樣的思路）：
+#     if len(s) != len(t):
+#         return False
+#     count1, count2 = {}, {}
+#     for ch in s:
+#         count1[ch] = count1.get(ch, 0) + 1
+#     for ch in t:
+#         count2[ch] = count2.get(ch, 0) + 1
+#     return count1 == count2
+#
+# 更短：from collections import Counter → return Counter(s) == Counter(t)
