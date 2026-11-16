@@ -19,6 +19,7 @@ tsing
 grind75/
 ├── README.md
 ├── roadmap.md             ← technique 索引 + 刷題順序
+├── plan.md                ← 每日刷題計畫（到 12/18 面試）
 ├── log.md                 ← practice log
 ├── mock-interview/        ← 跟朋友練的逐字稿（interviewer.md / candidate.md）
 ├── array/                 ← 每個資料夾：README（資料結構 + 常用 technique + 題目表）+ 題目

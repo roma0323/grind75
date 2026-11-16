@@ -1,0 +1,87 @@
+# 刷題計畫：11/17 → 12/18 面試
+
+- **新題日**：25 天，每天 3–4 題，照 [`roadmap.md`](roadmap.md) 的 technique 順序排
+- **週日**：複習 + 補進度，不排新題
+- **12/16、12/17**：最後兩天總複習
+- 範圍：Grind 75 的 80 題，扣掉已經自己寫過兩次的 Two Sum，共 **79 題**
+  （repo 裡另外 8 題目前是 Claude 寫的 reference，還沒有自己寫過，所以也排進來，從空白重寫）
+
+## 每天的流程
+
+1. **先複習（≤ 30 分鐘）**：做 `log.md` 裡 Next 日期 ≤ 今天的題目
+2. **再寫新題**：每題先自己想 15–20 分鐘，卡住再看 hint，最後才看解答
+3. **記錄**：每題寫完在 `log.md` 加一行，並把下面的 `[ ]` 勾成 `[x]`
+
+進度落後就用週日補，**不要壓縮最後兩天的複習**。
+
+---
+
+## Week 1 · Hashmap → One pass → Two pointers
+
+| 日期 | 題目 | Technique |
+|---|---|---|
+| 11/17 (二) | [ ] 242 Valid Anagram (E) · [ ] 383 Ransom Note (E) · [ ] 409 Longest Palindrome (E) · [ ] 217 Contains Duplicate (E) | hashmap counting |
+| 11/18 (三) | [ ] 49 Group Anagrams (M) · [ ] 36 Valid Sudoku (M) · [ ] 121 Best Time to Buy and Sell Stock (E) | grouping / seen set / one pass |
+| 11/19 (四) | [ ] 169 Majority Element (E) · [ ] 53 Maximum Subarray (M) · [ ] 238 Product of Array Except Self (M) | Kadane / prefix |
+| 11/20 (五) | [ ] 134 Gas Station (M) · [ ] 31 Next Permutation (M) · [ ] 125 Valid Palindrome (E) | greedy / two pointers |
+| 11/21 (六) | [ ] 15 3Sum (M) · [ ] 11 Container With Most Water (M) · [ ] 75 Sort Colors (M) | two pointers |
+| 11/22 (日) | 🔁 **複習**：本週 Fail / 用 hint 的題目重寫 | |
+
+## Week 2 · Linked list → Sliding window → Binary search → Stack
+
+| 日期 | 題目 | Technique |
+|---|---|---|
+| 11/23 (一) | [ ] 21 Merge Two Sorted Lists (E) · [ ] 141 Linked List Cycle (E) · [ ] 876 Middle of the Linked List (E) · [ ] 19 Remove Nth Node From End (M) | dummy node / fast-slow |
+| 11/24 (二) | [ ] 3 Longest Substring Without Repeating (M) · [ ] 438 Find All Anagrams (M) · [ ] 704 Binary Search (E) | sliding window / binary search |
+| 11/25 (三) | [ ] 278 First Bad Version (E) · [ ] 33 Search in Rotated Sorted Array (M) · [ ] 981 Time Based Key-Value Store (M) | binary search |
+| 11/26 (四) | [ ] 20 Valid Parentheses (E) · [ ] 232 Queue using Stacks (E) · [ ] 844 Backspace String Compare (E) · [ ] 155 Min Stack (M) | stack |
+| 11/27 (五) | [ ] 150 Evaluate RPN (M) · [ ] 739 Daily Temperatures (M) · [ ] 206 Reverse Linked List (E) | monotonic stack / reverse |
+| 11/28 (六) | [ ] 146 LRU Cache (M) · [ ] 226 Invert Binary Tree (E) · [ ] 104 Maximum Depth of Binary Tree (E) | design / tree DFS |
+| 11/29 (日) | 🔁 **複習**：本週 Fail / hint 題 + 重寫 LRU Cache | |
+
+## Week 3 · Tree → Trie → Graph
+
+| 日期 | 題目 | Technique |
+|---|---|---|
+| 11/30 (一) | [ ] 110 Balanced Binary Tree (E) · [ ] 543 Diameter of Binary Tree (E) · [ ] 235 LCA of a BST (E) | tree DFS / BST |
+| 12/1 (二) | [ ] 102 Level Order Traversal (M) · [ ] 199 Right Side View (M) · [ ] 98 Validate BST (M) | tree BFS / BST |
+| 12/2 (三) | [ ] 230 Kth Smallest in a BST (M) · [ ] 236 LCA of a Binary Tree (M) · [ ] 105 Construct from Preorder & Inorder (M) | inorder / DFS / build |
+| 12/3 (四) | [ ] 208 Implement Trie (M) · [ ] 211 Add and Search Words (M) · [ ] 733 Flood Fill (E) | trie / graph DFS |
+| 12/4 (五) | [ ] 200 Number of Islands (M) · [ ] 133 Clone Graph (M) · [ ] 417 Pacific Atlantic Water Flow (M) | graph DFS / BFS |
+| 12/5 (六) | [ ] 994 Rotting Oranges (M) · [ ] 542 01 Matrix (M) · [ ] 1730 Shortest Path to Get Food 🔒 (M) | multi-source BFS |
+| 12/6 (日) | 🔁 **複習**：本週 Fail / hint 題，tree 題各用 recursive 和 iterative 寫一次 | |
+
+## Week 4 · Graph → Heap → Intervals → Simulation → Backtracking
+
+| 日期 | 題目 | Technique |
+|---|---|---|
+| 12/7 (一) | [ ] 721 Accounts Merge (M) · [ ] 207 Course Schedule (M) · [ ] 310 Minimum Height Trees (M) | union find / topological sort |
+| 12/8 (二) | [ ] 973 K Closest Points (M) · [ ] 621 Task Scheduler (M) · [ ] 252 Meeting Rooms 🔒 (E) | heap / intervals |
+| 12/9 (三) | [ ] 57 Insert Interval (M) · [ ] 56 Merge Intervals (M) · [ ] 67 Add Binary (E) · [ ] 13 Roman to Integer (E) | intervals / simulation |
+| 12/10 (四) | [ ] 54 Spiral Matrix (M) · [ ] 8 String to Integer (atoi) (M) · [ ] 78 Subsets (M) | simulation / backtracking |
+| 12/11 (五) | [ ] 46 Permutations (M) · [ ] 39 Combination Sum (M) · [ ] 17 Letter Combinations (M) | backtracking |
+| 12/12 (六) | [ ] 79 Word Search (M) · [ ] 70 Climbing Stairs (E) · [ ] 198 House Robber (M) | backtracking / DP |
+| 12/13 (日) | 🔁 **複習**：本週 Fail / hint 題 + 找朋友做一場 mock interview | |
+
+## Week 5 · DP → 總複習
+
+| 日期 | 題目 | Technique |
+|---|---|---|
+| 12/14 (一) | [ ] 62 Unique Paths (M) · [ ] 322 Coin Change (M) · [ ] 152 Maximum Product Subarray (M) | DP |
+| 12/15 (二) | [ ] 139 Word Break (M) · [ ] 416 Partition Equal Subset Sum (M) · [ ] 5 Longest Palindromic Substring (M) | DP |
+| 12/16 (三) | 🔁 **總複習 1**：`log.md` 裡所有 Fail / hint 的題目重寫；每個 technique 挑 1 題，從空白寫到 AC | |
+| 12/17 (四) | 🔁 **總複習 2**：一場 mock interview（45 分鐘、邊寫邊講）；複習各資料夾 README 的「常見陷阱」；早點睡 | |
+| **12/18 (五)** | 🎯 **面試** | |
+
+---
+
+## 進度
+
+| 週 | 新題 | 主題 |
+|---|---|---|
+| Week 1 | 16 | hashmap、one pass、two pointers |
+| Week 2 | 20 | linked list、sliding window、binary search、stack |
+| Week 3 | 18 | tree、trie、graph |
+| Week 4 | 19 | graph、heap、intervals、simulation、backtracking |
+| Week 5 | 6 | DP |
+| **合計** | **79** | |
