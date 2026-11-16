@@ -8,6 +8,8 @@
 - `roadmap.md` is the technique index of all 80 problems (with folder); tick ✅ when a problem file is added.
 - Problem files: `NNNN-slug.py`. Docstring starts with the title line + problem + editorial links, then
   Approach 1 (brute force) and Approach 2 (better solution), each with complexity.
+- Every problem `.py` ends with a `Say it out loud` section (English comments): each key line of the working solution →
+  literal reading (e.g. `count[ch]` → "count at key ch") + natural interview phrasing; end with the complexity sentence.
 - Keep Roma's own code as written. Mark solutions Claude wrote as reference (`Source:` line); only log Roma's own attempts in `log.md`.
 - **When Roma asks about a line of code, add the explanation as a short end-of-line comment (`# ...`, 繁體中文) on that line in the `.py` file.**
 - After changes: commit, push to the working branch, then fast-forward push to `main`.

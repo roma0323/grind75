@@ -66,3 +66,41 @@ class Solution:
 #         if complement in seen:
 #             return [seen[complement], i]
 #         seen[nums[i]] = i
+
+# ---------- Say it out loud（面試時邊寫邊講的英文） ----------
+# 格式：code  →  照字面唸（literal）  /  面試時自然的講法（natural）
+#
+# seen = {}
+#     literal: "seen equals an empty dict"
+#     natural: "I'll keep a hash map from each number I've seen to its index."
+#
+# for i in range(len(nums)):
+#     literal: "for i in range of length of nums"
+#     natural: "I go through the array once, by index."
+#
+# nums[i]
+#     literal: "nums at index i"  /  "nums of i"
+#
+# complement = target - nums[i]
+#     literal: "complement equals target minus nums of i"
+#     natural: "The number I need to pair with the current one is target minus nums of i."
+#
+# if complement in seen:
+#     literal: "if complement in seen"
+#     natural: "If I've already seen the complement, I found the pair."
+#
+# seen[complement]
+#     literal: "seen at key complement"  /  "seen of complement"
+#     natural: "the index where the complement appeared"
+#
+# return [seen[complement], i]
+#     literal: "return a list of seen of complement and i"
+#     natural: "Return the complement's index and the current index."
+#
+# seen[nums[i]] = i
+#     literal: "seen at nums of i equals i"
+#     natural: "Otherwise, store the current number with its index, so later numbers can find it."
+#
+# Complexity
+#     natural: "One pass, so O of n time; the hash map can hold up to n numbers, so O of n space.
+#               Compared to brute force, I trade space for time: O of n squared down to O of n."

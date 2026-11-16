@@ -75,3 +75,47 @@ class Solution:
 #     return count1 == count2
 #
 # 更短：from collections import Counter → return Counter(s) == Counter(t)
+
+# ---------- Say it out loud（面試時邊寫邊講的英文） ----------
+# 格式：code  →  照字面唸（literal）  /  面試時自然的講法（natural）
+#
+# if len(s) != len(t):
+#     literal: "if length of s is not equal to length of t"
+#     natural: "First, if the two strings have different lengths, they can't be anagrams."
+# return False
+#     literal: "return false"
+#
+# count1, count2 = {}, {}
+#     literal: "count one comma count two equals two empty dicts"
+#     natural: "I'll use two hash maps to count how many times each character appears."
+#
+# for ch in s:
+#     literal: "for ch in s"  /  "for each character ch in s"
+#     natural: "I loop through every character in s."
+#
+# for i in range(len(s)):
+#     literal: "for i in range of length of s"
+#     natural: "I loop over the indices of s, from zero to length minus one."
+#
+# s[i]
+#     literal: "s at index i"  /  "s of i"  /  "s sub i"
+#
+# count1[ch]
+#     literal: "count one at key ch"  /  "count one of ch"
+#     natural: "the count of ch"
+#
+# count1.get(ch, 0)
+#     literal: "count one dot get ch, default zero"
+#     natural: "the current count of ch, or zero if we haven't seen it yet"
+#
+# count1[ch] = count1.get(ch, 0) + 1
+#     literal: "count one at ch equals count one dot get ch comma zero, plus one"
+#     natural: "Increment the count of ch, starting from zero if it's new."
+#
+# return count1 == count2
+#     literal: "return count one equals equals count two"
+#     natural: "They're anagrams exactly when both maps have the same keys and the same counts."
+#
+# Complexity
+#     natural: "This is O of n time, because I visit each character once,
+#               and O of one extra space, since there are at most 26 lowercase letters."
