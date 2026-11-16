@@ -1,5 +1,5 @@
 """
-#1 Two Sum · Easy · Array / Hash
+#1 Two Sum · Easy · Hashmap · Technique: complement lookup
 Problem: https://leetcode.com/problems/two-sum/
 Editorial: https://leetcode.com/problems/two-sum/editorial/
 

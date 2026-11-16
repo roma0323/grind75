@@ -1,5 +1,5 @@
 """
-#125 Valid Palindrome · Easy · Two Pointers / String
+#125 Valid Palindrome · Easy · Array · Technique: two pointers
 Problem: https://leetcode.com/problems/valid-palindrome/
 Editorial: https://leetcode.com/problems/valid-palindrome/editorial/
 

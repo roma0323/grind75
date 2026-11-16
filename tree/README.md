@@ -72,8 +72,17 @@ queue.popleft()     # 從左邊拿出來，O(1)（list.pop(0) 是 O(n)，不要�
 - 交換左右時寫成兩行：`root.left = root.right` 之後原本的 left 就不見了；用 Python 的同時賦值 `a, b = b, a`
 - BFS 用 `list.pop(0)` → 每次 O(n)；改用 `deque.popleft()`
 
+## 常用 technique
+
+| Technique | 什麼時候想到 | 例題 |
+|---|---|---|
+| DFS（recursion） | 答案可以由「左子樹的答案 + 右子樹的答案」組出來 | Invert、Max Depth、Balanced、Diameter、LCA |
+| BFS（level order） | 跟「層」有關：每層的值、每層最右邊 | Level Order Traversal、Right Side View |
+| BST property | 左 < 根 < 右 → 可以只走一邊；inorder 走出來是排序好的 | LCA of BST、Validate BST、Kth Smallest |
+| Build tree | preorder 第一個是 root，到 inorder 找它切左右 | Construct from Preorder and Inorder |
+
 ## 題目
 
-| # | Problem | Difficulty | File |
-|---|---|---|---|
-| 226 | [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) | Easy | [0226-invert-binary-tree.py](0226-invert-binary-tree.py) |
+| # | Problem | Difficulty | Technique | File |
+|---|---|---|---|---|
+| 226 | [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) | Easy | DFS / BFS | [0226-invert-binary-tree.py](0226-invert-binary-tree.py) |

@@ -1,5 +1,5 @@
 """
-#20 Valid Parentheses · Easy · Stack / String
+#20 Valid Parentheses · Easy · Stack · Technique: matching
 Problem: https://leetcode.com/problems/valid-parentheses/
 Editorial: https://leetcode.com/problems/valid-parentheses/editorial/
 

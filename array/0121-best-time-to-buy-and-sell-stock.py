@@ -1,5 +1,5 @@
 """
-#121 Best Time to Buy and Sell Stock · Easy · Array
+#121 Best Time to Buy and Sell Stock · Easy · Array · Technique: one pass (track min)
 Problem: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
 Editorial: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/editorial/
 

@@ -63,8 +63,17 @@ Tree 只會往下走，不會繞回來；**graph 會繞回來**（A 的鄰居是
 - `image[r][c]` 是先列後行，別寫反
 - Python 預設遞迴深度約 1000 層，格子很大時 DFS 可能 `RecursionError` → 改用 BFS
 
+## 常用 technique
+
+| Technique | 什麼時候想到 | 例題 |
+|---|---|---|
+| DFS / BFS 走訪 | 找連通的一塊、數有幾塊 | Flood Fill、Number of Islands、Clone Graph、Pacific Atlantic |
+| Multi-source BFS | 從很多起點同時往外擴，算最短距離 / 時間 | Rotting Oranges、01 Matrix、Shortest Path to Get Food |
+| Union Find | 一直把東西合併成群，問誰跟誰同一群 | Accounts Merge |
+| Topological sort | 有先後依賴（先修課）→ 不斷拿掉 in-degree = 0 的點 | Course Schedule、Minimum Height Trees |
+
 ## 題目
 
-| # | Problem | Difficulty | File |
-|---|---|---|---|
-| 733 | [Flood Fill](https://leetcode.com/problems/flood-fill/) | Easy | [0733-flood-fill.py](0733-flood-fill.py) |
+| # | Problem | Difficulty | Technique | File |
+|---|---|---|---|---|
+| 733 | [Flood Fill](https://leetcode.com/problems/flood-fill/) | Easy | DFS / BFS | [0733-flood-fill.py](0733-flood-fill.py) |

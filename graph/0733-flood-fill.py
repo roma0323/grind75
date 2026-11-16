@@ -1,5 +1,5 @@
 """
-#733 Flood Fill · Easy · Graph / DFS / BFS / Matrix
+#733 Flood Fill · Easy · Graph · Technique: DFS / BFS
 Problem: https://leetcode.com/problems/flood-fill/
 Editorial: https://leetcode.com/problems/flood-fill/editorial/
 

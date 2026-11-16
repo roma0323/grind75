@@ -1,5 +1,8 @@
 # Array（Python `list`）
 
+> 放在這裡的題目：**除了 array / index 之外，不需要別的工具**就能解。
+> input 是 string 也算（string 就是一排字元）。DP 的 dp table、backtracking 的 path 也都是 array。
+
 ## 這是什麼
 
 一排**連續存放**的元素，每個位置有編號（index），從 0 開始。
@@ -31,12 +34,6 @@ for i, p in enumerate(prices): ... # 同時要 index 和值
 | `arr[a:b]` slice | O(b − a)，會複製 |
 | `sort()` | O(n log n) |
 
-## 什麼時候想到哪種技巧
-
-- **一路掃過去，順便記住「到目前為止」的某個值**（最小值、最大值、總和）→ 雙迴圈常常能降成一個迴圈（例：Best Time to Buy and Sell Stock 記最低價）
-- **找「某一對」元素** → 先想 hashmap（Two Sum）或排序 + 兩個指標
-- **連續一段（subarray）** → prefix sum、sliding window（之後的題目會遇到）
-
 ## 常見陷阱
 
 - **Off-by-one**：`range(len(a))` 是 0 到 len−1；用 `a[i + 1]` 時迴圈要少跑一次
@@ -44,8 +41,106 @@ for i, p in enumerate(prices): ... # 同時要 index 和值
 - 一邊走訪一邊刪除元素 → index 會亂掉
 - slice（`a[1:]`）會複製一份，佔 O(n) 空間
 
+---
+
+# 常用 technique
+
+| Technique | 什麼時候想到 |
+|---|---|
+| [One pass / prefix / greedy](#one-pass--prefix--greedy) | 一路掃過去，順便記住「到目前為止」的某個值 |
+| [Two pointers](#two-pointers) | 對稱 / 回文、已排序找一對數、原地修改 |
+| [Binary search](#binary-search) | 已排序、要求 O(log n)、答案有單調性 |
+| Intervals | 區間合併 / 插入：先照起點 sort，再一個一個比 |
+| Simulation | 照題意一步一步做，沒有特別套路（Spiral Matrix、atoi） |
+| Backtracking | 列出所有組合 / 排列 / 子集合：選 → 遞迴 → 撤銷 |
+| DP | 大問題可以拆成重疊的小問題，用 dp array 記住小問題的答案 |
+
+## One pass / prefix / greedy
+
+- 雙迴圈常常能降成一個迴圈：掃過去時順便記住「到目前為止」的最小值、最大值、總和
+- 例：Best Time to Buy and Sell Stock 記最低價；Maximum Subarray（Kadane）記「以這格結尾的最大和」
+- **Prefix sum**：`prefix[i]` = 前 i 個的總和 → 任一段 `a[l:r]` 的和 = `prefix[r] - prefix[l]`，O(1)
+
+## Two pointers
+
+同時用兩個 index（指標）在資料上移動，每一步根據比較結果決定移哪一個。
+
+```
+1) 從兩端往中間（相向）
+   left →               ← right
+   [a, b, c, d, c, b, a]
+
+2) 同方向，一快一慢
+   slow →
+   fast →→
+   [1, 1, 2, 3, 3, 4]
+```
+
+```python
+left, right = 0, len(s) - 1
+while left < right:
+    # 比較 s[left] 和 s[right]
+    left += 1
+    right -= 1
+```
+
+**為什麼快**：暴力解常常是雙迴圈 O(n²)，或是先複製一份資料 O(n) 空間。兩個指標**每一步至少有一個往前走**，總共最多走 n 步 → **O(n) time**，只用兩個整數 → **O(1) space**。
+
+**什麼時候想到它**
+- **對稱 / 回文**：頭尾一起比（Valid Palindrome）
+- **已排序的 array 找一對數**：和太小就移 left、太大就移 right（3Sum）
+- **原地（in-place）修改 array**：一個指標讀、一個指標寫（Sort Colors）
+- Linked list 的快慢指標 → 見 `linked-list/`
+
+**常見陷阱**
+- `left < right` 還是 `left <= right`：中間那一個要不要比？（回文題中間那一個不用比）
+- 內層 `while` 跳過字元時忘了也檢查 `left < right` → 可能跑出界（例：整串都是符號 `",."`）
+- 比較完忘了移動指標 → 無窮迴圈
+
+## Binary search
+
+在**已排序**的資料裡找東西：每次看中間那個，就能丟掉一半不可能的範圍。像翻字典找 "m"：翻到中間看到 "p"，就知道要往前，後半本直接不看。
+
+```
+找 9：
+index: 0   1   2   3   4   5
+nums: [-1, 0,  3,  5,  9,  12]
+       L       M           R     nums[M]=3 < 9 → 答案在右半，L = M+1
+                   L   M   R     nums[M]=9 → 找到
+```
+
+```python
+left, right = 0, len(nums) - 1
+while left <= right:
+    mid = (left + right) // 2
+    if nums[mid] == target:
+        return mid
+    elif nums[mid] < target:
+        left = mid + 1      # mid 已經看過、太小 → 丟掉 mid 和左邊
+    else:
+        right = mid - 1     # mid 已經看過、太大 → 丟掉 mid 和右邊
+return -1
+```
+
+**為什麼是 O(log n)**：每一步範圍砍半，n → n/2 → n/4 → … → 1，最多 log₂n 次。n = 10⁴ 時，線性掃描最多 10000 步，二分搜尋最多約 14 步。
+
+**什麼時候想到它**
+- 資料**已排序**，要找某個值或某個位置
+- 題目要求 **O(log n)**
+- 答案有「單調性」：某個點之前都不行、之後都行（First Bad Version）→ 二分找那個分界點
+
+**常見陷阱**
+- `while left <= right`（有 `=`）：範圍只剩一個元素時也要檢查
+- `left = mid + 1` / `right = mid - 1`：忘了 ±1 → `left == right` 時 mid 不變，**無窮迴圈**
+- `//` 是整數除法；`/` 會得到小數，不能當 index
+- 其他語言要寫 `left + (right - left) // 2` 避免整數溢位；Python 不會溢位，但面試時可以提一句
+
+---
+
 ## 題目
 
-| # | Problem | Difficulty | File |
-|---|---|---|---|
-| 121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | [0121-best-time-to-buy-and-sell-stock.py](0121-best-time-to-buy-and-sell-stock.py) |
+| # | Problem | Difficulty | Technique | File |
+|---|---|---|---|---|
+| 121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | one pass (track min) | [0121-best-time-to-buy-and-sell-stock.py](0121-best-time-to-buy-and-sell-stock.py) |
+| 125 | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) | Easy | two pointers | [0125-valid-palindrome.py](0125-valid-palindrome.py) |
+| 704 | [Binary Search](https://leetcode.com/problems/binary-search/) | Easy | binary search | [0704-binary-search.py](0704-binary-search.py) |

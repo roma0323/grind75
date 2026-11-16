@@ -1,5 +1,5 @@
 """
-#704 Binary Search · Easy · Binary Search / Array
+#704 Binary Search · Easy · Array · Technique: binary search
 Problem: https://leetcode.com/problems/binary-search/
 Editorial: https://leetcode.com/problems/binary-search/editorial/
 

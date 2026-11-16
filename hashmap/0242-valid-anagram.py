@@ -1,5 +1,5 @@
 """
-#242 Valid Anagram · Easy · Hashmap / String / Sorting
+#242 Valid Anagram · Easy · Hashmap · Technique: counting
 Problem: https://leetcode.com/problems/valid-anagram/
 Editorial: https://leetcode.com/problems/valid-anagram/editorial/
 

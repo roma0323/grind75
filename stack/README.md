@@ -37,8 +37,17 @@ not stack             # 是否為空 → True / False
 - 空 stack 直接 `pop()` 或 `[-1]` → `IndexError`；先檢查 `if stack`
 - 迴圈結束後忘了檢查 stack 是否為空（例：`"(("` 沒有錯誤的 close，但仍然無效）
 
+## 常用 technique
+
+| Technique | 什麼時候想到 | 例題 |
+|---|---|---|
+| Matching | 配對 / 巢狀：最近打開的要最先關掉 | Valid Parentheses |
+| Evaluate / simulate | 遇到運算子就拿頂端兩個數來算；退格就 pop | Evaluate RPN、Backspace String Compare |
+| Design | 用一個或兩個 stack 實作別的功能 | Min Stack、Implement Queue using Stacks |
+| Monotonic stack | 找「下一個更大 / 更小」：stack 保持遞增或遞減 | Daily Temperatures |
+
 ## 題目
 
-| # | Problem | Difficulty | File |
-|---|---|---|---|
-| 20 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | Easy | [0020-valid-parentheses.py](0020-valid-parentheses.py) |
+| # | Problem | Difficulty | Technique | File |
+|---|---|---|---|---|
+| 20 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | Easy | matching | [0020-valid-parentheses.py](0020-valid-parentheses.py) |

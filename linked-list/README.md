@@ -61,8 +61,18 @@ node.next = node.next.next
 - 忘了把最後一個 node 的 `next` 設成 `None` → 形成環或接到舊的 node
 - 空串列（`head is None`）要當場處理
 
+## 常用 technique
+
+| Technique | 什麼時候想到 | 例題 |
+|---|---|---|
+| Dummy node | 新串列的 head 可能會變 → 前面放一個假 node | Merge Two Sorted Lists、Remove Nth Node |
+| Reverse | `prev`、`cur`、`nxt` 三個變數一路改方向 | Reverse Linked List |
+| Fast / slow pointers | slow 走 1 步、fast 走 2 步 → 找中點、判斷環 | Middle of the Linked List、Linked List Cycle |
+| Gap pointers | 先讓一個指標走 n 步，兩個再一起走 | Remove Nth Node From End of List |
+| Design | hashmap 找 node + doubly linked list 調順序 | LRU Cache |
+
 ## 題目
 
-| # | Problem | Difficulty | File |
-|---|---|---|---|
-| 21 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | Easy | [0021-merge-two-sorted-lists.py](0021-merge-two-sorted-lists.py) |
+| # | Problem | Difficulty | Technique | File |
+|---|---|---|---|---|
+| 21 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | Easy | dummy node + two pointers | [0021-merge-two-sorted-lists.py](0021-merge-two-sorted-lists.py) |

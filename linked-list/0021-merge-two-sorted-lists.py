@@ -1,5 +1,5 @@
 """
-#21 Merge Two Sorted Lists · Easy · Linked List
+#21 Merge Two Sorted Lists · Easy · Linked List · Technique: dummy node + two pointers
 Problem: https://leetcode.com/problems/merge-two-sorted-lists/
 Editorial: https://leetcode.com/problems/merge-two-sorted-lists/editorial/
 

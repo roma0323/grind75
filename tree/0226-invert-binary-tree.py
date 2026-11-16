@@ -1,5 +1,5 @@
 """
-#226 Invert Binary Tree · Easy · Tree / DFS / BFS
+#226 Invert Binary Tree · Easy · Tree · Technique: DFS / BFS
 Problem: https://leetcode.com/problems/invert-binary-tree/
 Editorial: https://leetcode.com/problems/invert-binary-tree/editorial/
 

@@ -1,143 +1,163 @@
-# Grind 75 Roadmap（按主題）
+# Grind 75 Roadmap（Technique 索引）
 
 來源：[Grind 75](https://www.techinterviewhandbook.org/grind75/?hours=13&weeks=5&difficulty=Easy&difficulty=Medium)，設定為 5 weeks、13 hours/week、Easy + Medium，共 **80 題**（Easy 27、Medium 53）。
 
-依主題分類。建議照下面的順序刷：同一個主題連續做完，再進下一個。全部刷完一輪之後，照 `log.md` 的 Next 日期混著複習。
+- **資料夾** = 拿來解題的工具（資料結構）→ 想理解資料結構，看各資料夾的 `README.md`
+- **這份索引** = 照 technique 排 → 想按主題刷題，照下面的順序一段一段做
+
+同一個 technique 連續做完，再進下一個。全部刷完一輪之後，照 `log.md` 的 Next 日期混著複習。
 
 ✅ = repo 裡已經有檔案 · 🔒 = LeetCode Premium（可改用 LintCode 上的同一題）
 
-## 1. HashMap / Set（`hashmap/`）
-| # | Problem | Diff | |
-|---|---|---|---|
-| 1 | Two Sum | E | ✅ |
-| 242 | Valid Anagram | E | ✅ |
-| 383 | Ransom Note | E | |
-| 409 | Longest Palindrome | E | |
-| 217 | Contains Duplicate | E | |
-| 49 | Group Anagrams | M | |
-| 36 | Valid Sudoku | M | |
+## 1. Hashmap lookup / counting
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 1 | Two Sum | E | `hashmap/` | ✅ |
+| 242 | Valid Anagram | E | `hashmap/` | ✅ |
+| 383 | Ransom Note | E | `hashmap/` | |
+| 409 | Longest Palindrome | E | `hashmap/` | |
+| 217 | Contains Duplicate | E | `hashmap/` | |
+| 49 | Group Anagrams | M | `hashmap/` | |
+| 36 | Valid Sudoku | M | `hashmap/` | |
 
-## 2. Array（`array/`）：prefix / Kadane / greedy
-| # | Problem | Diff | |
-|---|---|---|---|
-| 121 | Best Time to Buy and Sell Stock | E | ✅ |
-| 169 | Majority Element | E | |
-| 53 | Maximum Subarray | M | |
-| 238 | Product of Array Except Self | M | |
-| 134 | Gas Station（greedy） | M | |
-| 31 | Next Permutation | M | |
+## 2. One pass / prefix / greedy
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 121 | Best Time to Buy and Sell Stock | E | `array/` | ✅ |
+| 169 | Majority Element | E | `array/` | |
+| 53 | Maximum Subarray（Kadane） | M | `array/` | |
+| 238 | Product of Array Except Self（prefix / suffix） | M | `array/` | |
+| 134 | Gas Station（greedy） | M | `array/` | |
+| 31 | Next Permutation | M | `array/` | |
 
-## 3. Two Pointers（`two-pointers/`）
-| # | Problem | Diff | |
-|---|---|---|---|
-| 125 | Valid Palindrome | E | ✅ |
-| 15 | 3Sum | M | |
-| 11 | Container With Most Water | M | |
-| 75 | Sort Colors | M | |
+## 3. Two pointers
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 125 | Valid Palindrome | E | `array/` | ✅ |
+| 15 | 3Sum | M | `array/` | |
+| 11 | Container With Most Water | M | `array/` | |
+| 75 | Sort Colors | M | `array/` | |
+| 141 | Linked List Cycle（fast / slow） | E | `linked-list/` | |
+| 876 | Middle of the Linked List（fast / slow） | E | `linked-list/` | |
+| 19 | Remove Nth Node From End of List | M | `linked-list/` | |
 
-## 4. Sliding Window（`sliding-window/`）
-| # | Problem | Diff | |
-|---|---|---|---|
-| 3 | Longest Substring Without Repeating Characters | M | |
-| 438 | Find All Anagrams in a String | M | |
+## 4. Sliding window
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 3 | Longest Substring Without Repeating Characters | M | `hashmap/` | |
+| 438 | Find All Anagrams in a String | M | `hashmap/` | |
 
-## 5. Binary Search（`binary-search/`）
-| # | Problem | Diff | |
-|---|---|---|---|
-| 704 | Binary Search | E | ✅ |
-| 278 | First Bad Version | E | |
-| 33 | Search in Rotated Sorted Array | M | |
-| 981 | Time Based Key-Value Store | M | |
+## 5. Binary search
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 704 | Binary Search | E | `array/` | ✅ |
+| 278 | First Bad Version | E | `array/` | |
+| 33 | Search in Rotated Sorted Array | M | `array/` | |
+| 981 | Time Based Key-Value Store | M | `hashmap/` | |
 
-## 6. Stack（`stack/`）：含 monotonic stack
-| # | Problem | Diff | |
-|---|---|---|---|
-| 20 | Valid Parentheses | E | ✅ |
-| 232 | Implement Queue using Stacks | E | |
-| 844 | Backspace String Compare | E | |
-| 155 | Min Stack | M | |
-| 150 | Evaluate Reverse Polish Notation | M | |
-| 739 | Daily Temperatures（monotonic stack） | M | |
+## 6. Stack：matching / design / monotonic
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 20 | Valid Parentheses | E | `stack/` | ✅ |
+| 232 | Implement Queue using Stacks | E | `stack/` | |
+| 844 | Backspace String Compare | E | `stack/` | |
+| 155 | Min Stack | M | `stack/` | |
+| 150 | Evaluate Reverse Polish Notation | M | `stack/` | |
+| 739 | Daily Temperatures（monotonic stack） | M | `stack/` | |
 
-## 7. Linked List（`linked-list/`）
-| # | Problem | Diff | |
-|---|---|---|---|
-| 21 | Merge Two Sorted Lists | E | ✅ |
-| 206 | Reverse Linked List | E | |
-| 141 | Linked List Cycle | E | |
-| 876 | Middle of the Linked List | E | |
-| 19 | Remove Nth Node From End of List | M | |
-| 146 | LRU Cache（hashmap + doubly linked list） | M | |
+## 7. Linked list：dummy node / reverse / design
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 21 | Merge Two Sorted Lists | E | `linked-list/` | ✅ |
+| 206 | Reverse Linked List | E | `linked-list/` | |
+| 146 | LRU Cache | M | `linked-list/` | |
 
-## 8. Tree（`tree/`）：recursive 和 iterative 都要會
-| # | Problem | Diff | |
-|---|---|---|---|
-| 226 | Invert Binary Tree | E | ✅ |
-| 104 | Maximum Depth of Binary Tree | E | |
-| 110 | Balanced Binary Tree | E | |
-| 543 | Diameter of Binary Tree | E | |
-| 235 | Lowest Common Ancestor of a BST | E | |
-| 102 | Binary Tree Level Order Traversal | M | |
-| 199 | Binary Tree Right Side View | M | |
-| 98 | Validate Binary Search Tree | M | |
-| 230 | Kth Smallest Element in a BST | M | |
-| 236 | Lowest Common Ancestor of a Binary Tree | M | |
-| 105 | Construct Binary Tree from Preorder and Inorder Traversal | M | |
+## 8. Tree：DFS / BFS / BST
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 226 | Invert Binary Tree | E | `tree/` | ✅ |
+| 104 | Maximum Depth of Binary Tree | E | `tree/` | |
+| 110 | Balanced Binary Tree | E | `tree/` | |
+| 543 | Diameter of Binary Tree | E | `tree/` | |
+| 235 | Lowest Common Ancestor of a BST | E | `tree/` | |
+| 102 | Binary Tree Level Order Traversal（BFS） | M | `tree/` | |
+| 199 | Binary Tree Right Side View（BFS） | M | `tree/` | |
+| 98 | Validate Binary Search Tree | M | `tree/` | |
+| 230 | Kth Smallest Element in a BST（inorder） | M | `tree/` | |
+| 236 | Lowest Common Ancestor of a Binary Tree | M | `tree/` | |
+| 105 | Construct Binary Tree from Preorder and Inorder Traversal | M | `tree/` | |
 
-## 9. Trie（`trie/`）
-| # | Problem | Diff | |
-|---|---|---|---|
-| 208 | Implement Trie (Prefix Tree) | M | |
-| 211 | Design Add and Search Words Data Structure | M | |
+## 9. Trie
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 208 | Implement Trie (Prefix Tree) | M | `trie/` | |
+| 211 | Design Add and Search Words Data Structure | M | `trie/` | |
 
-## 10. Graph：BFS / DFS / Topological sort（`graph/`）
-| # | Problem | Diff | |
-|---|---|---|---|
-| 733 | Flood Fill | E | ✅ |
-| 200 | Number of Islands | M | |
-| 133 | Clone Graph | M | |
-| 994 | Rotting Oranges | M | |
-| 542 | 01 Matrix | M | |
-| 1730 | Shortest Path to Get Food 🔒 | M | |
-| 417 | Pacific Atlantic Water Flow | M | |
-| 721 | Accounts Merge（Union Find / DFS） | M | |
-| 207 | Course Schedule（topological sort） | M | |
-| 310 | Minimum Height Trees（topological sort） | M | |
+## 10. Graph：BFS / DFS / union find / topological sort
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 733 | Flood Fill | E | `graph/` | ✅ |
+| 200 | Number of Islands | M | `graph/` | |
+| 133 | Clone Graph | M | `graph/` | |
+| 417 | Pacific Atlantic Water Flow | M | `graph/` | |
+| 994 | Rotting Oranges（multi-source BFS） | M | `graph/` | |
+| 542 | 01 Matrix（multi-source BFS） | M | `graph/` | |
+| 1730 | Shortest Path to Get Food 🔒 | M | `graph/` | |
+| 721 | Accounts Merge（union find） | M | `graph/` | |
+| 207 | Course Schedule（topological sort） | M | `graph/` | |
+| 310 | Minimum Height Trees（topological sort） | M | `graph/` | |
 
-## 11. Heap / Priority Queue（`heap/`）
-| # | Problem | Diff | |
-|---|---|---|---|
-| 973 | K Closest Points to Origin | M | |
-| 621 | Task Scheduler | M | |
+## 11. Heap / top K
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 973 | K Closest Points to Origin | M | `heap/` | |
+| 621 | Task Scheduler | M | `heap/` | |
 
-## 12. Intervals / Matrix / String / Math（`array/`）
-| # | Problem | Diff | |
-|---|---|---|---|
-| 252 | Meeting Rooms 🔒 | E | |
-| 13 | Roman to Integer | E | |
-| 67 | Add Binary | E | |
-| 57 | Insert Interval | M | |
-| 56 | Merge Intervals | M | |
-| 54 | Spiral Matrix | M | |
-| 8 | String to Integer (atoi) | M | |
+## 12. Intervals
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 252 | Meeting Rooms 🔒 | E | `array/` | |
+| 57 | Insert Interval | M | `array/` | |
+| 56 | Merge Intervals | M | `array/` | |
 
-## 13. Backtracking（`backtracking/`）
-| # | Problem | Diff | |
-|---|---|---|---|
-| 78 | Subsets | M | |
-| 46 | Permutations | M | |
-| 39 | Combination Sum | M | |
-| 17 | Letter Combinations of a Phone Number | M | |
-| 79 | Word Search | M | |
+## 13. Simulation / math
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 67 | Add Binary | E | `array/` | |
+| 13 | Roman to Integer | E | `hashmap/` | |
+| 54 | Spiral Matrix | M | `array/` | |
+| 8 | String to Integer (atoi) | M | `array/` | |
 
-## 14. Dynamic Programming（`dp/`）
-| # | Problem | Diff | |
-|---|---|---|---|
-| 70 | Climbing Stairs | E | |
-| 198 | House Robber | M | |
-| 62 | Unique Paths | M | |
-| 322 | Coin Change | M | |
-| 152 | Maximum Product Subarray | M | |
-| 139 | Word Break | M | |
-| 416 | Partition Equal Subset Sum | M | |
-| 5 | Longest Palindromic Substring | M | |
+## 14. Backtracking
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 78 | Subsets | M | `array/` | |
+| 46 | Permutations | M | `array/` | |
+| 39 | Combination Sum | M | `array/` | |
+| 17 | Letter Combinations of a Phone Number | M | `array/` | |
+| 79 | Word Search | M | `array/` | |
+
+## 15. Dynamic programming
+| # | Problem | Diff | Folder | |
+|---|---|---|---|---|
+| 70 | Climbing Stairs | E | `array/` | |
+| 198 | House Robber | M | `array/` | |
+| 62 | Unique Paths | M | `array/` | |
+| 322 | Coin Change | M | `array/` | |
+| 152 | Maximum Product Subarray | M | `array/` | |
+| 139 | Word Break | M | `array/` | |
+| 416 | Partition Equal Subset Sum | M | `array/` | |
+| 5 | Longest Palindromic Substring | M | `array/` | |
+
+## 各資料夾題數
+
+| Folder | 題數 |
+|---|---|
+| `array/` | 32 |
+| `hashmap/` | 11 |
+| `tree/` | 11 |
+| `graph/` | 10 |
+| `stack/` | 6 |
+| `linked-list/` | 6 |
+| `trie/` | 2 |
+| `heap/` | 2 |

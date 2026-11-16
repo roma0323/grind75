@@ -50,9 +50,21 @@ groups["x"].append(1)       # 不會 KeyError
 - key 必須 hashable：`int`、`str`、`tuple` 可以；`list`、`dict` 不行（要轉成 `tuple`）
 - 「先查再存」還是「先存再查」順序會影響答案（Two Sum：要先查，否則會配到自己）
 
+## 常用 technique
+
+| Technique | 什麼時候想到 | 例題 |
+|---|---|---|
+| Complement lookup | 找「另一半」：存看過的，查 `target - x` 在不在 | Two Sum |
+| Counting | 比較出現次數：`Counter` 或 dict 計數 | Valid Anagram、Ransom Note、Longest Palindrome |
+| Mapping table | 固定的對照表（符號 → 數值） | Roman to Integer |
+| Grouping | 同一個特徵的放一起：特徵當 key | Group Anagrams |
+| Seen set | 只要知道「看過沒」→ 用 `set` | Contains Duplicate、Valid Sudoku |
+| Sliding window + set / counter | 連續一段的條件，用 set / counter 記窗口內容 | Longest Substring Without Repeating Characters、Find All Anagrams |
+| Hashmap + binary search | 每個 key 底下是排序好的 list，再二分 | Time Based Key-Value Store |
+
 ## 題目
 
-| # | Problem | Difficulty | File |
-|---|---|---|---|
-| 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | [0001-two-sum.py](0001-two-sum.py) |
-| 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | Easy | [0242-valid-anagram.py](0242-valid-anagram.py) |
+| # | Problem | Difficulty | Technique | File |
+|---|---|---|---|---|
+| 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | complement lookup | [0001-two-sum.py](0001-two-sum.py) |
+| 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | Easy | counting | [0242-valid-anagram.py](0242-valid-anagram.py) |
