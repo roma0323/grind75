@@ -62,7 +62,7 @@ class Solution:
         rows, cols = len(image), len(image[0])
 
         image[sr][sc] = color
-        queue = deque([(sr, sc)])
+        queue = deque([(sr, sc)])  # (sr, sc) 是 tuple（座標綁成一組）；[ ] 包成 list 交給 deque → 隊伍裡一開始排 1 個座標。等於 queue = deque(); queue.append((sr, sc))
         while queue:
             r, c = queue.popleft()
             for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
