@@ -77,44 +77,49 @@ class Solution:
 # 更短：from collections import Counter → return Counter(s) == Counter(t)
 
 # ---------- Say it out loud（面試時邊寫邊講的英文） ----------
-# 格式：code  →  照字面唸（literal）  /  面試時自然的講法（natural）
+# 只唸正確版本（Approach 2）。格式：code → literal（照字面唸） / natural（面試時自然的講法）
 #
 # if len(s) != len(t):
 #     literal: "if length of s is not equal to length of t"
 #     natural: "First, if the two strings have different lengths, they can't be anagrams."
+#
 # return False
 #     literal: "return false"
 #
-# count1, count2 = {}, {}
-#     literal: "count one comma count two equals two empty dicts"
-#     natural: "I'll use two hash maps to count how many times each character appears."
+# count = {}
+#     literal: "count equals an empty dict"
+#     natural: "I'll use one hash map to count each character."
 #
 # for ch in s:
 #     literal: "for ch in s"  /  "for each character ch in s"
 #     natural: "I loop through every character in s."
 #
-# for i in range(len(s)):
-#     literal: "for i in range of length of s"
-#     natural: "I loop over the indices of s, from zero to length minus one."
-#
-# s[i]
-#     literal: "s at index i"  /  "s of i"  /  "s sub i"
-#
-# count1[ch]
-#     literal: "count one at key ch"  /  "count one of ch"
+# count[ch]
+#     literal: "count at key ch"  /  "count of ch"
 #     natural: "the count of ch"
 #
-# count1.get(ch, 0)
-#     literal: "count one dot get ch, default zero"
+# count.get(ch, 0)
+#     literal: "count dot get ch, default zero"
 #     natural: "the current count of ch, or zero if we haven't seen it yet"
 #
-# count1[ch] = count1.get(ch, 0) + 1
-#     literal: "count one at ch equals count one dot get ch comma zero, plus one"
+# count[ch] = count.get(ch, 0) + 1
+#     literal: "count at ch equals count dot get ch comma zero, plus one"
 #     natural: "Increment the count of ch, starting from zero if it's new."
 #
-# return count1 == count2
-#     literal: "return count one equals equals count two"
-#     natural: "They're anagrams exactly when both maps have the same keys and the same counts."
+# for ch in t:
+#     natural: "Then I go through t."
+#
+# count[ch] = count.get(ch, 0) - 1
+#     literal: "count at ch equals count dot get ch comma zero, minus one"
+#     natural: "Decrement the count of ch, because t uses one of them."
+#
+# if count[ch] < 0:
+#     literal: "if count of ch is less than zero"
+#     natural: "If a count goes below zero, t has more of that character than s."
+#
+# return True
+#     natural: "If I finish without going negative, the lengths are equal and every count
+#               balances out, so it's an anagram."
 #
 # Complexity
 #     natural: "This is O of n time, because I visit each character once,
