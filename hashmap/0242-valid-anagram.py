@@ -77,49 +77,47 @@ class Solution:
 # 更短：from collections import Counter → return Counter(s) == Counter(t)
 
 # ---------- Say it out loud（面試時邊寫邊講的英文） ----------
-# 只唸正確版本（Approach 2）。格式：code → literal（照字面唸） / natural（面試時自然的講法）
+# 只唸正確版本（Approach 2），一行對一行。格式：code → literal（照字面唸） / natural（面試時自然的講法）
 #
 # if len(s) != len(t):
 #     literal: "if length of s is not equal to length of t"
-#     natural: "First, if the two strings have different lengths, they can't be anagrams."
+#     natural: "First, if the two strings have different lengths, they can't be anagrams,"
 #
-# return False
+#     return False
 #     literal: "return false"
+#     natural: "so I return false right away."
 #
 # count = {}
 #     literal: "count equals an empty dict"
 #     natural: "I'll use one hash map to count each character."
 #
 # for ch in s:
-#     literal: "for ch in s"  /  "for each character ch in s"
-#     natural: "I loop through every character in s."
+#     literal: "for ch in s"
+#     natural: "I loop through every character in s,"
 #
-# count[ch]
-#     literal: "count at key ch"  /  "count of ch"
-#     natural: "the count of ch"
-#
-# count.get(ch, 0)
-#     literal: "count dot get ch, default zero"
-#     natural: "the current count of ch, or zero if we haven't seen it yet"
-#
-# count[ch] = count.get(ch, 0) + 1
-#     literal: "count at ch equals count dot get ch comma zero, plus one"
-#     natural: "Increment the count of ch, starting from zero if it's new."
+#     count[ch] = count.get(ch, 0) + 1
+#     literal: "count at key ch equals count dot get ch, default zero, plus one"
+#     natural: "and increment its count, starting from zero if it's new."
 #
 # for ch in t:
-#     natural: "Then I go through t."
+#     literal: "for ch in t"
+#     natural: "Then I loop through every character in t,"
 #
-# count[ch] = count.get(ch, 0) - 1
-#     literal: "count at ch equals count dot get ch comma zero, minus one"
-#     natural: "Decrement the count of ch, because t uses one of them."
+#     count[ch] = count.get(ch, 0) - 1
+#     literal: "count at key ch equals count dot get ch, default zero, minus one"
+#     natural: "and decrement its count, because t uses one of them."
 #
-# if count[ch] < 0:
-#     literal: "if count of ch is less than zero"
-#     natural: "If a count goes below zero, t has more of that character than s."
+#     if count[ch] < 0:
+#     literal: "if count at key ch is less than zero"
+#     natural: "If a count goes below zero, t has more of that character than s,"
+#
+#         return False
+#     natural: "so it's not an anagram."
 #
 # return True
-#     natural: "If I finish without going negative, the lengths are equal and every count
-#               balances out, so it's an anagram."
+#     literal: "return true"
+#     natural: "If I finish without any count going negative, every character balances out,
+#               so it's an anagram."
 #
 # Complexity
 #     natural: "This is O of n time, because I visit each character once,
