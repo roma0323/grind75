@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-16 | 1 | Two Sum | Hashmap | 3 | ? | N | Fail | Python syntax（宣告、dict、`in`）；存了 complement 而不是 nums[i]；回傳值不是 index | 2026-11-18 |
 | 2026-11-10 | 1 | Two Sum | Array / Hash | 2 | ? | ? | AC | | 2026-11-14 |
 | 2026-11-09 | 1 | Two Sum | Array / Hash | 1 | ? | H | Fail→AC | syntax, index-vs-value | 2026-11-11 |
 

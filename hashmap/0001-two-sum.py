@@ -14,7 +14,10 @@ Approach 2 — Better solution
   target - nums[i] was already seen
   Complexity: O(n) time, O(n) space
 
-Next: try 3 — redo from blank, no hints
+  Try 3 · 2026-11-16 · Not accepted — idea right, Python syntax + 2 logic bugs
+  (see "Try 3" at the bottom; mistakes marked with # ❌)
+
+Next: try 4 — 2026-11-18, redo from blank, no hints
 """
 
 
@@ -40,3 +43,26 @@ class Solution:
             hashmap[nums[i]] = i
         # Return an empty list if no solution is found
         return []
+
+
+# ---------- Try 3 · 2026-11-16 · Roma 從空白寫（原樣保留，# ❌ 是要改的地方） ----------
+# 這段不是合法的 Python，放在字串裡讓檔案還能執行。
+TRY_3 = r"""
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+      int complement                                # ❌ Python 不用宣告型別，直接 complement = ... 就好；這行要刪
+      hash                                          # ❌ 要建立空 dict：seen = {}；另外 hash 是內建函式名稱，別拿來當變數
+      for i in range(len(nums)):
+          complement = targe - nums[i]              # ❌ typo：targe → target
+          if hash contain complement:               # ❌ Python 寫法是 if complement in seen:
+             return (complement[] , nums[i])        # ❌ 題目要回傳 index 不是值 → return [seen[complement], i]
+          hash+= complement                         # ❌ 要存「現在這個數 → 它的 index」：seen[nums[i]] = i（存 complement 的話，下一行查的東西就對不上）
+"""
+# ✅ 思路是對的：one pass，邊走邊查 complement 有沒有看過。
+# 改好的版本：
+#     seen = {}
+#     for i in range(len(nums)):
+#         complement = target - nums[i]
+#         if complement in seen:
+#             return [seen[complement], i]
+#         seen[nums[i]] = i
