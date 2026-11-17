@@ -76,49 +76,85 @@ class Solution:
 #
 # 更短：from collections import Counter → return Counter(s) == Counter(t)
 
-# ---------- Say it out loud（面試時邊寫邊講的英文） ----------
-# 只唸正確版本（Approach 2），一行對一行。格式：code → literal（照字面唸） / natural（面試時自然的講法）
-#
+# ---------- Interview walkthrough（照面試流程，全英文） ----------
+# 流程：1 Clarify → 2 Approach → 3 Code (say it out loud) → 4 Test → 5 Complexity → 6 Follow-up
+# 只用正確版本（Approach 2）。
+
+# ── 1. Clarify（先用自己的話重述題目，再問問題） ──
+# Restate: "So t is an anagram of s if it uses exactly the same letters, each the same
+#           number of times, just in a different order. I return true or false. Right?"
+# Ask:
+#   "Is it only lowercase English letters?"                → Yes (constraint).
+#   "Is it case sensitive? Do spaces or punctuation count?" → Only lowercase, so no.
+#   "Can a string be empty?"                               → Length is at least 1.
+#   "How long can the strings be?"                         → Up to 5 × 10^4.
+#   "If the lengths differ, it's just false, right?"       → Yes.
+# Unicode 留到 follow-up 才會被問；先問「只有小寫英文字母嗎」就能決定可不可以用 26 格的 array。
+
+# ── 2. Approach（idea + complexity + drawback，最後確認） ──
+# "The simplest way: sort both strings and compare. Anagrams become the same string
+#  after sorting. That's O of n log n time and O of n space for the sorted copies."
+# "Better: count the characters. I add one for each character in s and subtract one for
+#  each character in t. If every count ends at zero, it's an anagram. That's O of n time,
+#  and O of one space, since there are at most 26 letters. Does that sound good?"
+
+# ── 3. Code — say it out loud（一行對一行；literal = 照字面唸 / natural = 面試時講） ──
 # if len(s) != len(t):
 #     literal: "if length of s is not equal to length of t"
 #     natural: "First, if the two strings have different lengths, they can't be anagrams,"
-#
 #     return False
 #     literal: "return false"
 #     natural: "so I return false right away."
-#
 # count = {}
 #     literal: "count equals an empty dict"
 #     natural: "I'll use one hash map to count each character."
-#
 # for ch in s:
 #     literal: "for ch in s"
 #     natural: "I loop through every character in s,"
-#
 #     count[ch] = count.get(ch, 0) + 1
 #     literal: "count at key ch equals count dot get ch, default zero, plus one"
 #     natural: "and increment its count, starting from zero if it's new."
-#
 # for ch in t:
 #     literal: "for ch in t"
 #     natural: "Then I loop through every character in t,"
-#
 #     count[ch] = count.get(ch, 0) - 1
 #     literal: "count at key ch equals count dot get ch, default zero, minus one"
 #     natural: "and decrement its count, because t uses one of them."
-#
 #     if count[ch] < 0:
 #     literal: "if count at key ch is less than zero"
 #     natural: "If a count goes below zero, t has more of that character than s,"
-#
 #         return False
 #     natural: "so it's not an anagram."
-#
 # return True
 #     literal: "return true"
-#     natural: "If I finish without any count going negative, every character balances out,
-#               so it's an anagram."
-#
-# Complexity
-#     natural: "This is O of n time, because I visit each character once,
-#               and O of one extra space, since there are at most 26 lowercase letters."
+#     natural: "If I finish without any count going negative, and the lengths are equal,
+#               every count must be exactly zero, so it's an anagram."
+
+# ── 4. Test（唸出每一步 count 的內容；先跑例子，再自己提 edge case） ──
+# Example 1: s = "anagram", t = "nagaram"
+#   after s: count = {a: 3, n: 1, g: 1, r: 1, m: 1}
+#   go through t: n→0, a→2, g→0, a→1, r→0, a→0, m→0 → never negative → True  ✓
+# Example 2: s = "rat", t = "car"
+#   after s: count = {r: 1, a: 1, t: 1}
+#   t: c → count.get(c, 0) - 1 = -1 < 0 → False  ✓
+# Edge case — different lengths: s = "a", t = "ab" → length check → False  ✓
+# Edge case — same letters, different counts: s = "aab", t = "abb"
+#   after s: {a: 2, b: 1}; t: a→1, b→0, b→-1 < 0 → False  ✓
+# Edge case — single character: s = "a", t = "a" → {a: 1} → a→0 → True  ✓
+# 為什麼只檢查 < 0 就夠：長度相同時，如果有某個 count > 0，就一定有另一個 count < 0。
+
+# ── 5. Complexity ──
+# "Time is O of n, because I visit each character of s and t once.
+#  Space is O of one, since the map holds at most 26 lowercase letters.
+#  In general it's O of k, where k is the number of distinct characters."
+
+# ── 6. Follow-up ──
+# Q: "What if the inputs contain Unicode characters?"
+#    "My hash map version already works, because any character can be a key.
+#     A fixed array of 26 counts would not; I'd switch to the hash map."
+# Q: "Can you do it with a fixed-size array instead of a hash map?"
+#    "Yes, an array of 26 ints, indexed by ord of ch minus ord of 'a'.
+#     Same O of n time, O of one space, and a bit faster in practice."
+# Q: "What if you have many strings and want to group the anagrams?"
+#    "Use the sorted string, or the 26 counts as a tuple, as the key of a hash map.
+#     That's Group Anagrams, problem 49."

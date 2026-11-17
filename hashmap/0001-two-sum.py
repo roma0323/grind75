@@ -67,36 +67,80 @@ class Solution:
 #             return [seen[complement], i]
 #         seen[nums[i]] = i
 
-# ---------- Say it out loud（面試時邊寫邊講的英文） ----------
-# 只唸正確版本（Approach 2）。格式：code → literal（照字面唸） / natural（面試時自然的講法）
-#
+# ---------- Interview walkthrough（照面試流程，全英文） ----------
+# 流程：1 Clarify → 2 Approach → 3 Code (say it out loud) → 4 Test → 5 Complexity → 6 Follow-up
+# 只用正確版本（Approach 2）。
+
+# ── 1. Clarify（先用自己的話重述題目，再問問題；面試官只回答你問到的） ──
+# Restate: "So I need to find two numbers that add up to target, and return their
+#           indices, not the values. In the example, 2 plus 7 is 9, at index 0 and 1. Right?"
+# Ask:
+#   "Is the array sorted?"                                   → No.
+#   "Can I use the same element twice?"                      → No, two different indices.
+#   "Can the same value appear twice, like [3, 3]?"          → Yes → answer [0, 1].
+#   "Is there always exactly one answer?"                    → Yes.
+#   "Does the order of the two indices matter?"              → No.
+#   "Can numbers be negative? How long can the array be?"    → Yes; up to 10^4.
+#   "What should I return if there's no pair?"               → (guaranteed, but ask anyway)
+# 注意："same element twice" 和 "same value twice" 是兩個不同的問題，bug 常常就出在這。
+
+# ── 2. Approach（每個做法一兩句：idea + complexity + drawback，最後自己下結論並確認） ──
+# "The simplest way is to check every pair with two nested loops.
+#  That's O of n squared time and O of one space. With ten thousand elements that's
+#  about fifty million pairs, so let me look for something better."
+# "I could sort and use two pointers, O of n log n, but sorting loses the original
+#  indices, so I'd have to sort value-index pairs. It works, but it's more code."
+# "Better: for each number x, the number I need is target minus x. If I keep a hash map
+#  from value to index of the numbers I've seen, I can check that in O of one.
+#  One pass, O of n time, O of n space. I think that's the best trade-off. Does that sound good?"
+
+# ── 3. Code — say it out loud（一行對一行；literal = 照字面唸 / natural = 面試時講） ──
 # hashmap = {}
 #     literal: "hashmap equals an empty dict"
 #     natural: "I'll keep a hash map from each number I've seen to its index."
-#
 # for i in range(len(nums)):
 #     literal: "for i in range of length of nums"
 #     natural: "I go through the array once, by index."
-#
 # complement = target - nums[i]
-#     literal: "complement equals target minus nums of i"  (nums[i] = "nums at index i" / "nums of i")
+#     literal: "complement equals target minus nums of i"  (nums[i] = "nums at index i")
 #     natural: "The number I need to pair with the current one is target minus nums of i."
-#
 # if complement in hashmap:
 #     literal: "if complement in hashmap"
-#     natural: "If I've already seen the complement, I found the pair."
-#
+#     natural: "If I've already seen the complement, I found the pair,"
 # return [i, hashmap[complement]]
 #     literal: "return a list of i and hashmap of complement"  (hashmap[x] = "hashmap at key x")
-#     natural: "Return the current index and the index where the complement appeared."
-#
+#     natural: "so I return the current index and the index where the complement appeared."
 # hashmap[nums[i]] = i
 #     literal: "hashmap at nums of i equals i"
-#     natural: "Otherwise, store the current number with its index, so later numbers can find it."
-#
+#     natural: "Otherwise, I store the current number with its index. I look up first and
+#               insert after, so an element can never match itself."
 # return []
-#     natural: "The problem guarantees an answer, so this line is never reached."
-#
-# Complexity
-#     natural: "One pass, so O of n time; the hash map can hold up to n numbers, so O of n space.
-#               Compared to brute force, I trade space for time: O of n squared down to O of n."
+#     natural: "The problem guarantees an answer, so we never get here, but I'd rather
+#               return something explicit than fall off the end."
+
+# ── 4. Test（唸出每一步的變數和 hashmap 內容；先跑題目的例子，再自己提 edge case） ──
+# Example: nums = [2, 7, 11, 15], target = 9
+#   i=0, x=2, complement=7, hashmap={}      → not found, store {2: 0}
+#   i=1, x=7, complement=2, hashmap={2: 0}  → found → return [1, 0]  ✓
+# Edge case — self match: nums = [3, 2, 4], target = 6
+#   i=0, x=3, complement=3, hashmap={}      → not found（先查再存，所以不會配到自己）, store {3: 0}
+#   i=1, x=2, complement=4                  → not found, store {3: 0, 2: 1}
+#   i=2, x=4, complement=2                  → found at 1 → return [2, 1]  ✓
+# Edge case — duplicates: nums = [3, 3], target = 6 → i=1 finds 3 at 0 → [1, 0]  ✓
+# Edge case — negatives: nums = [-1, -2, -3, -4, -5], target = -8 → [4, 2]  ✓
+# "I'd say these cases out loud before the interviewer asks — that's what moves Testing from a 3 to a 4."
+
+# ── 5. Complexity ──
+# "Time is O of n: one pass, and each hash map lookup is O of one on average.
+#  Space is O of n for the hash map. Compared to brute force, I trade space for time."
+
+# ── 6. Follow-up（每個回答一分鐘內：做法 + 複雜度） ──
+# Q: "What if the array is sorted and you can't use extra memory?"
+#    "Two pointers, one at each end. If the sum is too small, move left right;
+#     if it's too big, move right left. O of n time, O of one space."
+# Q: "What if there's no guarantee a pair exists?"
+#    "My code returns an empty list. I'd confirm what the caller expects:
+#     an empty list, None, or an exception."
+# Q: "What if you need all pairs?"
+#    "Store a list of indices per value instead of one index, and collect every match
+#     instead of returning early."
