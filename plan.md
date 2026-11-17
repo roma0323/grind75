@@ -22,7 +22,9 @@ mock 那天新題照排，但可以少做一題。
 
 1. **先複習（≤ 30 分鐘）**：做 `log.md` 裡 Next 日期 ≤ 今天的題目
 2. **再寫新題**：每題照面試流程做：先用英文重述題目、列 clarifying questions，講 brute force → better 再寫 code；寫完自己 dry run 例子和 edge case。卡住 15–20 分鐘再看 hint，最後才看解答
-3. **記錄**：每題寫完在 `log.md` 加一行，並把下面的 `[ ]` 勾成 `[x]`
+3. **交給 Claude**：每題寫完把 code 貼給 Claude（或寫在當天的 Docs 裡），附上花多久、有沒有看 hint。Claude 會標出錯誤、建檔、記 `log.md`、勾掉這裡的 `[ ]`
+
+開新 session 時，只要說「開始」或「今天做啥」，Claude 會照 `CLAUDE.md` 的 Daily session workflow 列出今天的題目，並開好當天的 Docs。
 
 進度落後就用週日補，**不要壓縮最後兩天的複習**。
 

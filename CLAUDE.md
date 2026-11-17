@@ -15,3 +15,32 @@
 - Keep Roma's own code as written. Mark solutions Claude wrote as reference (`Source:` line); only log Roma's own attempts in `log.md`.
 - **When Roma asks about a line of code, add the explanation as a short end-of-line comment (`# ...`, 繁體中文) on that line in the `.py` file.**
 - After changes: commit, push to the working branch, then fast-forward push to `main`.
+
+## Context
+
+- Roma: Google Taiwan SWE Intern interview on **2026-12-18** (2 coding rounds × 45 min, shared doc, no running code, English or Chinese).
+- Day-by-day schedule: `plan.md`. Technique index: `roadmap.md`. Attempt history + spaced repetition: `log.md`.
+- Every Thursday 14:00–16:10: pair mock interview with a classmate (dates/topics in `plan.md`). Never guess or predict
+  the mock problems, and never look at the classmate's material unless Roma pastes it.
+
+## Daily session workflow
+
+1. **Roma starts the day** ("開始" / "今天做啥"):
+   - Today's problems = today's row in `plan.md` + every `log.md` row whose Next ≤ today (reviews first).
+   - Reply with the list (links, difficulty, time estimate, one hint-free nudge on the shared technique).
+   - Create one Claude Docs doc per day, title `Grind75 練習 · <MM/DD>`: per problem a heading, a link line
+     `題目 · 時間： · Hint： · 結果：`, the full problem statement (English, examples, constraints, follow-up) in a
+     blockquote (toggles are not supported), then an empty ```python code block with the LeetCode signature.
+     End with a `筆記 / 卡住的地方` heading. Open it with the Artifact tool.
+2. **Roma finishes a problem** (pastes code or says it's in the doc → read the doc):
+   - Create the problem file if missing (folder = solving data structure; docstring per conventions above; Approach 1
+     and 2 as Claude's reference, `Source:` line), or update it.
+   - Append Roma's attempt at the bottom as `# ---------- Try N · YYYY-MM-DD · Roma ... ----------`, code exactly as
+     written; mark each mistake with an end-of-line `# ❌ ...` (繁體中文) and good parts with `# ✅`. If it isn't valid
+     Python, put it in a raw string (`TRY_N = r"""..."""`) so the file still parses. Add a `Try N` line to the docstring.
+   - Make sure the file ends with the `Interview walkthrough` section.
+   - `log.md`: new row on top (Date, #, Problem, Topic = folder DS, Try, Time, Hint N/H/S, Result AC/Fail/Fail→AC,
+     Mistake, Next). Next: Fail → +2 days; AC try 1 → +2, try 2 → +4, try 3 → +7; two clean N + AC in a row → `done`.
+   - Tick the problem in `plan.md` (`[ ]` → `[x]`) and ✅ in `roadmap.md`; add the row to the folder README table.
+   - Reply: what was right, each bug in one line, then offer to fix it now before the next problem.
+3. Commit + push + fast-forward `main` after each problem.
