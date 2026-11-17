@@ -6,10 +6,22 @@
 - 範圍：Grind 75 的 80 題，扣掉已經自己寫過兩次的 Two Sum，共 **79 題**
   （repo 裡另外 8 題目前是 Claude 寫的 reference，還沒有自己寫過，所以也排進來，從空白重寫）
 
+## 每週四：雙人 mock interview（14:00–16:10，全英文，和 vincennlin 輪流當面試官）
+
+| 日期 | 題型 |
+|---|---|
+| 11/19 (四) | 陣列與雜湊（寫過的題） |
+| 11/26 (四) | 字串（寫過的題） |
+| 12/3 (四) | 二元樹（新題） |
+| 12/10 (四) | 圖（新題） |
+| 12/17 (四) | 四個題型混抽，兩回合都是你被面試 |
+
+mock 那天新題照排，但可以少做一題。
+
 ## 每天的流程
 
 1. **先複習（≤ 30 分鐘）**：做 `log.md` 裡 Next 日期 ≤ 今天的題目
-2. **再寫新題**：每題先自己想 15–20 分鐘，卡住再看 hint，最後才看解答
+2. **再寫新題**：每題照面試流程做：先用英文重述題目、列 clarifying questions，講 brute force → better 再寫 code；寫完自己 dry run 例子和 edge case。卡住 15–20 分鐘再看 hint，最後才看解答
 3. **記錄**：每題寫完在 `log.md` 加一行，並把下面的 `[ ]` 勾成 `[x]`
 
 進度落後就用週日補，**不要壓縮最後兩天的複習**。
@@ -61,7 +73,7 @@
 | 12/10 (四) | [ ] 54 Spiral Matrix (M) · [ ] 8 String to Integer (atoi) (M) · [ ] 78 Subsets (M) | simulation / backtracking |
 | 12/11 (五) | [ ] 46 Permutations (M) · [ ] 39 Combination Sum (M) · [ ] 17 Letter Combinations (M) | backtracking |
 | 12/12 (六) | [ ] 79 Word Search (M) · [ ] 70 Climbing Stairs (E) · [ ] 198 House Robber (M) | backtracking / DP |
-| 12/13 (日) | 🔁 **複習**：本週 Fail / hint 題 + 找朋友做一場 mock interview | |
+| 12/13 (日) | 🔁 **複習**：本週 Fail / hint 題 | |
 
 ## Week 5 · DP → 總複習
 
@@ -70,7 +82,7 @@
 | 12/14 (一) | [ ] 62 Unique Paths (M) · [ ] 322 Coin Change (M) · [ ] 152 Maximum Product Subarray (M) | DP |
 | 12/15 (二) | [ ] 139 Word Break (M) · [ ] 416 Partition Equal Subset Sum (M) · [ ] 5 Longest Palindromic Substring (M) | DP |
 | 12/16 (三) | 🔁 **總複習 1**：`log.md` 裡所有 Fail / hint 的題目重寫；每個 technique 挑 1 題，從空白寫到 AC | |
-| 12/17 (四) | 🔁 **總複習 2**：一場 mock interview（45 分鐘、邊寫邊講）；複習各資料夾 README 的「常見陷阱」；早點睡 | |
+| 12/17 (四) | 🔁 **總複習 2**：下午雙人 mock（兩回合都是你）；複習各資料夾 README 的「常見陷阱」；早點睡 | |
 | **12/18 (五)** | 🎯 **面試** | |
 
 ---
