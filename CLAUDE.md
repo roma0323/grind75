@@ -35,7 +35,7 @@
 2. **Roma finishes a problem** (pastes code or says it's in the doc → read the doc):
    - Create the problem file if missing (folder = solving data structure; docstring per conventions above; Approach 1
      and 2 as Claude's reference, `Source:` line), or update it.
-   - Append Roma's attempt at the bottom as `# ---------- Try N · YYYY-MM-DD · Roma ... ----------`, code exactly as
+   - Add Roma's attempt after the approaches, just above `Interview walkthrough` (which stays last), as `# ---------- Try N · YYYY-MM-DD · Roma ... ----------`, code exactly as
      written; mark each mistake with an end-of-line `# ❌ ...` (繁體中文) and good parts with `# ✅`. If it isn't valid
      Python, put it in a raw string (`TRY_N = r"""..."""`) so the file still parses. Add a `Try N` line to the docstring.
    - Make sure the file ends with the `Interview walkthrough` section.
