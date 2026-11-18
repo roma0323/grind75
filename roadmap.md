@@ -15,7 +15,7 @@
 | 1 | Two Sum | E | `hashmap/` | ✅ |
 | 242 | Valid Anagram | E | `hashmap/` | ✅ |
 | 383 | Ransom Note | E | `hashmap/` | ✅ |
-| 409 | Longest Palindrome | E | `hashmap/` | |
+| 409 | Longest Palindrome | E | `hashmap/` | ✅ |
 | 217 | Contains Duplicate | E | `hashmap/` | |
 | 49 | Group Anagrams | M | `hashmap/` | |
 | 36 | Valid Sudoku | M | `hashmap/` | |

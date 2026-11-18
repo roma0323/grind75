@@ -69,3 +69,4 @@ groups["x"].append(1)       # 不會 KeyError
 | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | complement lookup | [0001-two-sum.py](0001-two-sum.py) |
 | 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | Easy | counting | [0242-valid-anagram.py](0242-valid-anagram.py) |
 | 383 | [Ransom Note](https://leetcode.com/problems/ransom-note/) | Easy | counting | [0383-ransom-note.py](0383-ransom-note.py) |
+| 409 | [Longest Palindrome](https://leetcode.com/problems/longest-palindrome/) | Easy | counting | [0409-longest-palindrome.py](0409-longest-palindrome.py) |
