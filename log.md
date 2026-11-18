@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-18 | 217 | Contains Duplicate | Hashmap | 1 | ? | N | Fail | 邏輯 + complexity 全對；`return False` 縮排 9 格 vs 8 格 → IndentationError（連續第 3 題縮排錯） | 2026-11-20 |
 | 2026-11-18 | 409 | Longest Palindrome | Hashmap | 1 | ? | N | Fail | 思路全對；`if ch is even` 不是 Python（→ `count[ch] % 2 == 0`）；最後兩行縮排對不上 → IndentationError | 2026-11-20 |
 | 2026-11-17 | 383 | Ransom Note | Hashmap | 1 | ? | N | Fail | 邏輯全對；`return True` 縮排 6 格 vs 上面 5 格 → IndentationError | 2026-11-19 |
 | 2026-11-16 | 242 | Valid Anagram | Hashmap | 1 | ? | N | Fail→AC | `false`/`true` 要大寫；`d[k] += 1` 遇到新 key → KeyError（用 `.get(k, 0)`）；第二個迴圈用了 `s[i]` 而不是 `ch` | 2026-11-18 |
