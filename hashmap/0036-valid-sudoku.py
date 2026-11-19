@@ -48,18 +48,18 @@ class Solution:
 # ---------- Approach 2: Optimal (one pass, seen set per row / column / box) ----------
 class Solution:
     def isValidSudoku(self, board: list[list[str]]) -> bool:
-        rows = [set() for _ in range(9)]                     # rows[r] = 第 r 列已經出現過的數字
+        rows = [set() for _ in range(9)]                     # 做 9 個空 set 放進 list（_ = 用不到的變數）；rows[r] = 第 r 列已經出現過的數字
         cols = [set() for _ in range(9)]                     # cols[c] = 第 c 行已經出現過的數字
         boxes = [set() for _ in range(9)]                    # boxes[b] = 第 b 個 3x3 box 出現過的數字
-        for r in range(9):
-            for c in range(9):
-                d = board[r][c]
+        for r in range(9):                                   # r = 第幾列（0~8，由上往下）
+            for c in range(9):                               # c = 第幾行（0~8，由左往右）→ 兩層迴圈 = 81 格每格走一次
+                d = board[r][c]                              # 先取第 r 列（一個 list），再取它的第 c 個 → 這格的字（"5" 或 "."）
                 if d == ".":                                 # 空格不用檢查
-                    continue
+                    continue                                 # 跳過這格，直接進下一格
                 b = (r // 3) * 3 + (c // 3)                  # box 編號 0~8：r//3 是第幾排 box，c//3 是第幾欄 box
                 if d in rows[r] or d in cols[c] or d in boxes[b]:   # 任何一個看過 → 重複
                     return False
-                rows[r].add(d)
+                rows[r].add(d)                               # 記下來：第 r 列看過 d 了（cols、boxes 同理）
                 cols[c].add(d)
                 boxes[b].add(d)
         return True
