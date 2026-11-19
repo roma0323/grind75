@@ -3,18 +3,13 @@
 Problem: https://leetcode.com/problems/group-anagrams/
 Editorial: https://leetcode.com/problems/group-anagrams/editorial/
 
-Source: Approach 1 & 2 (and the sorted-key alternative) are reference solutions written by Claude
+Source: Approach 1 & 2 are reference solutions written by Claude
 
 Approach 1 — Brute force (compare each word against every existing group)
   Keep a list of groups. For each word, compare it with the first word of every group
   (two words are anagrams if sorted(a) == sorted(b)). Found → append; not found → new group.
   Complexity: O(n * g * k log k) time — worst case g = n groups → O(n^2 * k log k);
               O(n * k) space. (n = number of words, k = max word length)
-
-Middle step — Hashmap with sorted word as key (easiest to code, very common in interviews)
-  All anagrams become the same string after sorting ("eat", "tea", "ate" → "aet").
-  Sorted string → list of words. One pass.
-  Complexity: O(n * k log k) time, O(n * k) space
 
 Approach 2 — Optimal (hashmap: 26 letter counts → list of words)
   Anagrams have exactly the same count of each letter. Count the 26 letters of each word
@@ -43,16 +38,6 @@ class Solution:
             else:                                    # for-else：沒有 break（找不到組）才會跑
                 groups.append([word])
         return groups
-
-
-# ---------- Middle step: Hashmap, sorted word as key ----------
-class Solution:
-    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        groups = defaultdict(list)                   # 這就是 hashmap（dict 的子類別）：key=排序後的字, value=同組的字；key 不存在時自動給 []
-        for word in strs:
-            key = "".join(sorted(word))              # "eat" → ['a','e','t'] → "aet"；排序 O(k log k)
-            groups[key].append(word)
-        return list(groups.values())
 
 
 # ---------- Approach 2: Optimal (letter-count tuple as key) ----------
