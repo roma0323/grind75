@@ -47,7 +47,7 @@ class Solution:
         for word in strs:
             count = [0] * 26                         # count[0]=a 的次數, count[1]=b 的次數 ... count[25]=z
             for ch in word:
-                count[ord(ch) - ord("a")] += 1       # ord('c') - ord('a') = 2 → 'c' 放在第 2 格
+                count[ord(ch) - ord("a")] += 1       # ord() = 字元的編號（'a'=97, 'c'=99）；99-97=2 → 'c' 放在第 2 格
             groups[tuple(count)].append(word)        # list 不能當 dict key（不是 hashable）→ 轉 tuple
         return list(groups.values())
 
