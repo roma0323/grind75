@@ -48,7 +48,7 @@ class Solution:
             count = [0] * 26                         # [0] 重複 26 次 → 26 個 0 的 list；count[0]=a 的次數 ... count[25]=z
             for ch in word:
                 count[ord(ch) - ord("a")] += 1       # 先算 [] 裡的 index：ord() = 字元的編號（'a'=97, 'c'=99）→ 99-97=2；再 count[2] += 1（= count[2] = count[2] + 1）
-            groups[tuple(count)].append(word)        # list 不能當 dict key（不是 hashable）→ 轉 tuple
+            groups[tuple(count)].append(word)        # 由內往外：tuple(count) 把 list 轉 tuple（list 可改、不能當 key）→ groups[key] 拿到這組的 list（沒有就自動給 []）→ .append(word) 把字放進去
         return list(groups.values())
 
 
