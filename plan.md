@@ -35,7 +35,7 @@ mock 那天新題照排，但可以少做一題。
 | 日期 | 題目 | Technique |
 |---|---|---|
 | 11/17 (二) | [x] 242 Valid Anagram (E) · [x] 383 Ransom Note (E) · [x] 409 Longest Palindrome (E) · [x] 217 Contains Duplicate (E) | hashmap counting |
-| 11/18 (三) | [x] 49 Group Anagrams (M) · [x] 36 Valid Sudoku (M) · [ ] 121 Best Time to Buy and Sell Stock (E) | grouping / seen set / one pass |
+| 11/18 (三) | [x] 49 Group Anagrams (M) · [x] 36 Valid Sudoku (M) · [x] 121 Best Time to Buy and Sell Stock (E) | grouping / seen set / one pass |
 | 11/19 (四) | [ ] 169 Majority Element (E) · [ ] 53 Maximum Subarray (M) · [ ] 238 Product of Array Except Self (M) | Kadane / prefix |
 | 11/20 (五) | [ ] 134 Gas Station (M) · [ ] 31 Next Permutation (M) · [ ] 125 Valid Palindrome (E) | greedy / two pointers |
 | 11/21 (六) | [ ] 15 3Sum (M) · [ ] 11 Container With Most Water (M) · [ ] 75 Sort Colors (M) | two pointers |
