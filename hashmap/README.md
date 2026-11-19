@@ -71,3 +71,4 @@ groups["x"].append(1)       # 不會 KeyError
 | 383 | [Ransom Note](https://leetcode.com/problems/ransom-note/) | Easy | counting | [0383-ransom-note.py](0383-ransom-note.py) |
 | 409 | [Longest Palindrome](https://leetcode.com/problems/longest-palindrome/) | Easy | counting | [0409-longest-palindrome.py](0409-longest-palindrome.py) |
 | 217 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | Easy | seen set | [0217-contains-duplicate.py](0217-contains-duplicate.py) |
+| 49 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | Medium | grouping (sorted key) | [0049-group-anagrams.py](0049-group-anagrams.py) |
