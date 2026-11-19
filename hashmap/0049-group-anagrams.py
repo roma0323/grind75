@@ -44,9 +44,9 @@ class Solution:
 # ---------- Approach 2: Better solution (sorted word as key) ----------
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        groups = defaultdict(list)                   # key 不存在時自動給 []
+        groups = defaultdict(list)                   # 這就是 hashmap（dict 的子類別）：key=排序後的字, value=同組的字；key 不存在時自動給 []
         for word in strs:
-            key = "".join(sorted(word))              # "eat" → ['a','e','t'] → "aet"
+            key = "".join(sorted(word))              # "eat" → ['a','e','t'] → "aet"；排序 O(k log k)，想更快可改用 26 格計數當 key（O(k)）
             groups[key].append(word)
         return list(groups.values())
 
