@@ -18,7 +18,7 @@
 | 409 | Longest Palindrome | E | `hashmap/` | ✅ |
 | 217 | Contains Duplicate | E | `hashmap/` | ✅ |
 | 49 | Group Anagrams | M | `hashmap/` | ✅ |
-| 36 | Valid Sudoku | M | `hashmap/` | |
+| 36 | Valid Sudoku | M | `hashmap/` | ✅ |
 
 ## 2. One pass / prefix / greedy
 | # | Problem | Diff | Folder | |

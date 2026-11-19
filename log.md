@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-18 | 36 | Valid Sudoku | Hashmap | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：每列 / 每行 / 每個 box 各一個 seen set，box 編號 `(r//3)*3 + c//3` | 2026-11-20 |
 | 2026-11-18 | 49 | Group Anagrams | Hashmap | 1 | ? | S | Fail | 卡住要答案；沒想到「排序後的字當 key」分組；一個 hashmap 被所有字共用、`hashmap[ch] < 2` 判斷不了 anagram；`for` 少冒號、縮排 3 格 | 2026-11-20 |
 | 2026-11-18 | 217 | Contains Duplicate | Hashmap | 1 | ? | N | Fail | 邏輯 + complexity 全對；`return False` 縮排 9 格 vs 8 格 → IndentationError（連續第 3 題縮排錯） | 2026-11-20 |
 | 2026-11-18 | 409 | Longest Palindrome | Hashmap | 1 | ? | N | Fail | 思路全對；`if ch is even` 不是 Python（→ `count[ch] % 2 == 0`）；最後兩行縮排對不上 → IndentationError | 2026-11-20 |
