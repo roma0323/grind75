@@ -53,7 +53,7 @@ class Solution:
                 count += 1
             else:                                # 不同的數 → 互相抵銷一票
                 count -= 1
-        return candidate                         # 題目保證 majority 一定存在，所以不用再驗證
+        return candidate                         # 題目保證 majority 一定存在，所以不用再驗證；不保證時（例 [2,3,2,1,1,3,2] 會回 2，但 2 只有 3 次 ≤ 7//2）要再掃一次確認次數 > n//2
 
 
 # ---------- Interview walkthrough（照面試流程，全英文） ----------
