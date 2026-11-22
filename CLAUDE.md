@@ -7,9 +7,11 @@
 - Technique goes in the README table and the docstring's 2nd line: `#N Title · Difficulty · Folder DS · Technique: x`.
 - `roadmap.md` is the technique index of all 80 problems (with folder); tick ✅ when a problem file is added.
 - Problem files: `NNNN-slug.py`. Docstring starts with the title line + problem + editorial links, then
-  Approach 1 (brute force) and Approach 2 (better solution), each with complexity.
-- Every problem `.py` ends with an `Interview walkthrough` section (English comments, correct Approach 2 only, never the practice tries),
-  following the real interview flow: 1 Clarify (restate + questions with answers) → 2 Approach (brute → better, trade-offs,
+  Approach 1 (brute force) → optional Approach 2 (middle / better) → last Approach = best (optimal) solution, each with complexity.
+  Usually 2 approaches (brute + best); add a middle one only when the problem has a meaningful intermediate step
+  (e.g. sort O(n log n) between brute O(n²) and hashmap O(n)).
+- Every problem `.py` ends with an `Interview walkthrough` section (English comments, the final/best approach only, never the practice tries),
+  following the real interview flow: 1 Clarify (restate + questions with answers) → 2 Approach (brute → optional middle → best, trade-offs,
   "Does that sound good?") → 3 Code, say it out loud (each line: literal reading, e.g. `count[ch]` → "count at key ch", + natural
   phrasing) → 4 Test (dry-run the example with variable state + edge cases) → 5 Complexity → 6 Follow-ups with short spoken answers.
 - Keep Roma's own code as written. Mark solutions Claude wrote as reference (`Source:` line); only log Roma's own attempts in `log.md`.
@@ -33,8 +35,8 @@
      blockquote (toggles are not supported), then an empty ```python code block with the LeetCode signature.
      End with a `筆記 / 卡住的地方` heading. Open it with the Artifact tool.
 2. **Roma finishes a problem** (pastes code or says it's in the doc → read the doc):
-   - Create the problem file if missing (folder = solving data structure; docstring per conventions above; Approach 1
-     and 2 as Claude's reference, `Source:` line), or update it.
+   - Create the problem file if missing (folder = solving data structure; docstring per conventions above; approaches
+     (brute → optional middle → best) as Claude's reference, `Source:` line), or update it.
    - Add Roma's attempt after the approaches, just above `Interview walkthrough` (which stays last), as `# ---------- Try N · YYYY-MM-DD · Roma ... ----------`, code exactly as
      written; mark each mistake with an end-of-line `# ❌ ...` (繁體中文) and good parts with `# ✅`. If it isn't valid
      Python, put it in a raw string (`TRY_N = r"""..."""`) so the file still parses. Add a `Try N` line to the docstring.
