@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-22 | 238 | Product of Array Except Self | Array | 1 | ? | S | Fail | 用除法（題目禁止，遇 0 會 ZeroDivisionError）；`all_product` 沒初始化 = 1；`for i in nums` 把值當 index；縮排 7 格 | 2026-11-24 |
 | 2026-11-22 | 238 | Product of Array Except Self | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：answer[i] = 左邊乘積 × 右邊乘積；先從左存進 answer，再從右用一個 `right` 變數乘進去 | 2026-11-24 |
 | 2026-11-22 | 53 | Maximum Subarray | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：Kadane，`cur = max(x, cur + x)`（前面是負的就重新開始），`best` 從 `nums[0]` 開始（可能全負） | 2026-11-24 |
 | 2026-11-22 | 169 | Majority Element | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：Boyer-Moore voting，count 歸零就換候選人，同數 +1、不同 -1 | 2026-11-24 |

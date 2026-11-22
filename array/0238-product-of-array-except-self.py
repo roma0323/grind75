@@ -21,6 +21,9 @@ Approach 3 — Optimal (prefix into the output, suffix as one variable)
   Complexity: O(n) time, O(1) extra space (the output array doesn't count)
 
 No try · 2026-11-22 · Roma asked for the answer before attempting (Hint S)
+Try 1 · 2026-11-22 · Roma · Division idea (total product / nums[i]) — not allowed by the problem;
+  all_product never initialized (NameError); `for i in nums` uses values as indexes;
+  a zero → ZeroDivisionError（see "Try 1" below）
 
 Next: try 1 — 2026-11-24, redo from blank
 """
@@ -66,6 +69,20 @@ class Solution:
             answer[i] *= right                   # 左邊乘積 × 右邊乘積 = 除了自己以外的乘積
             right *= nums[i]                     # 把自己乘進 right，給左邊那一格用
         return answer
+
+
+# ---------- Try 1 · 2026-11-22 · Roma 看過答案後自己寫（原樣保留，# ❌ 是要改的地方） ----------
+# 存成字串：雖然語法 parse 得過，但不想蓋掉上面的 Solution
+TRY_1 = r"""
+class Solution:
+    def productExceptSelf(self, nums: List[int]) -> List[int]:
+       for i in nums:                           # ❌ 縮排 7 格（Python 接受，但請固定用 4 的倍數：8 格）
+           all_product = i * all_product        # ❌ all_product 沒有先設 = 1 → NameError；✅ 「全部乘起來」的想法對
+       answer = [all_product] *len(nums)        # ✅ 先每格都放總乘積，再各自除掉自己
+       for i in nums:                           # ❌ i 是「值」不是 index → 要 for i in range(len(nums))
+            answer[i] = answer[i] // i          # ❌ 題目規定不能用除法；遇到 0 → ZeroDivisionError；應該除 nums[i]
+       return answer
+"""
 
 
 # ---------- Interview walkthrough（照面試流程，全英文） ----------
