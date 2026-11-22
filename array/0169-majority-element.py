@@ -8,9 +8,12 @@ Source: reference solutions written by Claude (not a practice attempt yet)
 Approach 1 — Brute force
   For each number, count how many times it appears; return the one with count > n // 2.
   Complexity: O(n^2) time, O(1) space
-  (Middle step: a hashmap of counts → O(n) time, O(n) space.)
 
-Approach 2 — Optimal (Boyer-Moore voting)
+Approach 2 — Better (hashmap count)
+  Count each number in a dict; return the first one whose count goes above n // 2.
+  Complexity: O(n) time, O(n) space
+
+Approach 3 — Optimal (Boyer-Moore voting)
   Keep a candidate and a count. Same number → count + 1, different → count - 1.
   When count hits 0, the next number becomes the new candidate.
   The majority appears more than half the time, so it can never be fully cancelled out.
@@ -31,7 +34,7 @@ class Solution:
                 return x
 
 
-# ---------- Approach 1.5: Hashmap count ----------
+# ---------- Approach 2: Hashmap count ----------
 class Solution:
     def majorityElement(self, nums: List[int]) -> int:
         count = {}
@@ -41,7 +44,7 @@ class Solution:
                 return x
 
 
-# ---------- Approach 2: Optimal (Boyer-Moore voting) ----------
+# ---------- Approach 3: Optimal (Boyer-Moore voting) ----------
 class Solution:
     def majorityElement(self, nums: List[int]) -> int:
         candidate = None                         # 目前的候選人
@@ -58,7 +61,7 @@ class Solution:
 
 # ---------- Interview walkthrough（照面試流程，全英文） ----------
 # 流程：1 Clarify → 2 Approach → 3 Code (say it out loud) → 4 Test → 5 Complexity → 6 Follow-up
-# 只用正確版本（Approach 2）。
+# 只用最佳解（Approach 3）。
 
 # ── 1. Clarify ──
 # Restate: "So I need the number that appears more than n over two times, and I return it."
