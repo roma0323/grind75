@@ -141,6 +141,7 @@ return -1
 
 | # | Problem | Difficulty | Technique | File |
 |---|---|---|---|---|
+| 53 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | Medium | Kadane (one pass) | [0053-maximum-subarray.py](0053-maximum-subarray.py) |
 | 121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | one pass (track min) | [0121-best-time-to-buy-and-sell-stock.py](0121-best-time-to-buy-and-sell-stock.py) |
 | 125 | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) | Easy | two pointers | [0125-valid-palindrome.py](0125-valid-palindrome.py) |
 | 169 | [Majority Element](https://leetcode.com/problems/majority-element/) | Easy | Boyer-Moore voting (one pass) | [0169-majority-element.py](0169-majority-element.py) |

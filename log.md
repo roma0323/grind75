@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-22 | 53 | Maximum Subarray | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：Kadane，`cur = max(x, cur + x)`（前面是負的就重新開始），`best` 從 `nums[0]` 開始（可能全負） | 2026-11-24 |
 | 2026-11-22 | 169 | Majority Element | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：Boyer-Moore voting，count 歸零就換候選人，同數 +1、不同 -1 | 2026-11-24 |
 | 2026-11-18 | 121 | Best Time to Buy and Sell Stock | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：一邊掃一邊記「目前最低價」，今天賣的利潤 = price − min_price | 2026-11-20 |
 | 2026-11-18 | 36 | Valid Sudoku | Hashmap | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：每列 / 每行 / 每個 box 各一個 seen set，box 編號 `(r//3)*3 + c//3` | 2026-11-20 |
