@@ -26,7 +26,7 @@
 | 121 | Best Time to Buy and Sell Stock | E | `array/` | ✅ |
 | 169 | Majority Element | E | `array/` | ✅ |
 | 53 | Maximum Subarray（Kadane） | M | `array/` | ✅ |
-| 238 | Product of Array Except Self（prefix / suffix） | M | `array/` | |
+| 238 | Product of Array Except Self（prefix / suffix） | M | `array/` | ✅ |
 | 134 | Gas Station（greedy） | M | `array/` | |
 | 31 | Next Permutation | M | `array/` | |
 
