@@ -43,7 +43,7 @@ class Solution:
         best = nums[0]                           # 到目前為止看過的最大和；用 nums[0] 而不是 0，因為可能全是負數
         for x in nums[1:]:                       # 從第 2 個開始（第 1 個已經算進去了）
             cur = max(x, cur + x)                # 接在前面那段後面，或從 x 重新開始；前面是負的就重新開始
-            best = max(best, cur)                # 更新全域最大
+            best = max(best, cur)                # 更新全域最大；cur 被負數拉低（例如最後一格 -2）也沒關係，best 已經記住之前最大的
         return best
 
 
