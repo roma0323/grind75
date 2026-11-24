@@ -117,7 +117,7 @@ class Solution:
 #   i=1: tank=0+2-4=-2 <0 → start=2, tank=0
 #   i=2: tank=0+3-5=-2 <0 → start=3, tank=0
 #   i=3: tank=0+4-1=3
-#   i=4: tank=3+5-2=6
+#   i=4: tank=3+5-2=6   # 這裡是正的，是因為帶著從 3 出發多出來的 3 單位油；若從 4 出發：5-2=3 → 3+1-3=1 → 1+2-4=-1 ❌ 到不了 station 2
 #   return 3  ✓
 # Example 2: gas = [2,3,4], cost = [3,4,3] → sum 9 < 10 → return -1  ✓
 # Edge case — one station: gas=[5], cost=[4] → sum ok, tank=1 → return 0  ✓
