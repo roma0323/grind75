@@ -47,7 +47,7 @@ class Solution:
 # ---------- Approach 2: Optimal (greedy, one pass) ----------
 class Solution:
     def canCompleteCircuit(self, gas: List[int], cost: List[int]) -> int:
-        if sum(gas) < sum(cost):                  # 總油量 < 總花費 → 不管從哪出發都不可能
+        if sum(gas) < sum(cost):                  # 總油量 < 總花費 → 不管從哪出發都不可能；兩邊總和不一定相等，gas 多也可以（多的油剩在油箱）
             return -1
         start = 0                                 # 目前的候選起點
         tank = 0                                  # 從 start 出發到現在，油箱剩多少
@@ -56,7 +56,7 @@ class Solution:
             if tank < 0:                          # 從 start 出發到不了 i+1
                 start = i + 1                     # start..i 全部都不行 → 改從 i+1 開始
                 tank = 0                          # 重新出發，油箱歸零
-        return start                              # 總量夠 → 最後留下的 start 一定是答案
+        return start                              # 總量夠 → 最後留下的 start 一定是答案；start 只在失敗時才往後跳，3 沒失敗所以不會跳到 4
 
 
 # ---------- Interview walkthrough（照面試流程，全英文） ----------
@@ -112,7 +112,7 @@ class Solution:
 
 # ── 4. Test ──
 # Example 1: gas = [1,2,3,4,5], cost = [3,4,5,1,2]
-#   sum(gas)=15 >= sum(cost)=15 → continue
+#   sum(gas)=15 >= sum(cost)=15 → continue   # 這題剛好相等，不是規定；Example 2 是 9 vs 10
 #   i=0: tank=0+1-3=-2 <0 → start=1, tank=0
 #   i=1: tank=0+2-4=-2 <0 → start=2, tank=0
 #   i=2: tank=0+3-5=-2 <0 → start=3, tank=0
