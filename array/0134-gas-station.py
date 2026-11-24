@@ -54,8 +54,8 @@ class Solution:
         for i in range(len(gas)):
             tank += gas[i] - cost[i]              # 在 i 加油，開到 i+1
             if tank < 0:                          # 從 start 出發到不了 i+1
-                start = i + 1                     # start..i 全部都不行 → 改從 i+1 開始
-                tank = 0                          # 重新出發，油箱歸零
+                start = i + 1                     # start..i 全部都不行 → 改從 i+1 開始（中間任一站 k：原本到 k 時 tank≥0，從 k 重新出發是 0 油，只會更早沒油）
+                tank = 0                          # 重新出發，油箱歸零；之後沒再變負的 start，前面每段都是 ≥0 的存糧，越早出發油越多 → 留第一個
         return start                              # 總量夠 → 最後留下的 start 一定是答案；start 只在失敗時才往後跳，3 沒失敗所以不會跳到 4
 
 
