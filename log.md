@@ -4,6 +4,15 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-24 | 134 | Gas Station | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：總油量 < 總花費 → -1；油箱變負就把起點跳到 i+1、油箱歸零 | 2026-11-26 |
+| 2026-11-24 | 121 | Best Time to Buy and Sell Stock | Array | 1 | – | N | AC（口頭順過） | | 2026-11-26 |
+| 2026-11-24 | 36 | Valid Sudoku | Hashmap | 1 | – | N | AC（口頭順過） | | 2026-11-26 |
+| 2026-11-24 | 49 | Group Anagrams | Hashmap | 2 | – | N | AC（口頭順過） | | 2026-11-28 |
+| 2026-11-24 | 217 | Contains Duplicate | Hashmap | 2 | – | N | AC（口頭順過） | | done |
+| 2026-11-24 | 409 | Longest Palindrome | Hashmap | 2 | – | N | AC（口頭順過） | | done |
+| 2026-11-24 | 383 | Ransom Note | Hashmap | 2 | – | N | AC（口頭順過） | | done |
+| 2026-11-24 | 242 | Valid Anagram | Hashmap | 2 | – | N | AC（口頭順過） | | 2026-11-28 |
+| 2026-11-24 | 1 | Two Sum | Hashmap | 4 | – | N | AC（口頭順過） | | 2026-12-01 |
 | 2026-11-22 | 238 | Product of Array Except Self | Array | 1 | ? | S | Fail | 用除法（題目禁止，遇 0 會 ZeroDivisionError）；`all_product` 沒初始化 = 1；`for i in nums` 把值當 index；縮排 7 格 | 2026-11-24 |
 | 2026-11-22 | 238 | Product of Array Except Self | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：answer[i] = 左邊乘積 × 右邊乘積；先從左存進 answer，再從右用一個 `right` 變數乘進去 | 2026-11-24 |
 | 2026-11-22 | 53 | Maximum Subarray | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：Kadane，`cur = max(x, cur + x)`（前面是負的就重新開始），`best` 從 `nums[0]` 開始（可能全負） | 2026-11-24 |
