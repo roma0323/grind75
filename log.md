@@ -11,14 +11,14 @@ New rows go on top. One row per attempt.
 | 2026-11-18 | 121 | Best Time to Buy and Sell Stock | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：一邊掃一邊記「目前最低價」，今天賣的利潤 = price − min_price | 2026-11-20 |
 | 2026-11-18 | 36 | Valid Sudoku | Hashmap | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：每列 / 每行 / 每個 box 各一個 seen set，box 編號 `(r//3)*3 + c//3` | 2026-11-20 |
 | 2026-11-18 | 49 | Group Anagrams | Hashmap | 1 | ? | S | Fail | 卡住要答案；沒想到「排序後的字當 key」分組；一個 hashmap 被所有字共用、`hashmap[ch] < 2` 判斷不了 anagram；`for` 少冒號、縮排 3 格 | 2026-11-20 |
-| 2026-11-18 | 217 | Contains Duplicate | Hashmap | 1 | ? | N | Fail | 邏輯 + complexity 全對；`return False` 縮排 9 格 vs 8 格 → IndentationError（連續第 3 題縮排錯） | 2026-11-20 |
-| 2026-11-18 | 409 | Longest Palindrome | Hashmap | 1 | ? | N | Fail | 思路全對；`if ch is even` 不是 Python（→ `count[ch] % 2 == 0`）；最後兩行縮排對不上 → IndentationError | 2026-11-20 |
-| 2026-11-17 | 383 | Ransom Note | Hashmap | 1 | ? | N | Fail | 邏輯全對；`return True` 縮排 6 格 vs 上面 5 格 → IndentationError | 2026-11-19 |
+| 2026-11-18 | 217 | Contains Duplicate | Hashmap | 1 | ? | N | | AC（syntax only）| 邏輯 + complexity 全對；`return False` 縮排 9 格 vs 8 格 → IndentationError（連續第 3 題縮排錯） | 2026-11-20 |
+| 2026-11-18 | 409 | Longest Palindrome | Hashmap | 1 | ? | N | | AC（syntax only）| 思路全對；`if ch is even` 不是 Python（→ `count[ch] % 2 == 0`）；最後兩行縮排對不上 → IndentationError | 2026-11-20 |
+| 2026-11-17 | 383 | Ransom Note | Hashmap | 1 | ? | N | | AC（syntax only）| 邏輯全對；`return True` 縮排 6 格 vs 上面 5 格 → IndentationError | 2026-11-19 |
 | 2026-11-16 | 242 | Valid Anagram | Hashmap | 1 | ? | N | Fail→AC | `false`/`true` 要大寫；`d[k] += 1` 遇到新 key → KeyError（用 `.get(k, 0)`）；第二個迴圈用了 `s[i]` 而不是 `ch` | 2026-11-18 |
 | 2026-11-16 | 1 | Two Sum | Hashmap | 3 | ? | N | Fail | Python syntax（宣告、dict、`in`）；存了 complement 而不是 nums[i]；回傳值不是 index | 2026-11-18 |
 | 2026-11-10 | 1 | Two Sum | Array / Hash | 2 | ? | ? | AC | | 2026-11-14 |
 | 2026-11-09 | 1 | Two Sum | Array / Hash | 1 | ? | H | Fail→AC | syntax, index-vs-value | 2026-11-11 |
 
 - **Hint**: N = none · H = hint · S = read solution
-- **Result**: AC · Fail→AC · Gave up
+- **Result**: AC · Fail→AC · Gave up — 只看邏輯與流程；縮排 / typo / 小 syntax 錯仍算 AC（記在 Mistake）
 - **Next**: try 1 → +2 days · try 2 → +4 days · try 3 → +7 days · two clean N + AC in a row → `done`

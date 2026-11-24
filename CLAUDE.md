@@ -42,7 +42,8 @@
      Python, put it in a raw string (`TRY_N = r"""..."""`) so the file still parses. Add a `Try N` line to the docstring.
    - Make sure the file ends with the `Interview walkthrough` section.
    - `log.md`: new row on top (Date, #, Problem, Topic = folder DS, Try, Time, Hint N/H/S, Result AC/Fail/Fail→AC,
-     Mistake, Next). Next: Fail → +2 days; AC try 1 → +2, try 2 → +4, try 3 → +7; two clean N + AC in a row → `done`.
+     Mistake, Next). Grade by logic + flow, not syntax: typos / indentation / small Python slips → still AC (note them in Mistake);
+     Fail only for wrong logic, wrong complexity, or a missing case. Next: Fail → +2 days; AC try 1 → +2, try 2 → +4, try 3 → +7; two clean N + AC in a row → `done`.
    - Tick the problem in `plan.md` (`[ ]` → `[x]`) and ✅ in `roadmap.md`; add the row to the folder README table.
    - Reply: what was right, each bug in one line, then offer to fix it now before the next problem.
 3. Commit + push + fast-forward `main` after each problem.
