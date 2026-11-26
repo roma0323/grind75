@@ -36,10 +36,10 @@ from typing import List
 # ---------- Approach 1: Brute force ----------
 class Solution:
     def nextPermutation(self, nums: List[int]) -> None:
-        perms = sorted(set(permutations(nums)))   # 所有排列，去重後照字典序排好
-        idx = perms.index(tuple(nums))            # 目前這個排列在第幾個
-        nxt = perms[(idx + 1) % len(perms)]       # 下一個；最後一個就繞回第一個（最小）
-        nums[:] = nxt                             # 原地改 nums（nums[:] = 改內容，不是換新 list）
+        perms = sorted(set(permutations(nums)))   # 所有排列，去重後照字典序排好；例 [1,1,5] → [(1,1,5),(1,5,1),(5,1,1)]（set 去掉兩個 1 交換造成的重複）
+        idx = perms.index(tuple(nums))            # 目前這個排列在第幾個；list 不能跟 tuple 比，要先轉 tuple；例 (1,1,5) → idx=0
+        nxt = perms[(idx + 1) % len(perms)]       # 下一個；最後一個就繞回第一個（最小）；例 [3,2,1] 是最後一個 idx=5 → (5+1)%6=0 → (1,2,3)
+        nums[:] = nxt                             # 原地改 nums（nums[:] = 改內容，不是換新 list）；nums = nxt 只改本地名字，LeetCode 看到的 nums 不變
 
 
 # ---------- Approach 2: Optimal (pivot, swap, reverse) ----------
