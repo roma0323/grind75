@@ -22,7 +22,7 @@ Next: try 1 — write both from blank without looking
 # ---------- Approach 1: Brute force ----------
 class Solution:
     def isPalindrome(self, s: str) -> bool:
-        cleaned = "".join(ch.lower() for ch in s if ch.isalnum())
+        cleaned = "".join(ch.lower() for ch in s if ch.isalnum())  # isalnum = is alpha(字母) + num(數字)：a-z A-Z 0-9 → True；空白、逗號、冒號 → False
         return cleaned == cleaned[::-1]
 
 
@@ -31,9 +31,9 @@ class Solution:
     def isPalindrome(self, s: str) -> bool:
         left, right = 0, len(s) - 1
         while left < right:
-            while left < right and not s[left].isalnum():
+            while left < right and not s[left].isalnum():  # 左邊不是字母/數字（例 ' ' ','）→ 跳過
                 left += 1
-            while left < right and not s[right].isalnum():
+            while left < right and not s[right].isalnum():  # 右邊不是字母/數字 → 跳過
                 right -= 1
             if s[left].lower() != s[right].lower():
                 return False
