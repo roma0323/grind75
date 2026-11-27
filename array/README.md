@@ -145,6 +145,7 @@ return -1
 | 15 | [3Sum](https://leetcode.com/problems/3sum/) | Medium | sort + two pointers | [0015-3sum.py](0015-3sum.py) |
 | 31 | [Next Permutation](https://leetcode.com/problems/next-permutation/) | Medium | scan from right (pivot, swap, reverse) | [0031-next-permutation.py](0031-next-permutation.py) |
 | 53 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | Medium | Kadane (one pass) | [0053-maximum-subarray.py](0053-maximum-subarray.py) |
+| 75 | [Sort Colors](https://leetcode.com/problems/sort-colors/) | Medium | three pointers (Dutch National Flag) | [0075-sort-colors.py](0075-sort-colors.py) |
 | 121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | one pass (track min) | [0121-best-time-to-buy-and-sell-stock.py](0121-best-time-to-buy-and-sell-stock.py) |
 | 125 | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) | Easy | two pointers | [0125-valid-palindrome.py](0125-valid-palindrome.py) |
 | 134 | [Gas Station](https://leetcode.com/problems/gas-station/) | Medium | greedy (one pass, reset start) | [0134-gas-station.py](0134-gas-station.py) |
