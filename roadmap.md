@@ -34,7 +34,7 @@
 | # | Problem | Diff | Folder | |
 |---|---|---|---|---|
 | 125 | Valid Palindrome | E | `array/` | ✅ |
-| 15 | 3Sum | M | `array/` | |
+| 15 | 3Sum | M | `array/` | ✅ |
 | 11 | Container With Most Water | M | `array/` | |
 | 75 | Sort Colors | M | `array/` | |
 | 141 | Linked List Cycle（fast / slow） | E | `linked-list/` | |
