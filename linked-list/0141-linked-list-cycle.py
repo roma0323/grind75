@@ -133,3 +133,8 @@ class Solution:
 #     where they meet again is the start of the cycle."
 # Q: "How would you get the cycle length?"
 #    "After they meet, keep one still and walk the other until it comes back, counting steps."
+# Q: "What if fast moved 3 steps instead of 2?"
+#    "It still works, because both start at the head: after t rounds they're in the same spot
+#     when 2t is a multiple of the cycle length, which eventually happens. But the gap shrinks
+#     by 2 per round, so fast can jump over slow and need extra laps, and I'd need one more
+#     null check. Speed 2 is the simplest choice that is guaranteed to meet within slow's first lap."
