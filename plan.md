@@ -45,7 +45,7 @@ mock 那天新題照排，但可以少做一題。
 
 | 日期 | 題目 | Technique |
 |---|---|---|
-| 11/23 (一) | [x] 21 Merge Two Sorted Lists (E) · [x] 141 Linked List Cycle (E) · [x] 876 Middle of the Linked List (E) · [ ] 19 Remove Nth Node From End (M) | dummy node / fast-slow |
+| 11/23 (一) | [x] 21 Merge Two Sorted Lists (E) · [x] 141 Linked List Cycle (E) · [x] 876 Middle of the Linked List (E) · [x] 19 Remove Nth Node From End (M) | dummy node / fast-slow |
 | 11/24 (二) | [ ] 3 Longest Substring Without Repeating (M) · [ ] 438 Find All Anagrams (M) · [ ] 704 Binary Search (E) | sliding window / binary search |
 | 11/25 (三) | [ ] 278 First Bad Version (E) · [ ] 33 Search in Rotated Sorted Array (M) · [ ] 981 Time Based Key-Value Store (M) | binary search |
 | 11/26 (四) | [ ] 20 Valid Parentheses (E) · [ ] 232 Queue using Stacks (E) · [ ] 844 Backspace String Compare (E) · [ ] 155 Min Stack (M) | stack |

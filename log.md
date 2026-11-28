@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-28 | 19 | Remove Nth Node From End of List | Linked List | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：dummy 接在 head 前、slow/fast 都從 dummy；fast 先走 n+1 步 → 一起走到 fast 是 None → slow 在目標前一個 → `slow.next = slow.next.next`；回傳 `dummy.next`（head 可能被刪） | 2026-11-30 |
 | 2026-11-28 | 876 | Middle of the Linked List | Linked List | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：跟 141 同模板 slow 1 / fast 2、`while fast and fast.next`，fast 到底時 return slow；偶數個自然停在第二個中點 | 2026-11-30 |
 | 2026-11-28 | 141 | Linked List Cycle | Linked List | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：slow 走 1、fast 走 2；條件 `while fast and fast.next`；`slow is fast`（比盒子不是比 val）→ 有環；fast 走到 None → 沒環 | 2026-11-30 |
 | 2026-11-28 | 21 | Merge Two Sorted Lists | Linked List | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：dummy node 當假頭、tail 負責接；兩條都還有就比開頭、接小的、那條往後；剩下的整段 `tail.next = list1 or list2`；回傳 `dummy.next` | 2026-11-30 |
