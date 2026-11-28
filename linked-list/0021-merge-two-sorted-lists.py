@@ -53,7 +53,7 @@ class Solution:
 
 # ---------- Approach 2: Optimal (two pointers + dummy node) ----------
 class Solution:
-    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:
+    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:  # Optional[ListNode] = type hint：「是 ListNode，或是 None」（空串列 = None）；只是給人看的註記，Python 不會檢查
         dummy = ListNode()  # 假的頭，固定不動，記住開頭在哪；第一個 node 就不用特別處理
         tail = dummy        # 結果目前的最後一個 node，負責接新 node，會一路往後走
         while list1 and list2:  # 兩條都還有 node 才需要比較；有一條變 None 就停
