@@ -47,7 +47,7 @@ class Solution:
     def nextPermutation(self, nums: List[int]) -> None:
         n = len(nums)
         i = n - 2                                 # 從倒數第二個開始：每次要跟右邊鄰居 nums[i+1] 比，最後一個沒有右邊可比；若從 n-1 開始，nums[i+1] 會 IndexError
-        while i >= 0 and nums[i] >= nums[i + 1]:  # 從右往左，跳過「一路往左變大」的那段
+        while i >= 0 and nums[i] >= nums[i + 1]:  # 從右往左，跳過「一路往左變大」的那段；用 while 不用 for range(n-2,-1,-1)：停點由資料決定，且迴圈結束後要用 i（找不到時 i 自然變 -1）
             i -= 1                                # 停下來時 nums[i] < nums[i+1] → i 是 pivot
 
         if i >= 0:                                # 有 pivot（否則整個是最大排列，直接整段反轉）
