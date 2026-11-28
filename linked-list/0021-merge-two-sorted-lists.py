@@ -44,7 +44,7 @@ class Solution:
                 head = head.next
         if not nodes:
             return None
-        nodes.sort(key=lambda node: node.val)  # lambda = 沒名字的短函式，等於 def f(node): return node.val；sort 用它的回傳值比大小；不能寫 key=node.val：key 要的是函式，node.val 會當場被算成一個值（而且這時 node 還不存在）
+        nodes.sort(key=lambda node: node.val)  # lambda = 沒名字的短函式，等於 def f(node): return node.val；sort 用它的回傳值比大小；不能寫 key=node.val：key 要的是函式，node.val 會當場被算成一個值（而且這時 node 還不存在）；sort 會拿每個 node 各呼叫一次這個函式 = 「怎麼從一個 node 算出比較用的值」的食譜；直接 nodes.sort() 會 TypeError（ListNode 不能比大小）
         for i in range(len(nodes) - 1):  # 6 個 node → i = 0..4；最後一個（index 5）沒有下一個，用 range(len(nodes)) 會跑到 nodes[6] → IndexError
             nodes[i].next = nodes[i + 1]  # 把第 i 個的箭頭指向排序後的第 i+1 個；改的是盒子本身的 .next，所以盒子們真的串成 linked list 了；array 只是暫時的「目錄」，回傳 nodes[0]（head）後就丟掉
         nodes[-1].next = None  # old next pointer may still point somewhere
