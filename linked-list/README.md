@@ -76,3 +76,4 @@ node.next = node.next.next
 | # | Problem | Difficulty | Technique | File |
 |---|---|---|---|---|
 | 21 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | Easy | dummy node + two pointers | [0021-merge-two-sorted-lists.py](0021-merge-two-sorted-lists.py) |
+| 141 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Easy | fast / slow pointers (Floyd) | [0141-linked-list-cycle.py](0141-linked-list-cycle.py) |
