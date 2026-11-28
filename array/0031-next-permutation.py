@@ -51,14 +51,14 @@ class Solution:
             i -= 1                                # 停下來時 nums[i] < nums[i+1] → i 是 pivot
 
         if i >= 0:                                # 有 pivot（否則整個是最大排列，直接整段反轉）
-            j = n - 1
+            j = n - 1                                 # j 從最後一個開始往左找；右段是由大到小，所以碰到的第一個比 pivot 大的就是「大一點點」那個
             while nums[j] <= nums[i]:             # 從右往左，找第一個比 pivot 大的數
                 j -= 1
             nums[i], nums[j] = nums[j], nums[i]   # 交換：pivot 換成「剛好大一點」的數
 
         left, right = i + 1, n - 1                # 反轉 pivot 右邊那段：由大到小 → 由小到大
         while left < right:
-            nums[left], nums[right] = nums[right], nums[left]
+            nums[left], nums[right] = nums[right], nums[left]  # 頭尾交換、往中間夾；例 [5,3,2] → [2,3,5]
             left += 1
             right -= 1
 
