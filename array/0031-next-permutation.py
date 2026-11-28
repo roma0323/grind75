@@ -46,7 +46,7 @@ class Solution:
 class Solution:
     def nextPermutation(self, nums: List[int]) -> None:
         n = len(nums)
-        i = n - 2
+        i = n - 2                                 # 從倒數第二個開始：每次要跟右邊鄰居 nums[i+1] 比，最後一個沒有右邊可比；若從 n-1 開始，nums[i+1] 會 IndexError
         while i >= 0 and nums[i] >= nums[i + 1]:  # 從右往左，跳過「一路往左變大」的那段
             i -= 1                                # 停下來時 nums[i] < nums[i+1] → i 是 pivot
 
