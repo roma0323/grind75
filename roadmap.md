@@ -38,7 +38,7 @@
 | 11 | Container With Most Water | M | `array/` | ✅ |
 | 75 | Sort Colors | M | `array/` | ✅ |
 | 141 | Linked List Cycle（fast / slow） | E | `linked-list/` | ✅ |
-| 876 | Middle of the Linked List（fast / slow） | E | `linked-list/` | |
+| 876 | Middle of the Linked List（fast / slow） | E | `linked-list/` | ✅ |
 | 19 | Remove Nth Node From End of List | M | `linked-list/` | |
 
 ## 4. Sliding window
