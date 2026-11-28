@@ -52,7 +52,7 @@ class Solution:
         right = [1] * n                          # right[i] = nums[i+1] * ... * nums[n-1]（i 右邊全部乘起來）
         for i in range(1, n):
             left[i] = left[i - 1] * nums[i - 1]  # 左邊乘積 = 再左一格的左邊乘積 × 左邊那一個數
-        for i in range(n - 2, -1, -1):           # 從倒數第 2 個走回 index 0
+        for i in range(n - 2, -1, -1):           # 從倒數第 2 個走回 index 0；range(start, stop, step)：從 n-2 開始、停在 -1 之前（不含 -1 → 最後一個是 0）、每次 -1（倒著走）
             right[i] = right[i + 1] * nums[i + 1]
         return [left[i] * right[i] for i in range(n)]
 
@@ -65,7 +65,7 @@ class Solution:
         for i in range(1, n):
             answer[i] = answer[i - 1] * nums[i - 1]  # 左邊乘積：前一格的左邊乘積 × 前一個數
         right = 1                                # 目前這格「右邊全部」的乘積；最後一格右邊沒東西 → 1
-        for i in range(n - 1, -1, -1):           # 從最後一格走回 index 0
+        for i in range(n - 1, -1, -1):           # 從最後一格走回 index 0；range(n-1, -1, -1)：start=n-1、stop=-1（不含，所以走到 0 為止）、step=-1（每次往左一格）
             answer[i] *= right                   # 左邊乘積 × 右邊乘積 = 除了自己以外的乘積
             right *= nums[i]                     # 把自己乘進 right，給左邊那一格用
         return answer
