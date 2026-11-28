@@ -4,6 +4,13 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-28 | 238 | Product of Array Except Self | Array | 2 | – | N | AC | 11/22 複習；在別處寫完、沒貼 code（自評） | 2026-12-02 |
+| 2026-11-28 | 53 | Maximum Subarray | Array | 1 | – | N | AC | 11/22 複習；在別處寫完、沒貼 code（自評） | 2026-11-30 |
+| 2026-11-28 | 169 | Majority Element | Array | 1 | – | N | AC | 11/22 複習；在別處寫完、沒貼 code（自評） | 2026-11-30 |
+| 2026-11-28 | 134 | Gas Station | Array | 1 | – | N | AC | 11/22 複習；在別處寫完、沒貼 code（自評） | 2026-11-30 |
+| 2026-11-28 | 31 | Next Permutation | Array | 1 | – | N | AC | 11/22 複習；在別處寫完、沒貼 code（自評） | 2026-11-30 |
+| 2026-11-28 | 121 | Best Time to Buy and Sell Stock | Array | 2 | – | N | AC | 11/22 複習；在別處寫完、沒貼 code（自評） | done |
+| 2026-11-28 | 36 | Valid Sudoku | Hashmap | 2 | – | N | AC | 11/22 複習；在別處寫完、沒貼 code（自評） | done |
 | 2026-11-27 | 75 | Sort Colors | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：low/mid/high 三指標；0 → 跟 low 換、low/mid 都 +1；1 → mid+1；2 → 跟 high 換、high-1、mid 不動（換回來的還沒檢查）；條件 `mid <= high` | 2026-11-29 |
 | 2026-11-27 | 11 | Container With Most Water | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：從兩端（最寬）開始，面積 = 短的高 × 寬；每次移「短的那根」（移高的只會更窄、高度還是被短的卡住） | 2026-11-29 |
 | 2026-11-27 | 15 | 3Sum | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：先 sort → 固定 nums[i]（>0 就 break、跟前一個一樣就跳過）→ left/right 夾：和 <0 移 left、>0 移 right、=0 記錄後兩邊都移並跳過重複的 left | 2026-11-29 |
