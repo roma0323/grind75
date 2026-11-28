@@ -37,7 +37,7 @@ class ListNode:
 # ---------- Approach 1: Brute force ----------
 class Solution:
     def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:
-        nodes = []
+        nodes = []  # 這是 Python list（array），不是 linked list；裡面一格一格放的是 node 物件（盒子本身），所以之後能用 nodes[i] 直接拿
         for head in (list1, list2):  # 外層跑兩次：第一次 head = list1，第二次 head = list2，同一段走訪不用寫兩遍
             while head:
                 nodes.append(head)  # 放 node 本身，不是 head.val：題目要求用原本的 node 接起來
