@@ -55,7 +55,7 @@ class Solution:
 # ---------- Approach 2: Optimal (gap pointers, one pass) ----------
 class Solution:
     def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
-        dummy = ListNode(0, head)       # 假頭：要刪的是 head 時，slow 停在 dummy 就好
+        dummy = ListNode(0, head)       # 假頭：要刪的是 head 時，slow 停在 dummy 就好；ListNode(val, next)：第 1 個參數 0 = val（隨便填，不會用到），第 2 個 head = next（箭頭指向 head）→ D → head → ...
         slow = fast = dummy
         for _ in range(n + 1):          # fast 先走 n+1 步 → 兩者距離 n+1
             fast = fast.next
