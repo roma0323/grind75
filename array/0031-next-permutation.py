@@ -15,12 +15,12 @@ Approach 1 — Brute force
 Approach 2 — Optimal (find pivot, swap, reverse suffix)
   Think of the array as a number, like 1 2 7 4 3 1. To get the next bigger
   number, change the rightmost digit possible, by as little as possible.
-  1. From the right, find the first i with nums[i] < nums[i + 1] (the pivot).
-     Everything right of i is non-increasing = already the biggest order,
+  1. From the right, find the first pivot with nums[pivot] < nums[pivot + 1].
+     Everything right of pivot is non-increasing = already the biggest order,
      so it can't grow by itself.
      No pivot -> whole array is the largest permutation -> reverse it all.
-  2. From the right, find the first j with nums[j] > nums[i] (the smallest
-     number in the suffix that is still bigger than the pivot). Swap i, j.
+  2. From the right, find the first next_bigger with nums[next_bigger] > nums[pivot]
+     (the smallest number in the suffix that is still bigger than the pivot). Swap them.
   3. The suffix is still non-increasing; reverse it to make it the smallest
      (increasing) order.
   Complexity: O(n) time, O(1) space
@@ -46,17 +46,17 @@ class Solution:
 class Solution:
     def nextPermutation(self, nums: List[int]) -> None:
         n = len(nums)
-        i = n - 2                                 # 從倒數第二個開始：每次要跟右邊鄰居 nums[i+1] 比，最後一個沒有右邊可比；若從 n-1 開始，nums[i+1] 會 IndexError
-        while i >= 0 and nums[i] >= nums[i + 1]:  # 從右往左，跳過「一路往左變大」的那段；用 while 不用 for range(n-2,-1,-1)：停點由資料決定，且迴圈結束後要用 i（找不到時 i 自然變 -1）
-            i -= 1                                # 停下來時 nums[i] < nums[i+1] → i 是 pivot
+        pivot = n - 2                                     # 從倒數第二個開始：每次要跟右邊鄰居 nums[pivot+1] 比，最後一個沒有右邊可比；若從 n-1 開始，nums[pivot+1] 會 IndexError
+        while pivot >= 0 and nums[pivot] >= nums[pivot + 1]:  # 從右往左，跳過「一路往左變大」的那段；用 while 不用 for range(n-2,-1,-1)：停點由資料決定，且迴圈結束後要用 pivot（找不到時自然變 -1）
+            pivot -= 1                                    # 停下來時 nums[pivot] < nums[pivot+1] → 這就是 pivot（要被換大的那一位）
 
-        if i >= 0:                                # 有 pivot（否則整個是最大排列，直接整段反轉）；不檢查的話 i=-1 時 nums[-1] 是「最後一個」不會報錯，會默默換錯：[3,2,1] → [2,1,3] ❌
-            j = n - 1                                 # j 從最後一個開始往左找；右段是由大到小，所以碰到的第一個比 pivot 大的就是「大一點點」那個
-            while nums[j] <= nums[i]:             # 從右往左，找第一個比 pivot 大的數
-                j -= 1
-            nums[i], nums[j] = nums[j], nums[i]   # 交換：pivot 換成「剛好大一點」的數
+        if pivot >= 0:                                    # 有 pivot（否則整個是最大排列，直接整段反轉）；不檢查的話 pivot=-1 時 nums[-1] 是「最後一個」不會報錯，會默默換錯：[3,2,1] → [2,1,3] ❌
+            next_bigger = n - 1                           # next_bigger = 「比 pivot 大一點點」的數的 index；從最後一個開始往左找，右段是由大到小，碰到的第一個比 pivot 大的就是它
+            while nums[next_bigger] <= nums[pivot]:       # 從右往左，找第一個比 pivot 大的數
+                next_bigger -= 1
+            nums[pivot], nums[next_bigger] = nums[next_bigger], nums[pivot]  # 交換：pivot 換成「剛好大一點」的數
 
-        left, right = i + 1, n - 1                # 反轉 pivot 右邊那段：由大到小 → 由小到大
+        left, right = pivot + 1, n - 1                    # 反轉 pivot 右邊那段：由大到小 → 由小到大
         while left < right:
             nums[left], nums[right] = nums[right], nums[left]  # 頭尾交換、往中間夾；例 [5,3,2] → [2,3,5]
             left += 1
@@ -81,49 +81,49 @@ class Solution:
 #  That's O of n factorial — way too slow, and it uses lots of memory."
 # "Better: think of the array like a number. To get the next bigger number, I want to change
 #  the rightmost position I can, by the smallest amount.
-#  Step one, scan from the right to find the first index i where nums[i] < nums[i + 1].
+#  Step one, scan from the right to find the first index, the pivot, where nums[pivot] < nums[pivot + 1].
 #  Everything to its right is decreasing, so that part is already as big as it can be.
-#  Step two, from the right, find the first number bigger than nums[i], and swap them.
-#  Step three, reverse the part after i, so it becomes the smallest order.
-#  If there's no such i, the whole array is decreasing, and I just reverse all of it.
+#  Step two, from the right, find the first number bigger than the pivot, call it next_bigger, and swap them.
+#  Step three, reverse the part after the pivot, so it becomes the smallest order.
+#  If there's no pivot, the whole array is decreasing, and I just reverse all of it.
 #  That's O of n time and O of one space. Does that sound good?"
 
 # ── 3. Code — say it out loud（literal = 照字面唸 / natural = 面試時講） ──
-# i = n - 2
-#     literal: "i equals n minus two"
+# pivot = n - 2
+#     literal: "pivot equals n minus two"
 #     natural: "I start from the second-to-last element, so I can compare it with the one after it."
-# while i >= 0 and nums[i] >= nums[i + 1]: i -= 1
-#     literal: "while i is at least zero and nums at i is at least nums at i plus one, decrement i"
+# while pivot >= 0 and nums[pivot] >= nums[pivot + 1]: pivot -= 1
+#     literal: "while pivot is at least zero and nums at pivot is at least nums at pivot plus one, decrement pivot"
 #     natural: "I move left while the numbers keep going up from right to left."
-# if i >= 0:
-#     literal: "if i is at least zero"
+# if pivot >= 0:
+#     literal: "if pivot is at least zero"
 #     natural: "If I found a pivot..."
-#     j = n - 1
-#     literal: "j equals n minus one"
-#     natural: "...I start j from the end..."
-#     while nums[j] <= nums[i]: j -= 1
-#     literal: "while nums at j is at most nums at i, decrement j"
+#     next_bigger = n - 1
+#     literal: "next bigger equals n minus one"
+#     natural: "...I start next_bigger from the end..."
+#     while nums[next_bigger] <= nums[pivot]: next_bigger -= 1
+#     literal: "while nums at next bigger is at most nums at pivot, decrement next bigger"
 #     natural: "...and move left until I find a number bigger than the pivot."
-#     nums[i], nums[j] = nums[j], nums[i]
-#     literal: "swap nums at i and nums at j"
+#     nums[pivot], nums[next_bigger] = nums[next_bigger], nums[pivot]
+#     literal: "swap nums at pivot and nums at next bigger"
 #     natural: "I swap them, so the pivot position grows by the smallest step."
-# left, right = i + 1, n - 1
-#     literal: "left equals i plus one, right equals n minus one"
+# left, right = pivot + 1, n - 1
+#     literal: "left equals pivot plus one, right equals n minus one"
 #     natural: "Then I reverse everything after the pivot..."
 # while left < right: swap, left += 1, right -= 1
 #     natural: "...with two pointers, turning that decreasing part into increasing, the smallest order."
-#     (If there was no pivot, i is -1, so this reverses the whole array.)
+#     (If there was no pivot, pivot is -1, so this reverses the whole array.)
 
 # ── 4. Test ──
 # Example: nums = [1, 2, 7, 4, 3, 1]
-#   find pivot: i=4: 3>=1 → i=3: 4>=3 → i=2: 7>=4 → i=1: 2<7 stop → pivot i=1 (value 2)
-#   find j: j=5: 1<=2 → j=4: 3>2 stop → j=4 (value 3)
+#   find pivot: pivot=4: 3>=1 → 3: 4>=3 → 2: 7>=4 → 1: 2<7 stop → pivot=1 (value 2)
+#   find next_bigger: 5: 1<=2 → 4: 3>2 stop → next_bigger=4 (value 3)
 #   swap → [1, 3, 7, 4, 2, 1]
 #   reverse index 2..5: [7,4,2,1] → [1,2,4,7] → [1, 3, 1, 2, 4, 7]  ✓
-# Example 1: [1,2,3] → pivot i=1 (2<3), j=2, swap → [1,3,2], reverse [2] → [1,3,2]  ✓
-# Example 2: [3,2,1] → no pivot, i=-1 → reverse all → [1,2,3]  ✓
-# Example 3: [1,1,5] → pivot i=1 (1<5), j=2, swap → [1,5,1], reverse [1] → [1,5,1]  ✓
-# Edge case — one element: [1] → i=-1, reverse nothing → [1]  ✓
+# Example 1: [1,2,3] → pivot=1 (2<3), next_bigger=2, swap → [1,3,2], reverse [2] → [1,3,2]  ✓
+# Example 2: [3,2,1] → no pivot, pivot=-1 → reverse all → [1,2,3]  ✓
+# Example 3: [1,1,5] → pivot=1 (1<5), next_bigger=2, swap → [1,5,1], reverse [1] → [1,5,1]  ✓
+# Edge case — one element: [1] → pivot=-1, reverse nothing → [1]  ✓
 
 # ── 5. Complexity ──
 # "Time is O of n: each of the three steps scans at most the whole array once.
@@ -134,8 +134,8 @@ class Solution:
 #    "Because of duplicates. Equal numbers don't make the suffix bigger, so I skip them;
 #     with [1,1,5] using > would stop at the wrong place."
 # Q: "Why is the suffix still decreasing after the swap?"
-#    "nums[j] was the rightmost number bigger than the pivot, so everything right of j is
-#     at most the pivot, and everything left of j is at least nums[j]. The order stays decreasing."
+#    "nums[next_bigger] was the rightmost number bigger than the pivot, so everything right of it is
+#     at most the pivot, and everything left of it is at least nums[next_bigger]. The order stays decreasing."
 # Q: "How would you get the previous permutation?"
-#    "Mirror it: find the first i from the right with nums[i] > nums[i + 1], swap with the
+#    "Mirror it: find the first pivot from the right with nums[pivot] > nums[pivot + 1], swap with the
 #     rightmost number smaller than it, then reverse the suffix."
