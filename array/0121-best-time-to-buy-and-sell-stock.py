@@ -17,7 +17,9 @@ Approach 2 — Optimal (one pass, track lowest price so far)
 
 No try · 2026-11-18 · Roma asked for the answer before attempting (Hint S)
 
-Next: try 1 — 2026-11-20, redo from blank
+Try 2 · 2026-11-28 · Roma · 11/22 複習，在別處寫完（沒貼 code），自評 AC · Hint N
+
+Next: done
 """
 from typing import List
 

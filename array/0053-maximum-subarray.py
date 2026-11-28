@@ -19,7 +19,9 @@ Approach 2 — Optimal (Kadane's algorithm)
 
 No try · 2026-11-22 · Roma asked for the answer before attempting (Hint S)
 
-Next: try 1 — 2026-11-24, redo from blank
+Try 1 · 2026-11-28 · Roma · 11/22 複習，在別處寫完（沒貼 code），自評 AC · Hint N
+
+Next: try 2 — 2026-11-30
 """
 from typing import List
 

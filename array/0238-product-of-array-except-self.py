@@ -25,7 +25,9 @@ Try 1 · 2026-11-22 · Roma · Division idea (total product / nums[i]) — not a
   all_product never initialized (NameError); `for i in nums` uses values as indexes;
   a zero → ZeroDivisionError（see "Try 1" below）
 
-Next: try 1 — 2026-11-24, redo from blank
+Try 2 · 2026-11-28 · Roma · 11/22 複習，在別處寫完（沒貼 code），自評 AC · Hint N
+
+Next: try 3 — 2026-12-02
 """
 from typing import List
 
