@@ -56,7 +56,7 @@ class Solution:
         while fast and fast.next:           # fast 要走兩步，所以 fast 和 fast.next 都不能是 None
             slow = slow.next                # 慢的走 1 步：先算右邊「slow 指的盒子的下一個」，再讓 slow 改指它；盒子本身沒動
             fast = fast.next.next           # 快的走 2 步：由左往右讀 fast → .next（下一個）→ .next（再下一個）；while 已確保 fast.next 不是 None，所以不會 AttributeError
-            if slow is fast:                # 同一個盒子（用 is 比物件，不是比 val）→ 追上了 → 有環
+            if slow is fast:                # 同一個盒子（用 is 比物件，不是比 val）→ 追上了 → 有環；沒環時 fast 永遠在 slow 前面、不可能重疊，只有繞回來才會碰到
                 return True
         return False                        # fast 走到盡頭 → 沒有環
 
