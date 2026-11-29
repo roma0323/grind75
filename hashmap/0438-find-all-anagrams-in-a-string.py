@@ -38,7 +38,7 @@ class Solution:
         target = sorted(p)              # p 排序後的樣子；anagram 排序後會一模一樣
         result = []
         for i in range(len(s) - k + 1): # 起點 i = 0 … len(s)-k（最後一個 window 剛好碰到結尾）；range 不含結尾值，所以 +1 才包含 len(s)-k；p 比 s 長 → range 是空的 → 回傳 []
-            if sorted(s[i:i + k]) == target:  # s[i:i+k] = 從 i 開始切 k 個字（不含 i+k）；sorted 後變成排好的字元 list，跟 sorted(p) 一樣 → 是 anagram
+            if sorted(s[i:i + k]) == target:  # slice 語法 s[start:end]：含 start、不含 end，長度 = end - start → s[i:i+k] = 從 i 開始切 k 個字；sorted 後變成排好的字元 list，跟 sorted(p) 一樣 → 是 anagram
                 result.append(i)
         return result
 
