@@ -44,7 +44,7 @@
 ## 4. Sliding window
 | # | Problem | Diff | Folder | |
 |---|---|---|---|---|
-| 3 | Longest Substring Without Repeating Characters | M | `hashmap/` | |
+| 3 | Longest Substring Without Repeating Characters | M | `hashmap/` | ✅ |
 | 438 | Find All Anagrams in a String | M | `hashmap/` | |
 
 ## 5. Binary search
