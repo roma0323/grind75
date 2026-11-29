@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-29 | 438 | Find All Anagrams in a String | Hashmap | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：fixed sliding window，大小 k = len(p)；p 和 window 各一個 26 格 count；`s[right]` 進來 +1，`right >= k` 時 `s[right-k]` 出去 -1；window 滿了（`right >= k-1`）且兩個 count 相等 → 記起點 `right-k+1` | 2026-12-01 |
 | 2026-11-29 | 3 | Longest Substring Without Repeating Characters | Hashmap | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：sliding window，window `s[left..right]` 不能有重複；dict 記每個字元「最後出現的 index」；ch 在 window 裡（`last[ch] >= left`，比 left 小的是舊紀錄）→ `left = last[ch] + 1`；每步 `best = max(best, right - left + 1)` | 2026-12-01 |
 | 2026-11-28 | 19 | Remove Nth Node From End of List | Linked List | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：dummy 接在 head 前、slow/fast 都從 dummy；fast 先走 n+1 步 → 一起走到 fast 是 None → slow 在目標前一個 → `slow.next = slow.next.next`；回傳 `dummy.next`（head 可能被刪） | 2026-11-30 |
 | 2026-11-28 | 876 | Middle of the Linked List | Linked List | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：跟 141 同模板 slow 1 / fast 2、`while fast and fast.next`，fast 到底時 return slow；偶數個自然停在第二個中點 | 2026-11-30 |
