@@ -49,16 +49,16 @@ class Solution:
         k = len(p)                      # window 大小固定 = p 的長度
         p_count = [0] * 26              # p 裡 a~z 各有幾個
         window = [0] * 26               # 目前 window 裡 a~z 各有幾個
-        for ch in p:
+        for ch in p:                    # 先把 p 的字母數好（只做一次）
             p_count[ord(ch) - ord('a')] += 1  # ord(ch) - ord('a')：'a' → 0、'b' → 1 … 'z' → 25
-        result = []
-        for right in range(len(s)):
+        result = []                     # 記每個 anagram window 的起點
+        for right in range(len(s)):     # right = window 右端，一格一格往右；每圈做三件事：進 → 出 → 檢查
             window[ord(s[right]) - ord('a')] += 1          # 右邊新字元進 window
             if right >= k:                                 # window 變成 k + 1 個 → 最左邊那個出去
                 window[ord(s[right - k]) - ord('a')] -= 1  # 出去的是 s[right - k]
             if right >= k - 1 and window == p_count:       # window 滿 k 個，且 26 格都跟 p 一樣 → anagram
                 result.append(right - k + 1)               # window = s[right-k+1 .. right]，記起點
-        return result
+        return result                   # 所有 anagram 的起點
 
 
 # ---------- Interview walkthrough（照面試流程，全英文） ----------
