@@ -69,7 +69,7 @@ class Solution:
         last = {}                       # 字元 → 它最後一次出現的 index
         left = 0                        # window 左邊界；window = s[left..right]
         best = 0
-        for right, ch in enumerate(s):
+        for right, ch in enumerate(s):  # enumerate 每次給一對 (index, 字元)：right = 位置、ch = 那個字元；等於 for right in range(len(s)): ch = s[right]
             if ch in last and last[ch] >= left:  # ch 在「目前 window 裡」出現過（< left 的是舊紀錄，不算）
                 left = last[ch] + 1     # 左邊界直接跳到上次那個 ch 的下一格
             last[ch] = right            # 更新 ch 最後出現的位置
