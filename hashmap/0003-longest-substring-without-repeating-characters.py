@@ -68,13 +68,13 @@ class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
         last = {}                       # 字元 → 它最後一次出現的 index
         left = 0                        # window 左邊界；window = s[left..right]
-        best = 0
+        best = 0                        # 目前看過最長的 window 長度；空字串直接回傳 0
         for right, ch in enumerate(s):  # enumerate 每次給一對 (index, 字元)：right = 位置、ch = 那個字元；等於 for right in range(len(s)): ch = s[right]
             if ch in last and last[ch] >= left:  # ch 在「目前 window 裡」出現過（< left 的是舊紀錄，不算）
                 left = last[ch] + 1     # 左邊界直接跳到上次那個 ch 的下一格
-            last[ch] = right            # 更新 ch 最後出現的位置
-            best = max(best, right - left + 1)
-        return best
+            last[ch] = right            # 更新 ch 最後出現的位置（一定要在 if 後面：先更新的話 last[ch] = right ≥ left，永遠判成重複）
+            best = max(best, right - left + 1)  # window 長度 = right - left + 1（兩端都算，+1）；留最大的
+        return best                     # 每一步的 window 都沒重複，best 就是答案
 
 
 # ---------- Interview walkthrough（照面試流程，全英文） ----------
