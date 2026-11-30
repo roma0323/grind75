@@ -4,7 +4,10 @@ Problem: https://leetcode.com/problems/search-in-rotated-sorted-array/
 Editorial: https://leetcode.com/problems/search-in-rotated-sorted-array/editorial/
 
 An ascending array of distinct integers was possibly rotated at an unknown pivot k,
-e.g. [0,1,2,4,5,6,7] → [4,5,6,7,0,1,2]. Given the rotated nums and a target,
+e.g. [0,1,2,4,5,6,7] → [4,5,6,7,0,1,2].
+  （旋轉 = 從 index k 剪開，前段 nums[0..k-1] 整段搬到最後面，兩段內部順序不變；
+    k = 3：[0,1,2 | 4,5,6,7] → [4,5,6,7 | 0,1,2]。結果 = 兩段各自排好、只有一個「掉下來」的斷點）
+Given the rotated nums and a target,
 return the index of target, or -1 if it is not there. You must use O(log n) time.
 Examples: nums = [4,5,6,7,0,1,2], target = 0 → 4 · target = 3 → -1 · nums = [1], target = 0 → -1
 Constraints: 1 <= nums.length <= 5000; -10^4 <= nums[i], target <= 10^4;
