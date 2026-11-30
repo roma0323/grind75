@@ -7,6 +7,10 @@ Design a TimeMap that stores multiple values for the same key at different times
   - set(key, value, timestamp): store value for key at timestamp.
   - get(key, timestamp): return the value whose set-timestamp is the largest one <= timestamp;
     return "" if there is none.
+  （白話：每個 key 有一串「什麼時間存了什麼值」的紀錄；get(key, t) 問「到時間 t 為止，最後一次存的值是什麼」。
+    像記錄咖啡價格：時間 1 → "50"、時間 4 → "60"；問時間 3 → "50"（那時還沒漲）、時間 5 → "60"、
+    時間 0 → ""（那時還沒有任何紀錄）。LeetCode 的 input 是兩行：第一行 = 依序呼叫哪個 method，
+    第二行 = 每次呼叫的參數；set 沒有回傳值，所以 output 那格是 null）
 Example: set("foo","bar",1); get("foo",1) → "bar"; get("foo",3) → "bar";
          set("foo","bar2",4); get("foo",4) → "bar2"; get("foo",5) → "bar2"
 Constraints: 1 <= key.length, value.length <= 100; lowercase letters and digits;
