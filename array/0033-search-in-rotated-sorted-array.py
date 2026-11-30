@@ -37,6 +37,8 @@ Approach 3 — Optimal (one binary search, pick the sorted half)
     - otherwise the right half is sorted:
         target in (nums[mid], nums[right]] → go right, else go left.
   Only for a sorted half can we tell for sure whether target is inside it (compare with its two ends).
+  If target is not there, we move into the other half — itself a smaller rotated array — and the
+  same loop handles it next iteration. Still one loop, each step halves the range → ~log n steps.
   Everything else is the #704 template (left <= right, mid ± 1).
   Complexity: O(log n) time, O(1) space
 
@@ -99,12 +101,12 @@ class Solution:
                 if nums[left] <= target < nums[mid]:    # target 落在左半的範圍裡
                     right = mid - 1             # → 往左找
                 else:
-                    left = mid + 1              # → 不在左半，往右找
+                    left = mid + 1              # → 不在左半，往右找（右半沒排好也沒關係：它是更小的旋轉陣列，下一輪同一個 while 照同樣規則再切）
             else:                               # 不然右半 [mid..right] 一定是排好的
                 if nums[mid] < target <= nums[right]:   # target 落在右半的範圍裡
                     left = mid + 1              # → 往右找
                 else:
-                    right = mid - 1             # → 不在右半，往左找
+                    right = mid - 1             # → 不在右半，往左找（左半沒排好也一樣：下一輪再切，不用另開一次搜尋）
         return -1                               # 範圍空了還沒找到 → 不存在
 
 
@@ -193,6 +195,11 @@ class Solution:
 #    "When the range has two elements, mid equals left, so the left half is one element —
 #     which is sorted. With a strict less-than, [3, 1] with target 1 would wrongly treat
 #     the right half as sorted, move right to mid minus one, and return -1."
+# Q: "If the target is in the unsorted half, don't you need a second search?"
+#    "No. The sorted half is only a quick test using its two ends. If the target isn't in it,
+#     I keep the other half, which is just a smaller rotated sorted array, so the next iteration
+#     of the same loop applies the same rule. Every iteration halves the range, so it's still
+#     one loop of about log n steps."
 # Q: "Why is at least one half always sorted?"
 #    "There's only one drop point, where the largest value is followed by the smallest.
 #     Cutting at mid puts that drop in at most one half, so the other half is sorted."
