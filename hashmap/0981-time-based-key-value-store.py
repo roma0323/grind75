@@ -52,10 +52,10 @@ class TimeMap:
     def get(self, key: str, timestamp: int) -> str:
         if key not in self.store:                   # 從來沒 set 過這個 key
             return ""
-        for t, v in reversed(self.store[key]):      # 從最新的往回看
-            if t <= timestamp:                      # 第一個沒超過 timestamp 的，就是最晚的那個
-                return v
-        return ""                                   # 每一筆都比 timestamp 晚
+        for t, v in reversed(self.store[key]):      # reversed = 從 list 最後一筆（最新）往前走；每筆是 (時間, 值) tuple，拆開成 t = 時間、v = 值
+            if t <= timestamp:                      # 這筆沒超過要問的時間；因為從新往舊看，第一個符合的就是最晚的那個
+                return v                            # 直接回傳它的值，更舊的不用再看
+        return ""                                   # 迴圈跑完都沒 return → 每一筆都比 timestamp 晚 → 那時還沒有紀錄
 
 
 # ---------- Approach 2: Optimal (hashmap + binary search) ----------
