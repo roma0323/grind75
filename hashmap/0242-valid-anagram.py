@@ -30,22 +30,22 @@ Next: try 2 — 2026-11-18, redo from blank
 # ---------- Approach 1: Brute force (sort) ----------
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        return sorted(s) == sorted(t)
+        return sorted(s) == sorted(t)   # sorted() 把字串排成字元 list："anagram" → ['a','a','a','g','m','n','r']；anagram 排完會一模一樣
 
 
 # ---------- Approach 2: Better solution (count with a hashmap) ----------
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        if len(s) != len(t):
+        if len(s) != len(t):            # 長度不同一定不是 anagram，直接結束
             return False
-        count = {}
+        count = {}                      # 一個 dict 就夠：s 的字 +1、t 的字 -1
         for ch in s:
             count[ch] = count.get(ch, 0) + 1  # get(ch, 0)：ch 已在 dict 就拿它的次數，不在就當 0；再 +1 存回去。直接寫 count[ch] += 1 第一次遇到 ch 會 KeyError
         for ch in t:
-            count[ch] = count.get(ch, 0) - 1
+            count[ch] = count.get(ch, 0) - 1  # t 用掉一個 ch → -1（t 有 s 沒有的字：get 給 0，-1 後變 -1）
             if count[ch] < 0:  # t has more of ch than s
                 return False
-        return True
+        return True                     # 長度相同又沒有任何 < 0 → 全部剛好 0（有 > 0 的話一定有別的 < 0）
 
 
 # ---------- Try 1 · 2026-11-16 · Roma 從空白寫（原樣保留，# ❌ 是要改的地方） ----------
