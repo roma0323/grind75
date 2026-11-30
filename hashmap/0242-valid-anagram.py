@@ -23,7 +23,11 @@ Try 1 · 2026-11-16 · Roma · Not accepted — idea right (two dicts + compare)
   3 bugs: false/true 大小寫、+= 1 遇到新 key 會 KeyError、第二個迴圈用錯變數
   (see "Try 1" at the bottom; mistakes marked with # ❌)
 
-Next: try 2 — 2026-11-18, redo from blank
+Try 2 · 2026-11-24 · Roma · 複習，口頭順過 · AC · Hint N
+
+Try 3 · 2026-11-30 · Roma · 11/24 複習完成（沒貼 code），自評 AC · Hint N
+
+Next: done
 """
 
 

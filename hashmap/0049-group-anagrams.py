@@ -20,7 +20,11 @@ Try 1 · 2026-11-18 · Roma · Stuck → asked for the answer (Hint S). Idea was
   word with each group by letter counts; code shared one hashmap across all words and
   `hashmap[ch] < 2` can't tell anagrams apart (see "Try 1" below)
 
-Next: try 2 — 2026-11-20, redo from blank
+Try 2 · 2026-11-24 · Roma · 複習，口頭順過 · AC · Hint N
+
+Try 3 · 2026-11-30 · Roma · 11/24 複習完成（沒貼 code），自評 AC · Hint N
+
+Next: done
 """
 
 from collections import defaultdict
