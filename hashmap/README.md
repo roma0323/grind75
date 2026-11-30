@@ -75,3 +75,4 @@ groups["x"].append(1)       # 不會 KeyError
 | 36 | [Valid Sudoku](https://leetcode.com/problems/valid-sudoku/) | Medium | seen set (per row / column / box) | [0036-valid-sudoku.py](0036-valid-sudoku.py) |
 | 3 | [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | Medium | sliding window + last-seen index | [0003-longest-substring-without-repeating-characters.py](0003-longest-substring-without-repeating-characters.py) |
 | 438 | [Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/) | Medium | fixed-size sliding window + letter counts | [0438-find-all-anagrams-in-a-string.py](0438-find-all-anagrams-in-a-string.py) |
+| 981 | [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/) | Medium | hashmap of sorted lists + binary search | [0981-time-based-key-value-store.py](0981-time-based-key-value-store.py) |

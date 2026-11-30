@@ -53,7 +53,7 @@
 | 704 | Binary Search | E | `array/` | ✅ |
 | 278 | First Bad Version | E | `array/` | ✅ |
 | 33 | Search in Rotated Sorted Array | M | `array/` | ✅ |
-| 981 | Time Based Key-Value Store | M | `hashmap/` | |
+| 981 | Time Based Key-Value Store | M | `hashmap/` | ✅ |
 
 ## 6. Stack：matching / design / monotonic
 | # | Problem | Diff | Folder | |
