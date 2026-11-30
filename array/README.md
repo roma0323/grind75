@@ -144,6 +144,7 @@ return -1
 | 11 | [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) | Medium | two pointers (move the shorter side) | [0011-container-with-most-water.py](0011-container-with-most-water.py) |
 | 15 | [3Sum](https://leetcode.com/problems/3sum/) | Medium | sort + two pointers | [0015-3sum.py](0015-3sum.py) |
 | 31 | [Next Permutation](https://leetcode.com/problems/next-permutation/) | Medium | scan from right (pivot, swap, reverse) | [0031-next-permutation.py](0031-next-permutation.py) |
+| 33 | [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) | Medium | binary search (pick the sorted half) | [0033-search-in-rotated-sorted-array.py](0033-search-in-rotated-sorted-array.py) |
 | 53 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | Medium | Kadane (one pass) | [0053-maximum-subarray.py](0053-maximum-subarray.py) |
 | 75 | [Sort Colors](https://leetcode.com/problems/sort-colors/) | Medium | three pointers (Dutch National Flag) | [0075-sort-colors.py](0075-sort-colors.py) |
 | 121 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy | one pass (track min) | [0121-best-time-to-buy-and-sell-stock.py](0121-best-time-to-buy-and-sell-stock.py) |

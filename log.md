@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-30 | 33 | Search in Rotated Sorted Array | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：從 mid 切開，至少有一半是排好的；`nums[left] <= nums[mid]`（要有 =，例 `[3,1]`）→ 左半排好：target 在 `[nums[left], nums[mid])` 就往左、否則往右；不然右半排好：target 在 `(nums[mid], nums[right]]` 就往右、否則往左；其餘照 704 模板（`left <= right`、mid ±1） | 2026-12-02 |
 | 2026-11-30 | 278 | First Bad Version | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：找「第一個 true」的 binary search（G G G B B 找分界）；`left, right = 1, n`（版本從 1 開始）；`while left < right`；mid 壞 → `right = mid`（mid 可能就是答案，不能 -1）；mid 好 → `left = mid + 1`；停下時 `left == right` 就是答案；其他語言 mid 寫 `left + (right-left)//2` 防 overflow（n 到 2³¹−1） | 2026-12-02 |
 | 2026-11-30 | 49 | Group Anagrams | Hashmap | 3 | – | N | AC | 11/24 複習；沒貼 code（自評） | done |
 | 2026-11-30 | 242 | Valid Anagram | Hashmap | 3 | – | N | AC | 11/24 複習；沒貼 code（自評） | done |
