@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-11-30 | 278 | First Bad Version | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：找「第一個 true」的 binary search（G G G B B 找分界）；`left, right = 1, n`（版本從 1 開始）；`while left < right`；mid 壞 → `right = mid`（mid 可能就是答案，不能 -1）；mid 好 → `left = mid + 1`；停下時 `left == right` 就是答案；其他語言 mid 寫 `left + (right-left)//2` 防 overflow（n 到 2³¹−1） | 2026-12-02 |
 | 2026-11-29 | 704 | Binary Search | Array | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：閉區間 `left, right = 0, n-1`；`while left <= right`（相等時還剩 1 個沒檢查）；`mid = (left+right)//2`；太小 → `left = mid + 1`、太大 → `right = mid - 1`（mid 已檢查過，不能留，否則可能無窮迴圈）；跑完沒找到 → -1 | 2026-12-01 |
 | 2026-11-29 | 438 | Find All Anagrams in a String | Hashmap | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：fixed sliding window，大小 k = len(p)；p 和 window 各一個 26 格 count；`s[right]` 進來 +1，`right >= k` 時 `s[right-k]` 出去 -1；window 滿了（`right >= k-1`）且兩個 count 相等 → 記起點 `right-k+1` | 2026-12-01 |
 | 2026-11-29 | 3 | Longest Substring Without Repeating Characters | Hashmap | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：sliding window，window `s[left..right]` 不能有重複；dict 記每個字元「最後出現的 index」；ch 在 window 裡（`last[ch] >= left`，比 left 小的是舊紀錄）→ `left = last[ch] + 1`；每步 `best = max(best, right - left + 1)` | 2026-12-01 |

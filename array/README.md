@@ -151,4 +151,5 @@ return -1
 | 134 | [Gas Station](https://leetcode.com/problems/gas-station/) | Medium | greedy (one pass, reset start) | [0134-gas-station.py](0134-gas-station.py) |
 | 169 | [Majority Element](https://leetcode.com/problems/majority-element/) | Easy | Boyer-Moore voting (one pass) | [0169-majority-element.py](0169-majority-element.py) |
 | 238 | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | Medium | prefix / suffix product | [0238-product-of-array-except-self.py](0238-product-of-array-except-self.py) |
+| 278 | [First Bad Version](https://leetcode.com/problems/first-bad-version/) | Easy | binary search (find the first true) | [0278-first-bad-version.py](0278-first-bad-version.py) |
 | 704 | [Binary Search](https://leetcode.com/problems/binary-search/) | Easy | binary search (closed interval) | [0704-binary-search.py](0704-binary-search.py) |
