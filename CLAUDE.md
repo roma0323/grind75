@@ -47,4 +47,9 @@
      without writing code) → log as `AC（口頭順過）`, Hint N. Next: Fail → +2 days; AC try 1 → +2, try 2 → +4, try 3 → +7; two clean N + AC in a row → `done`.
    - Tick the problem in `plan.md` (`[ ]` → `[x]`) and ✅ in `roadmap.md`; add the row to the folder README table.
    - Reply: what was right, each bug in one line, then offer to fix it now before the next problem.
-3. Commit + push + fast-forward `main` after each problem.
+3. **Roma asks Claude to write a problem directly**（「寫 X」= answer-first, no attempt）:
+   - Create the problem file as in step 2, with no Try; docstring line `No try · YYYY-MM-DD · Roma asked for the answer before attempting (Hint S)`.
+   - `log.md`: Try 0 · Hint S · Gave up, the key points in Mistake, Next +2 days; tick `plan.md` / `roadmap.md`, add the README row.
+   - Reply in this order: **1 解釋題目**（白話 + example）→ **2 暴力解**（idea, code, complexity, why it isn't enough）→
+     **3 最佳解**（idea, code, short dry run, complexity, pitfalls）.
+4. Commit + push + fast-forward `main` after each problem.
