@@ -48,7 +48,7 @@ mock 那天新題照排，但可以少做一題。
 | 11/23 (一) | [x] 21 Merge Two Sorted Lists (E) · [x] 141 Linked List Cycle (E) · [x] 876 Middle of the Linked List (E) · [x] 19 Remove Nth Node From End (M) | dummy node / fast-slow |
 | 11/24 (二) | [x] 3 Longest Substring Without Repeating (M) · [x] 438 Find All Anagrams (M) · [x] 704 Binary Search (E) | sliding window / binary search |
 | 11/25 (三) | [x] 278 First Bad Version (E) · [x] 33 Search in Rotated Sorted Array (M) · [x] 981 Time Based Key-Value Store (M) | binary search |
-| 11/26 (四) | [ ] 20 Valid Parentheses (E) · [x] 232 Queue using Stacks (E) · [ ] 844 Backspace String Compare (E) · [ ] 155 Min Stack (M) | stack |
+| 11/26 (四) | [ ] 20 Valid Parentheses (E) · [x] 232 Queue using Stacks (E) · [x] 844 Backspace String Compare (E) · [ ] 155 Min Stack (M) | stack |
 | 11/27 (五) | [ ] 150 Evaluate RPN (M) · [ ] 739 Daily Temperatures (M) · [ ] 206 Reverse Linked List (E) | monotonic stack / reverse |
 | 11/28 (六) | [ ] 146 LRU Cache (M) · [ ] 226 Invert Binary Tree (E) · [ ] 104 Maximum Depth of Binary Tree (E) | design / tree DFS |
 | 11/29 (日) | 🔁 **複習**：本週 Fail / hint 題 + 重寫 LRU Cache | |
