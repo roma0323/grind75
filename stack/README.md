@@ -51,3 +51,4 @@ not stack             # 是否為空 → True / False
 | # | Problem | Difficulty | Technique | File |
 |---|---|---|---|---|
 | 20 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | Easy | matching | [0020-valid-parentheses.py](0020-valid-parentheses.py) |
+| 232 | [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/) | Easy | design: two stacks (in / out), transfer only when out is empty | [0232-implement-queue-using-stacks.py](0232-implement-queue-using-stacks.py) |
