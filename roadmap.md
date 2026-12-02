@@ -62,7 +62,7 @@
 | 232 | Implement Queue using Stacks | E | `stack/` | ✅ |
 | 844 | Backspace String Compare | E | `stack/` | ✅ |
 | 155 | Min Stack | M | `stack/` | ✅ |
-| 150 | Evaluate Reverse Polish Notation | M | `stack/` | |
+| 150 | Evaluate Reverse Polish Notation | M | `stack/` | ✅ |
 | 739 | Daily Temperatures（monotonic stack） | M | `stack/` | |
 
 ## 7. Linked list：dummy node / reverse / design

@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-02 | 150 | Evaluate Reverse Polish Notation | Stack | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：數字 push；運算子 → 先 pop 的是**右邊** b、再 pop 左邊 a，算 `a op b` 再 push 回去（結果是後面運算子的運算元）；`-` 和 `/` 順序不能反；除法往 0 截斷用 `int(a / b)`，不能用 `//`（`-6 // 132 = -1`）；用整個 token 比運算子（`"-11"` 是數字），別用 `isdigit()`（負數會判錯）；最後 `stack[0]` 就是答案 | 2026-12-04 |
 | 2026-12-02 | 155 | Min Stack | Stack | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：brute = getMin 用 `min(stack)` 掃一遍 O(n)（不符合要求）；最佳 = 每一格存 tuple `(val, 到這格為止的最小)`；push 時 `cur_min = min(val, stack[-1][1])`（空的就是 val）；top = `stack[-1][0]`、getMin = `stack[-1][1]`；pop 整格拿走，下面那格記的最小沒算到它 → 還是對的 | 2026-12-04 |
 | 2026-12-02 | 844 | Backspace String Compare | Stack | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：brute = 各自用 stack 打字（字母 append、`#` 且 stack 不空才 pop）再比兩個 stack；最佳（O(1) space）= 從**右邊**往左走：`#` 只刪左邊的字，從右讀會先看到 `#` → 用 `skip` 計數；`next_valid` 找下一個留下來的字（`#` → skip+1、字母且 skip>0 → 被刪 skip-1、否則回傳 index）；兩邊同時用完 → True、只有一邊用完 → False、字不同 → False | 2026-12-04 |
 | 2026-12-02 | 232 | Implement Queue using Stacks | Stack | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：兩個 stack：`in_stack` 收 push、`out_stack` 出隊（頂端 = 最舊）；pop / peek 時 **out 空了才**把 in 整疊倒進 out（順序反過來 → 最早的到頂端）；out 還有東西就不能倒（新的會插隊）；pop 直接呼叫 peek 再 `out_stack.pop()`；empty = 兩個都空；每個元素最多搬一次 → amortized O(1) | 2026-12-04 |

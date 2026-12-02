@@ -36,6 +36,8 @@ not stack             # 是否為空 → True / False
 
 - 空 stack 直接 `pop()` 或 `[-1]` → `IndexError`；先檢查 `if stack`
 - 迴圈結束後忘了檢查 stack 是否為空（例：`"(("` 沒有錯誤的 close，但仍然無效）
+- 一次 pop 兩個時：先 pop 的是**右邊**的數（`b`），再 pop 的才是左邊（`a`）→ `a - b`、`a / b`
+- Python 的 `//` 是往下取整（`-7 // 2 = -4`）；題目要「往 0 截斷」時用 `int(a / b)`（= -3）
 
 ## 常用 technique
 
@@ -54,3 +56,4 @@ not stack             # 是否為空 → True / False
 | 232 | [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/) | Easy | design: two stacks (in / out), transfer only when out is empty | [0232-implement-queue-using-stacks.py](0232-implement-queue-using-stacks.py) |
 | 844 | [Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/) | Easy | simulate with a stack (pop on `#`); optimal: two pointers from the end + skip count | [0844-backspace-string-compare.py](0844-backspace-string-compare.py) |
 | 155 | [Min Stack](https://leetcode.com/problems/min-stack/) | Medium | design: each cell stores (val, min so far) | [0155-min-stack.py](0155-min-stack.py) |
+| 150 | [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/) | Medium | evaluate: push numbers; operator → pop b then a, push `a op b`; `int(a / b)` truncates toward 0 | [0150-evaluate-reverse-polish-notation.py](0150-evaluate-reverse-polish-notation.py) |
