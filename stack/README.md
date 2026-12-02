@@ -53,3 +53,4 @@ not stack             # 是否為空 → True / False
 | 20 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | Easy | matching | [0020-valid-parentheses.py](0020-valid-parentheses.py) |
 | 232 | [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/) | Easy | design: two stacks (in / out), transfer only when out is empty | [0232-implement-queue-using-stacks.py](0232-implement-queue-using-stacks.py) |
 | 844 | [Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/) | Easy | simulate with a stack (pop on `#`); optimal: two pointers from the end + skip count | [0844-backspace-string-compare.py](0844-backspace-string-compare.py) |
+| 155 | [Min Stack](https://leetcode.com/problems/min-stack/) | Medium | design: each cell stores (val, min so far) | [0155-min-stack.py](0155-min-stack.py) |
