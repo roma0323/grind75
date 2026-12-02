@@ -40,7 +40,7 @@ Next: try 1 — 2026-12-04, redo from blank
 class Solution:
     def backspaceCompare(self, s: str, t: str) -> bool:
         def build(text):
-            stack = []                              # 編輯器畫面上的字；尾端 = 最後打的字
+            stack = []                              # 其實就是 Python list（動態陣列）；只從尾端 append / pop 來用，它就是 stack。存畫面上的字，尾端 = 最後打的字
             for ch in text:                         # 照順序一個鍵一個鍵按
                 if ch == "#":                       # 退格鍵
                     if stack:                       # 畫面有字才刪；空的按退格什麼都不會發生
