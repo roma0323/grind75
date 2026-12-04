@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-04 | 206 | Reverse Linked List | Linked List | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：brute = 值抄進 Python list 再倒著寫回去（O(n) space、動的是值不是箭頭）；最佳 = `prev = None, curr = head`，迴圈四步：① `next_node = curr.next` 先存（不然改完找不到）② `curr.next = prev` 轉向 ③ `prev = curr` ④ `curr = next_node`；回傳 `prev`（不是 curr，curr 已是 None）；recursive：反轉 `head.next` 後 `head.next.next = head`、`head.next = None`（漏了會繞圈） | 2026-12-06 |
 | 2026-12-02 | 739 | Daily Temperatures | Stack | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：brute = 每天往後掃到第一個「更熱」的，O(n²)（n = 10^5 會 TLE）；最佳 = monotonic stack 存「還在等更熱那天」的 **index**（溫度由底到頂遞減）；今天 t：`while stack and temperatures[stack[-1]] < t` → `j = stack.pop()`、`answer[j] = i - j`；再 `stack.append(i)`；`answer` 先全設 0 → 留在 stack 裡的就是 0；一樣熱不算（用 `<`）；每個 index 進出各一次 → O(n) | 2026-12-04 |
 | 2026-12-02 | 150 | Evaluate Reverse Polish Notation | Stack | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：數字 push；運算子 → 先 pop 的是**右邊** b、再 pop 左邊 a，算 `a op b` 再 push 回去（結果是後面運算子的運算元）；`-` 和 `/` 順序不能反；除法往 0 截斷用 `int(a / b)`，不能用 `//`（`-6 // 132 = -1`）；用整個 token 比運算子（`"-11"` 是數字），別用 `isdigit()`（負數會判錯）；最後 `stack[0]` 就是答案 | 2026-12-04 |
 | 2026-12-02 | 155 | Min Stack | Stack | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：brute = getMin 用 `min(stack)` 掃一遍 O(n)（不符合要求）；最佳 = 每一格存 tuple `(val, 到這格為止的最小)`；push 時 `cur_min = min(val, stack[-1][1])`（空的就是 val）；top = `stack[-1][0]`、getMin = `stack[-1][1]`；pop 整格拿走，下面那格記的最小沒算到它 → 還是對的 | 2026-12-04 |

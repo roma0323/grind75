@@ -79,3 +79,4 @@ node.next = node.next.next
 | 141 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Easy | fast / slow pointers (Floyd) | [0141-linked-list-cycle.py](0141-linked-list-cycle.py) |
 | 876 | [Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/) | Easy | fast / slow pointers | [0876-middle-of-the-linked-list.py](0876-middle-of-the-linked-list.py) |
 | 19 | [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | Medium | dummy node + gap pointers | [0019-remove-nth-node-from-end-of-list.py](0019-remove-nth-node-from-end-of-list.py) |
+| 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Easy | reverse in place: prev / curr / next_node (recursive as follow-up) | [0206-reverse-linked-list.py](0206-reverse-linked-list.py) |
