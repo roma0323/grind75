@@ -70,7 +70,7 @@
 |---|---|---|---|---|
 | 21 | Merge Two Sorted Lists | E | `linked-list/` | ✅ |
 | 206 | Reverse Linked List | E | `linked-list/` | ✅ |
-| 146 | LRU Cache | M | `linked-list/` | |
+| 146 | LRU Cache | M | `linked-list/` | ✅ |
 
 ## 8. Tree：DFS / BFS / BST
 | # | Problem | Diff | Folder | |

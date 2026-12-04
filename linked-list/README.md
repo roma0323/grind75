@@ -80,3 +80,4 @@ node.next = node.next.next
 | 876 | [Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/) | Easy | fast / slow pointers | [0876-middle-of-the-linked-list.py](0876-middle-of-the-linked-list.py) |
 | 19 | [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | Medium | dummy node + gap pointers | [0019-remove-nth-node-from-end-of-list.py](0019-remove-nth-node-from-end-of-list.py) |
 | 206 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Easy | reverse in place: prev / curr / next_node (recursive as follow-up) | [0206-reverse-linked-list.py](0206-reverse-linked-list.py) |
+| 146 | [LRU Cache](https://leetcode.com/problems/lru-cache/) | Medium | design: hashmap (key → node) + doubly linked list, dummy head / tail | [0146-lru-cache.py](0146-lru-cache.py) |
