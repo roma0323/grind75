@@ -27,6 +27,12 @@ Approach 2 — Optimal (monotonic stack of indices)
   it would already have answered and popped the earlier one.
   For each new day i with temperature t: while the day on top is colder than t, pop it (j) and set
   answer[j] = i - j. Then push i. Indices left on the stack never found a warmer day → answer stays 0.
+  （白話：stack = 一份「還在等更熱那天」的等待名單。每天來的時候先做兩件事：
+    ① 從名單最上面（最近、也最冷的）開始看，比今天冷的 → 今天就是他在等的那天，記下 i - j，把他移出名單；
+       遇到不比今天冷的就停，因為名單由底到頂越來越冷，下面的只會更熱，今天幫不到他們。
+    ② 今天自己加到名單最上面，開始等。
+    例 [75,71,69,72,76]：day 3（72）來時名單是 75/71/69 → 69、71 結案（等 1、2 天），75 停；
+    day 4（76）→ 72、75 結案（等 1、4 天）；76 留在名單 → 0。答案 [4,2,1,1,0]。）
   Complexity: O(n) time (each index is pushed once and popped at most once); O(n) space for the stack
 
 No try · 2026-12-02 · Roma asked for the answer before attempting (Hint S)
