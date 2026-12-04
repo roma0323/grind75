@@ -19,6 +19,9 @@ Approach 1 — Brute force (copy the values into a Python list)
   with values.pop() (the last value first).
   Complexity: O(n) time, O(n) extra space
   Note: changes the values, not the links — an interviewer usually wants the links reversed with O(1) space.
+  （白話：node = 盒子，裡面有 val（貼紙）和 next（箭頭）。brute 是盒子跟箭頭都不動、只把貼紙重貼：
+    盒子 A→B→C 還是 A→B→C，只是貼紙從 1,2,3 換成 3,2,1。最佳解是貼紙不動、把箭頭轉向：C→B→A。
+    差別：外面有人拿著盒子 A 的話，brute 之後 A 的值變了；最佳解之後 A 還是 1，只是變成最後一個。）
 
 Approach 2 — Recursive (answers the follow-up)
   reverseList(head.next) reverses everything after head and returns the new head (the old tail).
