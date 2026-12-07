@@ -35,7 +35,7 @@ No try · 2026-12-07 · Roma asked for the answer before attempting (Hint S)
 
 Next: try 1 — 2026-12-09, write the recursion from blank
 """
-from collections import deque
+from collections import deque  # deque 唸 "deck" /dɛk/（同撲克牌 deck），不是 "dee-queue"
 from typing import Optional
 
 
@@ -52,7 +52,7 @@ class Solution:
     def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
         if root is None:
             return None
-        queue = deque([root])                       # deque = 兩頭都能 O(1) 進出的 list；[root] 讓隊伍一開始只有 root 一個人排隊
+        queue = deque([root])                       # deque（唸 "deck"）= 兩頭都能 O(1) 進出的 list；[root] 讓隊伍一開始只有 root 一個人排隊
         while queue:
             node = queue.popleft()                  # 從前面拿出最早排隊的 node
             node.left, node.right = node.right, node.left   # 換它的兩個小孩
