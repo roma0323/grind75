@@ -52,7 +52,7 @@ class Solution:
     def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
         if root is None:
             return None
-        queue = deque([root])
+        queue = deque([root])                       # deque = 兩頭都能 O(1) 進出的 list；[root] 讓隊伍一開始只有 root 一個人排隊
         while queue:
             node = queue.popleft()                  # 從前面拿出最早排隊的 node
             node.left, node.right = node.right, node.left   # 換它的兩個小孩
