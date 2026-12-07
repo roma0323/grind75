@@ -76,7 +76,7 @@
 | # | Problem | Diff | Folder | |
 |---|---|---|---|---|
 | 226 | Invert Binary Tree | E | `tree/` | ✅ |
-| 104 | Maximum Depth of Binary Tree | E | `tree/` | |
+| 104 | Maximum Depth of Binary Tree | E | `tree/` | ✅ |
 | 110 | Balanced Binary Tree | E | `tree/` | |
 | 543 | Diameter of Binary Tree | E | `tree/` | |
 | 235 | Lowest Common Ancestor of a BST | E | `tree/` | |

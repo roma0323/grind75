@@ -50,7 +50,7 @@ mock 那天新題照排，但可以少做一題。
 | 11/25 (三) | [x] 278 First Bad Version (E) · [x] 33 Search in Rotated Sorted Array (M) · [x] 981 Time Based Key-Value Store (M) | binary search |
 | 11/26 (四) | [ ] 20 Valid Parentheses (E) · [x] 232 Queue using Stacks (E) · [x] 844 Backspace String Compare (E) · [x] 155 Min Stack (M) | stack |
 | 11/27 (五) | [x] 150 Evaluate RPN (M) · [x] 739 Daily Temperatures (M) · [x] 206 Reverse Linked List (E) | monotonic stack / reverse |
-| 11/28 (六) | [x] 146 LRU Cache (M) · [x] 226 Invert Binary Tree (E) · [ ] 104 Maximum Depth of Binary Tree (E) | design / tree DFS |
+| 11/28 (六) | [x] 146 LRU Cache (M) · [x] 226 Invert Binary Tree (E) · [x] 104 Maximum Depth of Binary Tree (E) | design / tree DFS |
 | 11/29 (日) | 🔁 **複習**：本週 Fail / hint 題 + 重寫 LRU Cache | |
 
 ## Week 3 · Tree → Trie → Graph
