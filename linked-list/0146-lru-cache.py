@@ -60,17 +60,17 @@ class LRUCache:
     def get(self, key: int) -> int:
         if key not in self.cache:
             return -1
-        self.order.remove(key)                      # O(n)：要先找到它，後面的還要往前搬
-        self.order.append(key)                      # 移到最後 = 最近用過
+        self.order.remove(key)                      # O(n)：看不到迴圈，但 Python 內部會從左一格一格找 key，找到後右邊全部往前搬一格
+        self.order.append(key)                      # 移到最後 = 最近用過（append 是 O(1)）
         return self.cache[key]
 
     def put(self, key: int, value: int) -> None:
         if key in self.cache:
-            self.order.remove(key)                  # 舊位置拿掉，下面再放到最後
+            self.order.remove(key)                  # 舊位置拿掉，下面再放到最後；一樣是隱藏迴圈 O(n)
         self.cache[key] = value
         self.order.append(key)
         if len(self.cache) > self.capacity:
-            oldest = self.order.pop(0)              # O(n)：pop(0) 後面全部往前搬
+            oldest = self.order.pop(0)              # O(n)：拿掉第 0 格，list 不能留洞 → 後面 n-1 格全部往前搬（隱藏迴圈）
             del self.cache[oldest]
 
 
