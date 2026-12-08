@@ -4,6 +4,7 @@ New rows go on top. One row per attempt.
 
 | Date | # | Problem | Topic | Try | Time | Hint | Result | Mistake | Next |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-08 | 110 | Balanced Binary Tree | Tree | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：每個 node 都要檢查（不是只看 root）；brute = top-down，每個 node 都用 104 的 height 算左右高度再遞迴 → 同一個 subtree 高度被重算 → O(n·h)；最佳 = bottom-up 一次走完：helper 回傳高度，不平衡就回傳 `-1`；`left == -1` 直接往上傳 -1（不用看右邊）、`right == -1` 一樣、`abs(left - right) > 1` → -1，否則 `1 + max(left, right)`；答案 `height(root) != -1`；O(n) time、O(h) space | – |
 | 2026-12-07 | 104 | Maximum Depth of Binary Tree | Tree | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：沒有更慢的 brute，O(n) 就是最好；遞迴：`root is None` → 0；`left = maxDepth(root.left)`、`right = maxDepth(root.right)`；`return 1 + max(left, right)`（自己這層 + 比較深的那邊）；算的是 node 數不是邊數，單一 node = 1；BFS 版：每次 `for _ in range(len(queue))` 處理完一整層 → depth += 1；一直線 10^4 層時 Python 遞迴可能爆（上限約 1000）→ 改 BFS | 2026-12-09 |
 | 2026-12-07 | 226 | Invert Binary Tree | Tree | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：沒有更慢的 brute，每個 node 都要碰一次 → O(n) 就是最好；遞迴三步：① `root is None` → return None（停下來的地方）② `root.left, root.right = root.right, root.left`（同時換，不用 temp）③ `invertTree(root.left)`、`invertTree(root.right)`，return root；先換再遞迴或先遞迴再換都可以，中序會把同一邊換兩次；BFS 版：queue 拿出 node → 換小孩 → 非空的小孩排進去；space O(h)，一直線時 O(n) | 2026-12-09 |
 | 2026-12-04 | 146 | LRU Cache | Linked List | 0 | – | S | Gave up | 沒嘗試，直接看答案；重點：brute = dict + list 記順序，`remove` / `pop(0)` 是 O(n)；最佳 = hashmap（key → node）+ doubly linked list；dummy head / tail，`head.next` = 最久沒用、`tail.prev` = 最新；兩個 helper：`_remove(node)`（前後互指跳過它）、`_add_to_end(node)`（插在 tail 前）；get = 找到 → remove + add_to_end；put = 有舊的先 remove → 新 node add_to_end → 存 dict → 超過容量踢 `head.next` 並 `del cache[lru.key]`（所以 node 要存 key）；要雙向才能 O(1) 拔掉自己 | 2026-12-06 |
@@ -62,4 +63,4 @@ New rows go on top. One row per attempt.
 
 - **Hint**: N = none · H = hint · S = read solution
 - **Result**: AC · Fail→AC · Gave up — 只看邏輯與流程；縮排 / typo / 小 syntax 錯仍算 AC（記在 Mistake）
-- **Next**: try 1 → +2 days · try 2 → +4 days · try 3 → +7 days · two clean N + AC in a row → `done`
+- **Next**: 2026-12-08 起不做複習，新的列寫 `–`（之前的規則：try 1 → +2 days · try 2 → +4 days · try 3 → +7 days · two clean N + AC in a row → `done`）

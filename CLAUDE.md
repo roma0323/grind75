@@ -28,7 +28,8 @@
 ## Daily session workflow
 
 1. **Roma starts the day** ("開始" / "今天做啥"):
-   - Today's problems = today's row in `plan.md` + every `log.md` row whose Next ≤ today (reviews first).
+   - Today's problems = today's row in `plan.md` only. No spaced-repetition reviews (Roma, 2026-12-08: 之後都不用複習) —
+     don't list `log.md` rows and don't add a review section to the doc.
    - Reply with the list (links, difficulty, time estimate, one hint-free nudge on the shared technique).
    - Create one Claude Docs doc per day, title `Grind75 練習 · <MM/DD>`: per problem a heading, a link line
      `題目 · 時間： · Hint： · 結果：`, the full problem statement (English, examples, constraints, follow-up) in a
@@ -44,12 +45,12 @@
    - `log.md`: new row on top (Date, #, Problem, Topic = folder DS, Try, Time, Hint N/H/S, Result AC/Fail/Fail→AC,
      Mistake, Next). Grade by logic + flow, not syntax: typos / indentation / small Python slips → still AC (note them in Mistake);
      Fail only for wrong logic, wrong complexity, or a missing case. Reviews may be done verbally (Roma walks through the logic
-     without writing code) → log as `AC（口頭順過）`, Hint N. Next: Fail → +2 days; AC try 1 → +2, try 2 → +4, try 3 → +7; two clean N + AC in a row → `done`.
+     without writing code) → log as `AC（口頭順過）`, Hint N. Next: `–` (reviews are off since 2026-12-08).
    - Tick the problem in `plan.md` (`[ ]` → `[x]`) and ✅ in `roadmap.md`; add the row to the folder README table.
    - Reply: what was right, each bug in one line, then offer to fix it now before the next problem.
 3. **Roma asks Claude to write a problem directly**（「寫 X」= answer-first, no attempt）:
    - Create the problem file as in step 2, with no Try; docstring line `No try · YYYY-MM-DD · Roma asked for the answer before attempting (Hint S)`.
-   - `log.md`: Try 0 · Hint S · Gave up, the key points in Mistake, Next +2 days; tick `plan.md` / `roadmap.md`, add the README row.
+   - `log.md`: Try 0 · Hint S · Gave up, the key points in Mistake, Next `–`; tick `plan.md` / `roadmap.md`, add the README row.
    - Reply in this order: **1 解釋題目**（白話 + example）→ **2 暴力解**（idea, code, complexity, why it isn't enough）→
      **3 最佳解**（idea, code, short dry run, complexity, pitfalls）.
 4. Commit + push + fast-forward `main` after each problem.

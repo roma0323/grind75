@@ -20,8 +20,8 @@ mock 那天新題照排，但可以少做一題。
 
 ## 每天的流程
 
-1. **先複習（≤ 30 分鐘）**：做 `log.md` 裡 Next 日期 ≤ 今天的題目
-2. **再寫新題**：每題照面試流程做：先用英文重述題目、列 clarifying questions，講 brute force → better 再寫 code；寫完自己 dry run 例子和 edge case。卡住 15–20 分鐘再看 hint，最後才看解答
+1. ~~先複習~~：12/08 起不做每天的複習，只寫新題
+2. **寫新題**：每題照面試流程做：先用英文重述題目、列 clarifying questions，講 brute force → better 再寫 code；寫完自己 dry run 例子和 edge case。卡住 15–20 分鐘再看 hint，最後才看解答
 3. **交給 Claude**：每題寫完把 code 貼給 Claude（或寫在當天的 Docs 裡），附上花多久、有沒有看 hint。Claude 會標出錯誤、建檔、記 `log.md`、勾掉這裡的 `[ ]`
 
 開新 session 時，只要說「開始」或「今天做啥」，Claude 會照 `CLAUDE.md` 的 Daily session workflow 列出今天的題目，並開好當天的 Docs。
@@ -57,7 +57,7 @@ mock 那天新題照排，但可以少做一題。
 
 | 日期 | 題目 | Technique |
 |---|---|---|
-| 11/30 (一) | [ ] 110 Balanced Binary Tree (E) · [ ] 543 Diameter of Binary Tree (E) · [ ] 235 LCA of a BST (E) | tree DFS / BST |
+| 11/30 (一) | [x] 110 Balanced Binary Tree (E) · [ ] 543 Diameter of Binary Tree (E) · [ ] 235 LCA of a BST (E) | tree DFS / BST |
 | 12/1 (二) | [ ] 102 Level Order Traversal (M) · [ ] 199 Right Side View (M) · [ ] 98 Validate BST (M) | tree BFS / BST |
 | 12/2 (三) | [ ] 230 Kth Smallest in a BST (M) · [ ] 236 LCA of a Binary Tree (M) · [ ] 105 Construct from Preorder & Inorder (M) | inorder / DFS / build |
 | 12/3 (四) | [ ] 208 Implement Trie (M) · [ ] 211 Add and Search Words (M) · [ ] 733 Flood Fill (E) | trie / graph DFS |

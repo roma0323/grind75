@@ -87,3 +87,4 @@ queue.popleft()     # 從左邊拿出來，O(1)（list.pop(0) 是 O(n)，不要�
 |---|---|---|---|---|
 | 226 | [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) | Easy | DFS recursion: swap left / right, then recurse (BFS also works) | [0226-invert-binary-tree.py](0226-invert-binary-tree.py) |
 | 104 | [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) | Easy | DFS recursion: 1 + max(left, right) (BFS level count also works) | [0104-maximum-depth-of-binary-tree.py](0104-maximum-depth-of-binary-tree.py) |
+| 110 | [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/) | Easy | DFS post-order (bottom-up): return height, or -1 if unbalanced | [0110-balanced-binary-tree.py](0110-balanced-binary-tree.py) |
