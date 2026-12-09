@@ -81,7 +81,7 @@
 | 543 | Diameter of Binary Tree | E | `tree/` | |
 | 235 | Lowest Common Ancestor of a BST | E | `tree/` | ✅ |
 | 102 | Binary Tree Level Order Traversal（BFS） | M | `tree/` | ✅ |
-| 199 | Binary Tree Right Side View（BFS） | M | `tree/` | |
+| 199 | Binary Tree Right Side View（BFS） | M | `tree/` | ✅ |
 | 98 | Validate Binary Search Tree | M | `tree/` | |
 | 230 | Kth Smallest Element in a BST（inorder） | M | `tree/` | |
 | 236 | Lowest Common Ancestor of a Binary Tree | M | `tree/` | |

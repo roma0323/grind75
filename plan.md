@@ -58,7 +58,7 @@ mock 那天新題照排，但可以少做一題。
 | 日期 | 題目 | Technique |
 |---|---|---|
 | 11/30 (一) | [x] 110 Balanced Binary Tree (E) · [ ] 543 Diameter of Binary Tree (E) · [x] 235 LCA of a BST (E) | tree DFS / BST |
-| 12/1 (二) | [x] 102 Level Order Traversal (M) · [ ] 199 Right Side View (M) · [ ] 98 Validate BST (M) | tree BFS / BST |
+| 12/1 (二) | [x] 102 Level Order Traversal (M) · [x] 199 Right Side View (M) · [ ] 98 Validate BST (M) | tree BFS / BST |
 | 12/2 (三) | [ ] 230 Kth Smallest in a BST (M) · [ ] 236 LCA of a Binary Tree (M) · [ ] 105 Construct from Preorder & Inorder (M) | inorder / DFS / build |
 | 12/3 (四) | [ ] 208 Implement Trie (M) · [ ] 211 Add and Search Words (M) · [ ] 733 Flood Fill (E) | trie / graph DFS |
 | 12/4 (五) | [ ] 200 Number of Islands (M) · [ ] 133 Clone Graph (M) · [ ] 417 Pacific Atlantic Water Flow (M) | graph DFS / BFS |
