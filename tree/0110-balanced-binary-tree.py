@@ -64,16 +64,16 @@ class Solution:
     def isBalanced(self, root: Optional[TreeNode]) -> bool:
         if root is None:                                    # 空樹算平衡
             return True
-        left = self.height(root.left)                       # 左子樹高度（整棵走一遍）
-        right = self.height(root.right)                     # 右子樹高度（整棵走一遍）
+        left = self.height(root.left)                       # 左子樹高度（整棵走一遍）；呼叫的是「另一個」function height，不是 isBalanced 自己
+        right = self.height(root.right)                     # 右子樹高度（整棵走一遍）；一樣只是問 height 要一個數字
         if abs(left - right) > 1:                           # 自己這個 node 就不平衡
             return False
-        return self.isBalanced(root.left) and self.isBalanced(root.right)  # 左右兩邊每個 node 也都要平衡 → 底下的高度又重算一次
+        return self.isBalanced(root.left) and self.isBalanced(root.right)  # 這才是 isBalanced 自己的遞迴：root 只檢查了自己，還要叫左右小孩各自去檢查；底下的高度又重算一次
 
-    def height(self, node: Optional[TreeNode]) -> int:     # 就是 104 maxDepth
+    def height(self, node: Optional[TreeNode]) -> int:     # 就是 104 maxDepth：另一個獨立的遞迴，只負責回傳高度，不管平不平衡
         if node is None:
             return 0
-        return 1 + max(self.height(node.left), self.height(node.right))
+        return 1 + max(self.height(node.left), self.height(node.right))  # height 自己的遞迴：我的高度 = 1 + 比較高的那個小孩
 
 
 # ---------- Approach 2: Best — bottom-up, one pass (height or -1) ----------
