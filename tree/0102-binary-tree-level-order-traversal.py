@@ -76,7 +76,7 @@ class Solution:
         if root is None:                                    # 空樹 → []（不然會把 None 放進 queue）
             return []
         result = []
-        queue = deque([root])                               # 第 0 層只有 root
+        queue = deque([root])                               # 建一個 queue，裡面先放 root（= 第 0 層）；deque([...]) 要給 list，寫 deque(root) 會錯；之後右邊 append、左邊 popleft 都是 O(1)
         while queue:                                        # 還有 node 沒處理 → 還有下一層
             level = []
             for _ in range(len(queue)):                     # 先記住「這一層有幾個」；迴圈中新加的小孩不算這層
