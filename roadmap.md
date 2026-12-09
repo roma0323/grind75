@@ -79,7 +79,7 @@
 | 104 | Maximum Depth of Binary Tree | E | `tree/` | ✅ |
 | 110 | Balanced Binary Tree | E | `tree/` | ✅ |
 | 543 | Diameter of Binary Tree | E | `tree/` | |
-| 235 | Lowest Common Ancestor of a BST | E | `tree/` | |
+| 235 | Lowest Common Ancestor of a BST | E | `tree/` | ✅ |
 | 102 | Binary Tree Level Order Traversal（BFS） | M | `tree/` | |
 | 199 | Binary Tree Right Side View（BFS） | M | `tree/` | |
 | 98 | Validate Binary Search Tree | M | `tree/` | |
