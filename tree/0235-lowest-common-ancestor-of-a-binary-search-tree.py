@@ -54,20 +54,20 @@ class Solution:
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
         def find_path(node, target, path):                 # 找 root → target 的路，存進 path
             if node is None:
-                return False
+                return False                                # 空的 → 告訴爸爸「這邊沒找到」
             path.append(node)                               # 先把自己放進路徑
             if node is target:                              # 找到了
-                return True
+                return True                                 # 告訴爸爸「找到了」→ 爸爸就不會把自己 pop 掉
             if find_path(node.left, target, path) or find_path(node.right, target, path):
-                return True                                 # 在左邊或右邊找到 → 自己留在路徑上
+                return True                                 # 在左邊或右邊找到 → 自己留在路徑上，並往上傳「找到了」
             path.pop()                                      # 兩邊都沒有 → 自己不在路上，拿掉
-            return False
+            return False                                    # 告訴爸爸「我這整棵都沒有」→ 爸爸繼續找另一邊
 
         path_p, path_q = [], []
-        find_path(root, p, path_p)
+        find_path(root, p, path_p)                          # 最外層的 True/False 沒用到；真正要的是填好的 path_p
         find_path(root, q, path_q)
         lca = None
-        for a, b in zip(path_p, path_q):                    # 兩條路從 root 一起往下比
+        for a, b in zip(path_p, path_q):                    # zip = 把兩個 list 同一位置的配成一對：(p路第0個, q路第0個), (第1個, 第1個)…；短的用完就停
             if a is b:                                      # 還是同一個 node → 目前的共同祖先
                 lca = a
             else:                                           # 開始分岔 → 上一個就是答案
