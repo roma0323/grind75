@@ -90,7 +90,7 @@
 ## 9. Trie
 | # | Problem | Diff | Folder | |
 |---|---|---|---|---|
-| 208 | Implement Trie (Prefix Tree) | M | `trie/` | |
+| 208 | Implement Trie (Prefix Tree) | M | `trie/` | ✅ |
 | 211 | Design Add and Search Words Data Structure | M | `trie/` | |
 
 ## 10. Graph：BFS / DFS / union find / topological sort

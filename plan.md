@@ -60,7 +60,7 @@ mock 那天新題照排，但可以少做一題。
 | 11/30 (一) | [x] 110 Balanced Binary Tree (E) · [ ] 543 Diameter of Binary Tree (E) · [x] 235 LCA of a BST (E) | tree DFS / BST |
 | 12/1 (二) | [x] 102 Level Order Traversal (M) · [x] 199 Right Side View (M) · [x] 98 Validate BST (M) | tree BFS / BST |
 | 12/2 (三) | [x] 230 Kth Smallest in a BST (M) · [x] 236 LCA of a Binary Tree (M) · [ ] 105 Construct from Preorder & Inorder (M) | inorder / DFS / build |
-| 12/3 (四) | [ ] 208 Implement Trie (M) · [ ] 211 Add and Search Words (M) · [ ] 733 Flood Fill (E) | trie / graph DFS |
+| 12/3 (四) | [x] 208 Implement Trie (M) · [ ] 211 Add and Search Words (M) · [ ] 733 Flood Fill (E) | trie / graph DFS |
 | 12/4 (五) | [ ] 200 Number of Islands (M) · [ ] 133 Clone Graph (M) · [ ] 417 Pacific Atlantic Water Flow (M) | graph DFS / BFS |
 | 12/5 (六) | [ ] 994 Rotting Oranges (M) · [ ] 542 01 Matrix (M) · [ ] 1730 Shortest Path to Get Food 🔒 (M) | multi-source BFS |
 | 12/6 (日) | 🔁 **複習**：本週 Fail / hint 題，tree 題各用 recursive 和 iterative 寫一次 | |
