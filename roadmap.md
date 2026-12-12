@@ -85,7 +85,7 @@
 | 98 | Validate Binary Search Tree | M | `tree/` | ✅ |
 | 230 | Kth Smallest Element in a BST（inorder） | M | `tree/` | ✅ |
 | 236 | Lowest Common Ancestor of a Binary Tree | M | `tree/` | ✅ |
-| 105 | Construct Binary Tree from Preorder and Inorder Traversal | M | `tree/` | |
+| 105 | Construct Binary Tree from Preorder and Inorder Traversal | M | `tree/` | ✅ |
 
 ## 9. Trie
 | # | Problem | Diff | Folder | |
