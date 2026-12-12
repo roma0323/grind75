@@ -52,13 +52,21 @@ class TreeNode:
 # ---------- Approach 1: Brute force — slicing + index() ----------
 class Solution:
     def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:
-        if not preorder:                                    # 沒有 node → 空樹
-            return None
-        root = TreeNode(preorder[0])                        # preorder 第一個 = root
-        mid = inorder.index(preorder[0])                    # root 在 inorder 的位置 = 左子樹有 mid 個 node（O(n) 搜尋）
-        root.left = self.buildTree(preorder[1:mid + 1], inorder[:mid])          # 左子樹：preorder 接下來 mid 個
-        root.right = self.buildTree(preorder[mid + 1:], inorder[mid + 1:])      # 右子樹：剩下的
-        return root
+        if not preorder:                                    # 切到空的 list → 這裡沒有 node
+            return None                                     # 交回「沒東西」→ 上一層的手接到 None
+
+        root_val = preorder[0]                              # preorder 第一個 = 這棵樹的 root 的值（例：3）
+        root = TreeNode(root_val)                           # 做出一個 node，值是 3，左右手先空著（None）
+        mid = inorder.index(root_val)                       # 在 inorder 找 3 的位置（例：1）= 左子樹有 mid 個 node（O(n) 搜尋）
+
+        left_pre = preorder[1:mid + 1]                      # preorder 左塊：位置 1 ~ mid（結束不含 → 寫 mid+1）例：[9]
+        left_in = inorder[:mid]                             # inorder 左塊：位置 0 ~ mid-1 例：[9]
+        right_pre = preorder[mid + 1:]                      # preorder 右塊：位置 mid+1 ~ 最後 例：[20,15,7]
+        right_in = inorder[mid + 1:]                        # inorder 右塊：位置 mid+1 ~ 最後 例：[15,20,7]
+
+        root.left = self.buildTree(left_pre, left_in)       # 左塊丟回同一個函式 → 它建好交回一個 node → 接到左手
+        root.right = self.buildTree(right_pre, right_in)    # 右塊也一樣 → 接到右手
+        return root                                         # 兩隻手都接好了 → 把自己交回給上一層
 
 
 # ---------- Approach 2: Best — hashmap + preorder pointer + inorder bounds ----------
