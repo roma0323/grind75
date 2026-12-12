@@ -27,7 +27,7 @@ grind75/
 ├── stack/
 ├── linked-list/
 ├── tree/
-├── trie/                  ← 之後做到再建
+├── trie/
 ├── graph/
 └── heap/                  ← 之後做到再建
 ```
