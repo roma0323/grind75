@@ -72,21 +72,21 @@ class Solution:
 # ---------- Approach 2: Best — hashmap + preorder pointer + inorder bounds ----------
 class Solution:
     def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:
-        index_of = {val: i for i, val in enumerate(inorder)}   # 值 → 在 inorder 的位置，O(1) 查
-        self.pre_i = 0                                      # 下一個要當 root 的 preorder 位置
+        index_of = {val: i for i, val in enumerate(inorder)}   # 事先記好「值 → 在 inorder 第幾格」例：{9:0, 3:1, 15:2, 20:3, 7:4}；取代 index() 每次掃一遍
+        self.pre_i = 0                                      # 指著 preorder「下一個要當 root」的格子；取代暴力法每次拿切片的 [0]
 
-        def build(left, right):                             # 用 inorder[left..right] 這段建一棵子樹
-            if left > right:                                # 這段是空的 → 沒有 node
-                return None
-            root_val = preorder[self.pre_i]                 # preorder 照順序拿 → 這棵子樹的 root
-            self.pre_i += 1
-            root = TreeNode(root_val)
-            mid = index_of[root_val]                        # root 在 inorder 的位置
-            root.left = build(left, mid - 1)                # 一定先建左邊（preorder 是 自己 → 左 → 右）
-            root.right = build(mid + 1, right)              # 再建右邊
-            return root
+        def build(left, right):                             # 這一塊 = inorder 的第 left ~ right 格（含兩端）；只傳兩個數字，不切 list
+            if left > right:                                # 範圍是空的（例：0 ~ -1）→ 沒有 node；= 暴力法的 if not preorder
+                return None                                 # 交回「沒東西」→ 上一層的手接到 None
+            root_val = preorder[self.pre_i]                 # 拿 preorder 下一個 = 這一塊的 root；= 暴力法的 preorder[0]
+            self.pre_i += 1                                 # 用掉了 → 指標往後一格，下一次呼叫拿下一個
+            root = TreeNode(root_val)                       # 做出 node，左右手先空著
+            mid = index_of[root_val]                        # 查表 O(1) 拿 root 在 inorder 的位置；= 暴力法的 inorder.index()
+            root.left = build(left, mid - 1)                # 左塊 = root 左邊那段 → 建好接左手；一定要先建左（preorder 是 自己→左→右）
+            root.right = build(mid + 1, right)              # 右塊 = root 右邊那段 → 建好接右手
+            return root                                     # 兩隻手接好 → 交回上一層
 
-        return build(0, len(inorder) - 1)
+        return build(0, len(inorder) - 1)                   # 一開始這一塊 = 整個 inorder（第 0 ~ 最後一格）
 
 
 # ---------- Interview walkthrough（照面試流程，全英文） ----------
