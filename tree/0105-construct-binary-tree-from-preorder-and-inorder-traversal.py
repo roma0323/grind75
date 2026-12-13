@@ -79,7 +79,7 @@ class Solution:
             if left > right:                                # 範圍是空的（例：0 ~ -1）→ 沒有 node；= 暴力法的 if not preorder
                 return None                                 # 交回「沒東西」→ 上一層的手接到 None
             root_val = preorder[self.pre_i]                 # 拿 preorder 下一個 = 這一塊的 root；= 暴力法的 preorder[0]
-            self.pre_i += 1                                 # 用掉了 → 指標往後一格，下一次呼叫拿下一個
+            self.pre_i += 1                                 # 用掉了 → 指標往後一格，下一次呼叫拿下一個；self 是 buildTree 層的變數（build 往外借），改的是 self 裡面的 pre_i，不是改變數 → 不用 nonlocal
             root = TreeNode(root_val)                       # 做出 node，左右手先空著
             mid = index_of[root_val]                        # 查表 O(1) 拿 root 在 inorder 的位置；= 暴力法的 inorder.index()
             root.left = build(left, mid - 1)                # 左塊 = root 左邊那段 → 建好接左手；一定要先建左（preorder 是 自己→左→右）
