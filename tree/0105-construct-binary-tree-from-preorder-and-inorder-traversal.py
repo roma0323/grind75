@@ -73,7 +73,7 @@ class Solution:
 class Solution:
     def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:
         index_of = {val: i for i, val in enumerate(inorder)}   # 事先記好「值 → 在 inorder 第幾格」例：{9:0, 3:1, 15:2, 20:3, 7:4}；取代 index() 每次掃一遍
-        self.pre_i = 0                                      # 指著 preorder「下一個要當 root」的格子；取代暴力法每次拿切片的 [0]；用 self. 是因為內層 build 要「改」它，寫成普通變數 pre_i 就要在 build 裡加 nonlocal pre_i，不然 UnboundLocalError
+        self.pre_i = 0                                      # 指著 preorder「下一個要當 root」的格子；取代暴力法每次拿切片的 [0]；用 self. 是因為內層 build 要「改」它，寫成普通變數 pre_i 就要在 build 裡加 nonlocal pre_i，不然 UnboundLocalError；self = 這個 Solution 物件，pre_i 存在物件身上 → buildTree 和 build 都能讀能改
 
         def build(left, right):                             # 這一塊 = inorder 的第 left ~ right 格（含兩端）；只傳兩個數字，不切 list
             if left > right:                                # 範圍是空的（例：0 ~ -1）→ 沒有 node；= 暴力法的 if not preorder
