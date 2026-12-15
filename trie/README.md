@@ -54,3 +54,4 @@ class TrieNode:
 | # | Problem | Difficulty | Technique | File |
 |---|---|---|---|---|
 | 208 | [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) | Medium | trie (children dict + is_end) | [0208-implement-trie-prefix-tree.py](0208-implement-trie-prefix-tree.py) |
+| 211 | [Design Add and Search Words Data Structure](https://leetcode.com/problems/design-add-and-search-words-data-structure/) | Medium | trie + DFS（`.` 試每個小孩） | [0211-design-add-and-search-words-data-structure.py](0211-design-add-and-search-words-data-structure.py) |
