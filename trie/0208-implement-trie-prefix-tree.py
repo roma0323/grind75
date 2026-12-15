@@ -66,7 +66,7 @@ class Trie:
 # ---------- Approach 2: Best — Trie ----------
 class TrieNode:
     def __init__(self):
-        self.children = {}                          # 字元 → 下一個 node
+        self.children = {}                          # dict 不是單一指標：一個 node 可能分岔出好幾個小孩（a 下面接 t 和 r），用字母當 key 直接找到那個小孩
         self.is_end = False                         # 有沒有一個字在這裡結束
 
 
