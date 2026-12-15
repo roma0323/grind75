@@ -67,7 +67,7 @@ class Trie:
 class TrieNode:
     def __init__(self):
         self.children = {}                          # dict 不是單一指標：一個 node 可能分岔出好幾個小孩（a 下面接 t 和 r），用字母當 key 直接找到那個小孩
-        self.is_end = False                         # 有沒有一個字在這裡結束
+        self.is_end = False                         # 預設 False：新開的 node 還不是任何字的結尾
 
 
 class Trie:
@@ -81,7 +81,7 @@ class Trie:
             if ch not in node.children:             # 這條路還沒有 → 開一個新 node
                 node.children[ch] = TrieNode()
             node = node.children[ch]                # 往下走一層
-        node.is_end = True                          # 最後一個字元的 node 標記「字結束」
+        node.is_end = True                          # 自己手動設：Python 不會自動判斷，insert 走完整個字才在最後一個 node 標記「字結束」
 
     def search(self, word: str) -> bool:
         node = self._walk(word)
