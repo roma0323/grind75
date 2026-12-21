@@ -62,7 +62,7 @@ return result
 
 | # | Problem | Difficulty | Technique | File |
 |---|---|---|---|---|
-| 78 | [Subsets](https://leetcode.com/problems/subsets/) | Medium | 子集合：每個節點都記答案，下一層從 `i + 1` | 還沒做 |
+| 78 | [Subsets](https://leetcode.com/problems/subsets/) | Medium | 子集合：每個節點都記答案，下一層從 `i + 1` | [0078-subsets.py](0078-subsets.py) |
 | 46 | [Permutations](https://leetcode.com/problems/permutations/) | Medium | 排列：`used` 跳過已選，`len(path) == n` 才記 | 還沒做 |
 | 39 | [Combination Sum](https://leetcode.com/problems/combination-sum/) | Medium | 組合 + 可重複用（傳 `i`）+ sort 剪枝 | 還沒做 |
 | 17 | [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) | Medium | 每一層 = 一個數字，選它對應的一個字母 | 還沒做 |

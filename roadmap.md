@@ -131,7 +131,7 @@
 ## 14. Backtracking
 | # | Problem | Diff | Folder | |
 |---|---|---|---|---|
-| 78 | Subsets | M | `backtracking/` | |
+| 78 | Subsets | M | `backtracking/` | ✅ |
 | 46 | Permutations | M | `backtracking/` | |
 | 39 | Combination Sum | M | `backtracking/` | |
 | 17 | Letter Combinations of a Phone Number | M | `backtracking/` | |
