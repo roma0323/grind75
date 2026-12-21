@@ -141,7 +141,7 @@
 | # | Problem | Diff | Folder | |
 |---|---|---|---|---|
 | 70 | Climbing Stairs | E | `dp/` | ✅ |
-| 198 | House Robber | M | `dp/` | |
+| 198 | House Robber | M | `dp/` | ✅ |
 | 62 | Unique Paths | M | `dp/` | |
 | 322 | Coin Change | M | `dp/` | |
 | 152 | Maximum Product Subarray | M | `dp/` | |
