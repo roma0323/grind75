@@ -84,10 +84,10 @@ class Solution:
 
         def backtrack(start):  # start = 下一個數字只能從 index start 開始挑（只往右挑 → 不會重複）
             result.append(path[:])  # path[:] = 把 path 從頭到尾切一段 = 複製一份新的 list；直接存 path 的話，存的是「同一個 list」，之後 pop 會連 result 裡的一起改掉
-            for i in range(start, len(nums)):
+            for i in range(start, len(nums)):  # 停損點藏在這裡：start == len(nums) 時 range 是空的 → 迴圈一次都不跑 → 函式直接結束、回到上一層
                 path.append(nums[i])  # 選：把 nums[i] 放進 path
-                backtrack(i + 1)  # 遞迴：下一個只能從 i 的右邊挑
-                path.pop()  # 撤銷：拿出來，換下一個 i 試
+                backtrack(i + 1)  # 遞迴：下一個只能從 i 的右邊挑；這行會「整個跑完、return 回來」才往下一行走
+                path.pop()  # 撤銷：上一行的 backtrack 已經回來了（下面全部走完）→ 把 nums[i] 拿出來，迴圈再換下一個 i 試
 
         backtrack(0)
         return result
