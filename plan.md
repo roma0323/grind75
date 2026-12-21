@@ -81,7 +81,7 @@ mock 那天新題照排，但可以少做一題。
 
 | 日期 | 題目 | Technique |
 |---|---|---|
-| 12/14 (一) | [ ] 62 Unique Paths (M) · [ ] 322 Coin Change (M) · [ ] 152 Maximum Product Subarray (M) | DP |
+| 12/14 (一) | [ ] 62 Unique Paths (M) · [x] 322 Coin Change (M) · [ ] 152 Maximum Product Subarray (M) | DP |
 | 12/15 (二) | [ ] 139 Word Break (M) · [ ] 416 Partition Equal Subset Sum (M) · [ ] 5 Longest Palindromic Substring (M) | DP |
 | 12/16 (三) | 🔁 **總複習 1**：`log.md` 裡所有 Fail / hint 的題目重寫；每個 technique 挑 1 題，從空白寫到 AC | |
 | 12/17 (四) | 🔁 **總複習 2**：下午雙人 mock（兩回合都是你）；複習各資料夾 README 的「常見陷阱」；早點睡 | |
@@ -94,7 +94,7 @@ mock 那天新題照排，但可以少做一題。
 | 日期 | 題目 | Technique |
 |---|---|---|
 | 12/21 (一) | [x] 200 Number of Islands (M) · [ ] 994 Rotting Oranges (M) · [ ] 207 Course Schedule (M) · [ ] 56 Merge Intervals (M) · [ ] 973 K Closest Points (M) | graph DFS/BFS / multi-source BFS / topological sort / intervals / heap |
-| 12/22 (二) | [x] 70 Climbing Stairs (E) · [x] 198 House Robber (M) · [ ] 322 Coin Change (M) · [ ] 78 Subsets (M) · [ ] 146 LRU Cache 重寫 (M) | DP / backtracking / 從空白重寫 |
+| 12/22 (二) | [x] 70 Climbing Stairs (E) · [x] 198 House Robber (M) · [x] 322 Coin Change (M) · [ ] 78 Subsets (M) · [ ] 146 LRU Cache 重寫 (M) | DP / backtracking / 從空白重寫 |
 | **12/23 (三)** | 🎯 **面試** | |
 
 ---

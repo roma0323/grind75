@@ -143,7 +143,7 @@
 | 70 | Climbing Stairs | E | `dp/` | ✅ |
 | 198 | House Robber | M | `dp/` | ✅ |
 | 62 | Unique Paths | M | `dp/` | |
-| 322 | Coin Change | M | `dp/` | |
+| 322 | Coin Change | M | `dp/` | ✅ |
 | 152 | Maximum Product Subarray | M | `dp/` | |
 | 139 | Word Break | M | `dp/` | |
 | 416 | Partition Equal Subset Sum | M | `dp/` | |

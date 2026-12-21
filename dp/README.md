@@ -73,7 +73,7 @@ return dp[n]
 | 70 | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) | Easy | 1D：`dp[i] = dp[i-1] + dp[i-2]` → 兩個變數 O(1) space | [0070-climbing-stairs.py](0070-climbing-stairs.py) |
 | 198 | [House Robber](https://leetcode.com/problems/house-robber/) | Medium | 1D：`dp[i] = max(dp[i-1], dp[i-2] + nums[i])`（不偷 vs 偷）→ 兩個變數 O(1) space | [0198-house-robber.py](0198-house-robber.py) |
 | 62 | [Unique Paths](https://leetcode.com/problems/unique-paths/) | Medium | 2D grid：上面 + 左邊 | 還沒做 |
-| 322 | [Coin Change](https://leetcode.com/problems/coin-change/) | Medium | 1D 試所有硬幣：`dp[a] = min(dp[a - coin] + 1)` | 還沒做 |
+| 322 | [Coin Change](https://leetcode.com/problems/coin-change/) | Medium | 1D 試所有硬幣：`dp[a] = min(dp[a - coin] + 1)`，`dp[0] = 0`、其他 `inf`；要整張表 | [0322-coin-change.py](0322-coin-change.py) |
 | 152 | [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/) | Medium | 同時記最大和最小（負負得正） | 還沒做 |
 | 139 | [Word Break](https://leetcode.com/problems/word-break/) | Medium | 1D：`dp[i]` = 前 i 個字能不能切 | 還沒做 |
 | 416 | [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) | Medium | 0/1 背包：湊出 `total / 2`，由大到小跑 | 還沒做 |
