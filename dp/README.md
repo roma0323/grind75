@@ -70,7 +70,7 @@ return dp[n]
 
 | # | Problem | Difficulty | Technique | File |
 |---|---|---|---|---|
-| 70 | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) | Easy | 1D：`dp[i] = dp[i-1] + dp[i-2]` | 還沒做 |
+| 70 | [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) | Easy | 1D：`dp[i] = dp[i-1] + dp[i-2]` → 兩個變數 O(1) space | [0070-climbing-stairs.py](0070-climbing-stairs.py) |
 | 198 | [House Robber](https://leetcode.com/problems/house-robber/) | Medium | 1D：`dp[i] = max(dp[i-1], dp[i-2] + nums[i])` | 還沒做 |
 | 62 | [Unique Paths](https://leetcode.com/problems/unique-paths/) | Medium | 2D grid：上面 + 左邊 | 還沒做 |
 | 322 | [Coin Change](https://leetcode.com/problems/coin-change/) | Medium | 1D 試所有硬幣：`dp[a] = min(dp[a - coin] + 1)` | 還沒做 |

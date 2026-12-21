@@ -74,7 +74,7 @@ mock 那天新題照排，但可以少做一題。
 | 12/9 (三) | [ ] 57 Insert Interval (M) · [ ] 56 Merge Intervals (M) · [ ] 67 Add Binary (E) · [ ] 13 Roman to Integer (E) | intervals / simulation |
 | 12/10 (四) | [ ] 54 Spiral Matrix (M) · [ ] 8 String to Integer (atoi) (M) · [ ] 78 Subsets (M) | simulation / backtracking |
 | 12/11 (五) | [ ] 46 Permutations (M) · [ ] 39 Combination Sum (M) · [ ] 17 Letter Combinations (M) | backtracking |
-| 12/12 (六) | [ ] 79 Word Search (M) · [ ] 70 Climbing Stairs (E) · [ ] 198 House Robber (M) | backtracking / DP |
+| 12/12 (六) | [ ] 79 Word Search (M) · [x] 70 Climbing Stairs (E) · [ ] 198 House Robber (M) | backtracking / DP |
 | 12/13 (日) | 🔁 **複習**：本週 Fail / hint 題 | |
 
 ## Week 5 · DP → 總複習
@@ -94,7 +94,7 @@ mock 那天新題照排，但可以少做一題。
 | 日期 | 題目 | Technique |
 |---|---|---|
 | 12/21 (一) | [x] 200 Number of Islands (M) · [ ] 994 Rotting Oranges (M) · [ ] 207 Course Schedule (M) · [ ] 56 Merge Intervals (M) · [ ] 973 K Closest Points (M) | graph DFS/BFS / multi-source BFS / topological sort / intervals / heap |
-| 12/22 (二) | [ ] 70 Climbing Stairs (E) · [ ] 198 House Robber (M) · [ ] 322 Coin Change (M) · [ ] 78 Subsets (M) · [ ] 146 LRU Cache 重寫 (M) | DP / backtracking / 從空白重寫 |
+| 12/22 (二) | [x] 70 Climbing Stairs (E) · [ ] 198 House Robber (M) · [ ] 322 Coin Change (M) · [ ] 78 Subsets (M) · [ ] 146 LRU Cache 重寫 (M) | DP / backtracking / 從空白重寫 |
 | **12/23 (三)** | 🎯 **面試** | |
 
 ---
