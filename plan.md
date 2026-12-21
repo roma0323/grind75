@@ -69,7 +69,7 @@ mock 那天新題照排，但可以少做一題。
 
 | 日期 | 題目 | Technique |
 |---|---|---|
-| 12/7 (一) | [ ] 721 Accounts Merge (M) · [ ] 207 Course Schedule (M) · [ ] 310 Minimum Height Trees (M) | union find / topological sort |
+| 12/7 (一) | [ ] 721 Accounts Merge (M) · [x] 207 Course Schedule (M) · [ ] 310 Minimum Height Trees (M) | union find / topological sort |
 | 12/8 (二) | [ ] 973 K Closest Points (M) · [ ] 621 Task Scheduler (M) · [ ] 252 Meeting Rooms 🔒 (E) | heap / intervals |
 | 12/9 (三) | [ ] 57 Insert Interval (M) · [ ] 56 Merge Intervals (M) · [ ] 67 Add Binary (E) · [ ] 13 Roman to Integer (E) | intervals / simulation |
 | 12/10 (四) | [ ] 54 Spiral Matrix (M) · [ ] 8 String to Integer (atoi) (M) · [x] 78 Subsets (M) | simulation / backtracking |
@@ -93,7 +93,7 @@ mock 那天新題照排，但可以少做一題。
 
 | 日期 | 題目 | Technique |
 |---|---|---|
-| 12/21 (一) | [x] 200 Number of Islands (M) · [x] 994 Rotting Oranges (M) · [ ] 207 Course Schedule (M) · [ ] 56 Merge Intervals (M) · [ ] 973 K Closest Points (M) | graph DFS/BFS / multi-source BFS / topological sort / intervals / heap |
+| 12/21 (一) | [x] 200 Number of Islands (M) · [x] 994 Rotting Oranges (M) · [x] 207 Course Schedule (M) · [ ] 56 Merge Intervals (M) · [ ] 973 K Closest Points (M) | graph DFS/BFS / multi-source BFS / topological sort / intervals / heap |
 | 12/22 (二) | [x] 70 Climbing Stairs (E) · [x] 198 House Robber (M) · [x] 322 Coin Change (M) · [x] 78 Subsets (M) · [ ] 146 LRU Cache 重寫 (M) | DP / backtracking / 從空白重寫 |
 | **12/23 (三)** | 🎯 **面試** | |
 

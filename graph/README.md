@@ -79,3 +79,4 @@ Tree 只會往下走，不會繞回來；**graph 會繞回來**（A 的鄰居是
 | 733 | [Flood Fill](https://leetcode.com/problems/flood-fill/) | Easy | DFS / BFS | [0733-flood-fill.py](0733-flood-fill.py) |
 | 200 | [Number of Islands](https://leetcode.com/problems/number-of-islands/) | Medium | DFS / BFS（數連通塊，碰到就沉掉整座島） | [0200-number-of-islands.py](0200-number-of-islands.py) |
 | 994 | [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | Medium | multi-source BFS（所有爛橘子一起當起點，一層 = 一分鐘） | [0994-rotting-oranges.py](0994-rotting-oranges.py) |
+| 207 | [Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium | topological sort（Kahn's BFS：indegree 0 的先修，修完把解鎖的課 indegree − 1） | [0207-course-schedule.py](0207-course-schedule.py) |

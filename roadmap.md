@@ -104,7 +104,7 @@
 | 542 | 01 Matrix（multi-source BFS） | M | `graph/` | |
 | 1730 | Shortest Path to Get Food 🔒 | M | `graph/` | |
 | 721 | Accounts Merge（union find） | M | `graph/` | |
-| 207 | Course Schedule（topological sort） | M | `graph/` | |
+| 207 | Course Schedule（topological sort） | M | `graph/` | ✅ |
 | 310 | Minimum Height Trees（topological sort） | M | `graph/` | |
 
 ## 11. Heap / top K
