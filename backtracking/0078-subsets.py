@@ -78,12 +78,12 @@ class Solution:
 
 # ---------- Approach 3: Best — backtracking template (for loop) ----------
 class Solution:
-    def subsets(self, nums: List[int]) -> List[List[int]]:
+    def subsets(self, nums: List[int]) -> List[List[int]]:  # nums = 題目給的那排數字（Python list），例如 [1, 2, 3]；互動頁面裡的珍珠、椰果、布丁就是 nums 裡的三個東西
         result = []
         path = []
 
         def backtrack(start):  # start = 下一個數字只能從 index start 開始挑（只往右挑 → 不會重複）
-            result.append(path[:])  # 每走到一個節點，path 就是一個合法的 subset → 記下複製品
+            result.append(path[:])  # path[:] = 把 path 從頭到尾切一段 = 複製一份新的 list；直接存 path 的話，存的是「同一個 list」，之後 pop 會連 result 裡的一起改掉
             for i in range(start, len(nums)):
                 path.append(nums[i])  # 選：把 nums[i] 放進 path
                 backtrack(i + 1)  # 遞迴：下一個只能從 i 的右邊挑
