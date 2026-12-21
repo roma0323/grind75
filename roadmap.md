@@ -97,7 +97,7 @@
 | # | Problem | Diff | Folder | |
 |---|---|---|---|---|
 | 733 | Flood Fill | E | `graph/` | ✅ |
-| 200 | Number of Islands | M | `graph/` | |
+| 200 | Number of Islands | M | `graph/` | ✅ |
 | 133 | Clone Graph | M | `graph/` | |
 | 417 | Pacific Atlantic Water Flow | M | `graph/` | |
 | 994 | Rotting Oranges（multi-source BFS） | M | `graph/` | |
