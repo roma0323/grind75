@@ -75,20 +75,20 @@ class Solution:
         rows, cols = len(grid), len(grid[0])
         count = 0
 
-        for r in range(rows):
+        for r in range(rows):  # r = row（第幾列，往下數）；c = column（第幾行，往右數）；(r, c) 就是一格的座標
             for c in range(cols):
                 if grid[r][c] != "1":  # 海，或是已經被沉掉的陸地 → 跳過
                     continue
                 count += 1  # 碰到一塊還沒走過的陸地 = 新的一座島
-                grid[r][c] = "0"
-                queue = deque([(r, c)])
-                while queue:
-                    cr, cc = queue.popleft()
-                    for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-                        nr, nc = cr + dr, cc + dc
-                        if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == "1":
+                grid[r][c] = "0"  # 起點先沉掉（變成海），之後不會再被數到
+                queue = deque([(r, c)])  # deque = 排隊用的 list（兩頭都能快速進出）；一開始隊伍裡只排了起點這一格 (r, c)
+                while queue:  # 隊伍裡還有人在排 → 繼續；空了 = 這座島的格子都處理完了
+                    cr, cc = queue.popleft()  # 從隊伍「最前面」叫一格出來；cr, cc = current row, current column（現在處理的這格）
+                    for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):  # dr, dc = 往哪個方向移：(-1,0) 上、(1,0) 下、(0,-1) 左、(0,1) 右
+                        nr, nc = cr + dr, cc + dc  # nr, nc = new row, new column = 鄰居那格的座標
+                        if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == "1":  # 鄰居沒有超出地圖（先檢查才能讀 grid）而且是陸地
                             grid[nr][nc] = "0"  # 進 queue 時就沉掉，不然同一格會被不同鄰居重複加入
-                            queue.append((nr, nc))
+                            queue.append((nr, nc))  # 把鄰居排到隊伍「最後面」，等一下輪到它時再看它的鄰居
         return count
 
 
