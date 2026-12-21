@@ -29,8 +29,28 @@ grind75/
 ├── tree/
 ├── trie/
 ├── graph/
-└── heap/                  ← 之後做到再建
+└── heap/
 ```
+
+## 主題速覽：每個 technique 的說明在哪個 README
+
+| 主題 | 一句話 | 看哪裡 |
+|---|---|---|
+| Hashmap lookup / counting | O(1) 查「看過沒、出現幾次」 | [`hashmap/`](hashmap/README.md) |
+| Sliding window | 一段連續區間，右邊進、左邊出 | [`hashmap/`](hashmap/README.md) |
+| One pass / prefix / greedy | 掃一次，順便記「到目前為止」的值 | [`array/`](array/README.md#one-pass--prefix--greedy) |
+| Two pointers | 兩個 index 一起移動，O(n²) → O(n) | [`array/`](array/README.md#two-pointers) |
+| Binary search | 已排序 / 有單調性，每次砍半 | [`array/`](array/README.md#binary-search) |
+| Intervals | 先照 start 排序，再跟前一段比 | [`array/`](array/README.md#intervals) |
+| Simulation | 照題意一步一步做，小心邊界 | [`array/`](array/README.md#simulation) |
+| Backtracking | 列出所有組合：選 → 遞迴 → 撤銷 | [`array/`](array/README.md#backtracking) |
+| DP | 小問題的答案存起來，組出大問題 | [`array/`](array/README.md#dpdynamic-programming) |
+| Stack | 後進先出：配對、monotonic stack | [`stack/`](stack/README.md) |
+| Linked list | dummy node、快慢指標、反轉 | [`linked-list/`](linked-list/README.md) |
+| Tree | DFS 遞迴、BFS 一層一層、BST 大小關係 | [`tree/`](tree/README.md) |
+| Trie | 字元樹，查前綴 | [`trie/`](trie/README.md) |
+| Graph / grid | DFS / BFS、multi-source BFS、topological sort、union find | [`graph/`](graph/README.md) |
+| Heap | 隨時拿最小 / 最大，top K | [`heap/`](heap/README.md) |
 
 Each problem `.py` file starts with the LeetCode problem + editorial links and holds two approaches, added at different times:
 
