@@ -62,7 +62,7 @@ mock 那天新題照排，但可以少做一題。
 | 12/2 (三) | [x] 230 Kth Smallest in a BST (M) · [x] 236 LCA of a Binary Tree (M) · [x] 105 Construct from Preorder & Inorder (M) | inorder / DFS / build |
 | 12/3 (四) | [x] 208 Implement Trie (M) · [x] 211 Add and Search Words (M) · [x] 733 Flood Fill (E) | trie / graph DFS |
 | 12/4 (五) | [x] 200 Number of Islands (M) · [ ] 133 Clone Graph (M) · [ ] 417 Pacific Atlantic Water Flow (M) | graph DFS / BFS |
-| 12/5 (六) | [ ] 994 Rotting Oranges (M) · [ ] 542 01 Matrix (M) · [ ] 1730 Shortest Path to Get Food 🔒 (M) | multi-source BFS |
+| 12/5 (六) | [x] 994 Rotting Oranges (M) · [ ] 542 01 Matrix (M) · [ ] 1730 Shortest Path to Get Food 🔒 (M) | multi-source BFS |
 | 12/6 (日) | 🔁 **複習**：本週 Fail / hint 題，tree 題各用 recursive 和 iterative 寫一次 | |
 
 ## Week 4 · Graph → Heap → Intervals → Simulation → Backtracking
@@ -93,7 +93,7 @@ mock 那天新題照排，但可以少做一題。
 
 | 日期 | 題目 | Technique |
 |---|---|---|
-| 12/21 (一) | [x] 200 Number of Islands (M) · [ ] 994 Rotting Oranges (M) · [ ] 207 Course Schedule (M) · [ ] 56 Merge Intervals (M) · [ ] 973 K Closest Points (M) | graph DFS/BFS / multi-source BFS / topological sort / intervals / heap |
+| 12/21 (一) | [x] 200 Number of Islands (M) · [x] 994 Rotting Oranges (M) · [ ] 207 Course Schedule (M) · [ ] 56 Merge Intervals (M) · [ ] 973 K Closest Points (M) | graph DFS/BFS / multi-source BFS / topological sort / intervals / heap |
 | 12/22 (二) | [x] 70 Climbing Stairs (E) · [x] 198 House Robber (M) · [x] 322 Coin Change (M) · [x] 78 Subsets (M) · [ ] 146 LRU Cache 重寫 (M) | DP / backtracking / 從空白重寫 |
 | **12/23 (三)** | 🎯 **面試** | |
 

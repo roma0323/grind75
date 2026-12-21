@@ -100,7 +100,7 @@
 | 200 | Number of Islands | M | `graph/` | ✅ |
 | 133 | Clone Graph | M | `graph/` | |
 | 417 | Pacific Atlantic Water Flow | M | `graph/` | |
-| 994 | Rotting Oranges（multi-source BFS） | M | `graph/` | |
+| 994 | Rotting Oranges（multi-source BFS） | M | `graph/` | ✅ |
 | 542 | 01 Matrix（multi-source BFS） | M | `graph/` | |
 | 1730 | Shortest Path to Get Food 🔒 | M | `graph/` | |
 | 721 | Accounts Merge（union find） | M | `graph/` | |
