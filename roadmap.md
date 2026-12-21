@@ -2,7 +2,7 @@
 
 來源：[Grind 75](https://www.techinterviewhandbook.org/grind75/?hours=13&weeks=5&difficulty=Easy&difficulty=Medium)，設定為 5 weeks、13 hours/week、Easy + Medium，共 **80 題**（Easy 27、Medium 53）。
 
-- **資料夾** = 拿來解題的工具（資料結構）→ 想理解資料結構，看各資料夾的 `README.md`
+- **資料夾** = 拿來解題的工具（資料結構）；例外：`dp/`、`backtracking/` 是 technique 資料夾→ 想理解資料結構，看各資料夾的 `README.md`
 - **這份索引** = 照 technique 排 → 想按主題刷題，照下面的順序一段一段做
 
 同一個 technique 連續做完，再進下一個。全部刷完一輪之後，照 `log.md` 的 Next 日期混著複習。
@@ -131,33 +131,35 @@
 ## 14. Backtracking
 | # | Problem | Diff | Folder | |
 |---|---|---|---|---|
-| 78 | Subsets | M | `array/` | |
-| 46 | Permutations | M | `array/` | |
-| 39 | Combination Sum | M | `array/` | |
-| 17 | Letter Combinations of a Phone Number | M | `array/` | |
-| 79 | Word Search | M | `array/` | |
+| 78 | Subsets | M | `backtracking/` | |
+| 46 | Permutations | M | `backtracking/` | |
+| 39 | Combination Sum | M | `backtracking/` | |
+| 17 | Letter Combinations of a Phone Number | M | `backtracking/` | |
+| 79 | Word Search | M | `backtracking/` | |
 
 ## 15. Dynamic programming
 | # | Problem | Diff | Folder | |
 |---|---|---|---|---|
-| 70 | Climbing Stairs | E | `array/` | |
-| 198 | House Robber | M | `array/` | |
-| 62 | Unique Paths | M | `array/` | |
-| 322 | Coin Change | M | `array/` | |
-| 152 | Maximum Product Subarray | M | `array/` | |
-| 139 | Word Break | M | `array/` | |
-| 416 | Partition Equal Subset Sum | M | `array/` | |
-| 5 | Longest Palindromic Substring | M | `array/` | |
+| 70 | Climbing Stairs | E | `dp/` | |
+| 198 | House Robber | M | `dp/` | |
+| 62 | Unique Paths | M | `dp/` | |
+| 322 | Coin Change | M | `dp/` | |
+| 152 | Maximum Product Subarray | M | `dp/` | |
+| 139 | Word Break | M | `dp/` | |
+| 416 | Partition Equal Subset Sum | M | `dp/` | |
+| 5 | Longest Palindromic Substring | M | `dp/` | |
 
 ## 各資料夾題數
 
 | Folder | 題數 |
 |---|---|
-| `array/` | 32 |
+| `array/` | 19 |
 | `hashmap/` | 11 |
 | `tree/` | 11 |
 | `graph/` | 10 |
 | `stack/` | 6 |
 | `linked-list/` | 6 |
 | `trie/` | 2 |
+| `dp/` | 8 |
+| `backtracking/` | 5 |
 | `heap/` | 2 |

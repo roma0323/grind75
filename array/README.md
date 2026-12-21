@@ -1,7 +1,7 @@
 # Array（Python `list`）
 
 > 放在這裡的題目：**除了 array / index 之外，不需要別的工具**就能解。
-> input 是 string 也算（string 就是一排字元）。DP 的 dp table、backtracking 的 path 也都是 array。
+> input 是 string 也算（string 就是一排字元）。DP、Backtracking 雖然也只用 array，但另外開了 `dp/`、`backtracking/` 資料夾。
 
 ## 這是什麼
 
@@ -52,8 +52,8 @@ for i, p in enumerate(prices): ... # 同時要 index 和值
 | [Binary search](#binary-search) | 已排序、要求 O(log n)、答案有單調性 |
 | [Intervals](#intervals) | 區間合併 / 插入：先照起點 sort，再一個一個比 |
 | [Simulation](#simulation) | 照題意一步一步做，沒有特別套路（Spiral Matrix、atoi） |
-| [Backtracking](#backtracking) | 列出所有組合 / 排列 / 子集合：選 → 遞迴 → 撤銷 |
-| [DP（Dynamic Programming）](#dpdynamic-programming) | 大問題可以拆成重疊的小問題，用 dp array 記住小問題的答案 |
+| Backtracking → [`backtracking/`](../backtracking/README.md) | 列出所有組合 / 排列 / 子集合：選 → 遞迴 → 撤銷 |
+| DP → [`dp/`](../dp/README.md) | 大問題可以拆成重疊的小問題，用 dp array 記住小問題的答案 |
 
 ## One pass / prefix / greedy
 
@@ -183,122 +183,6 @@ for start, end in intervals[1:]:
 - atoi：前導空白、`+` / `-`、遇到非數字就停、超過 32-bit 要夾在 `[-2^31, 2^31 - 1]`
 
 **這 80 題裡的**：67 Add Binary · 13 Roman to Integer（用 hashmap 存字母對應的值，放在 `hashmap/`）· 54 Spiral Matrix · 8 String to Integer (atoi)
-
-## Backtracking
-
-要「**列出所有**」組合 / 排列 / 子集合時用。想成走一棵決策樹：每一層做一個選擇，走到底就記錄答案，然後**撤銷**剛剛的選擇，回頭試下一個。
-
-```
-Subsets of [1,2,3]：每個數「拿或不拿」
-                    []
-           拿1 /          \ 不拿1
-            [1]            []
-         /     \        /    \
-      [1,2]    [1]     [2]    []
-      /  \    /  \    / \    / \
- [1,2,3][1,2][1,3][1][2,3][2][3] []   ← 葉子 = 2³ = 8 個答案
-```
-
-### 模板：選 → 遞迴 → 撤銷
-
-> 上圖是「拿 / 不拿」的想法；下面的模板是另一種常見寫法（for 迴圈挑下一個要拿誰），產生的答案一樣。
-
-```python
-result = []
-path = []
-
-def backtrack(start):
-    result.append(path[:])          # 記錄答案（要複製！path 之後還會被改）
-    for i in range(start, len(nums)):
-        path.append(nums[i])        # 選
-        backtrack(i + 1)            # 遞迴：往下一層
-        path.pop()                  # 撤銷：回到選之前的樣子
-
-backtrack(0)
-return result
-```
-
-### 三種題型差在哪
-
-| 題型 | 下一層從哪開始 | 什麼時候記錄答案 | 例題 |
-|---|---|---|---|
-| 子集合 Subsets | `i + 1`（不回頭，避免重複） | 每個節點都記 | 78 Subsets |
-| 組合 Combination | `i + 1`；**可重複用**同一個數就傳 `i` | 湊到目標時才記 | 39 Combination Sum（傳 `i`） |
-| 排列 Permutation | 每次都從 0 開始，用 `used` 跳過已選的 | `len(path) == len(nums)` 才記 | 46 Permutations |
-
-**複雜度**：通常是指數級（子集合 O(2ⁿ · n)、排列 O(n! · n)）。這是正常的，因為答案本身就有那麼多個。
-
-**常見陷阱**
-- `result.append(path)` 沒複製 → 最後全部變成同一個空 list；要寫 `path[:]` 或 `list(path)`
-- 忘了 `pop()` 撤銷 → path 越來越長
-- 剪枝（pruning）：Combination Sum 先 sort，`total > target` 就 `break`，不用再試更大的數
-- Word Search 是在 grid 上 backtrack：走過的格子先改成 `#`，遞迴完再改回來
-
-**這 80 題裡的**：78 Subsets · 46 Permutations · 39 Combination Sum · 17 Letter Combinations of a Phone Number（每一層 = 一個數字，選它對應的一個字母）· 79 Word Search（grid + backtrack）
-
-## DP（Dynamic Programming）
-
-一句話：**大問題的答案可以用小問題的答案組出來，而且小問題會被重複問很多次 → 算一次就存起來。**
-
-用 Climbing Stairs 看：爬到第 n 階的方法數 = 從 n-1 階跨 1 步 + 從 n-2 階跨 2 步。
-
-```
-f(5) = f(4) + f(3)
-       f(4) = f(3) + f(2)     ← f(3) 被算了兩次
-              ...
-純遞迴：O(2ⁿ)，一直重算
-存起來：每個 f(i) 只算一次 → O(n)
-```
-
-### 解 DP 的四步（面試時照這個講）
-
-1. **定義狀態**：`dp[i]` 代表什麼？（例：「爬到第 i 階的方法數」「搶到第 i 間為止最多拿多少」）
-2. **轉移式**：`dp[i]` 怎麼用前面的算出來？（例：`dp[i] = dp[i-1] + dp[i-2]`）
-3. **起始值**：最小的情況直接給答案（`dp[0]`、`dp[1]`）
-4. **答案在哪**：`dp[n]`？`max(dp)`？
-
-### 兩種寫法
-
-```python
-# Top-down：遞迴 + memo（從大問題往下拆，比較好想）
-from functools import cache
-@cache
-def f(i):
-    if i <= 1:
-        return 1
-    return f(i - 1) + f(i - 2)
-
-# Bottom-up：填表（從小問題往上算，沒有遞迴深度問題）
-dp = [0] * (n + 1)
-dp[0] = dp[1] = 1
-for i in range(2, n + 1):
-    dp[i] = dp[i - 1] + dp[i - 2]
-return dp[n]
-```
-
-> 如果 `dp[i]` 只用到前一兩格，可以只留兩個變數 → O(1) space（面試加分的 follow-up）。
-
-### 這 80 題的 DP 分類
-
-| 類型 | 狀態長怎樣 | 例題 |
-|---|---|---|
-| 1D：看前一兩格 | `dp[i]` 只靠 `dp[i-1]`、`dp[i-2]` | 70 Climbing Stairs · 198 House Robber（`dp[i] = max(dp[i-1], dp[i-2] + nums[i])`） |
-| 1D：看前面很多格 | `dp[i]` 要試所有選擇 | 322 Coin Change（`dp[a] = min(dp[a - coin] + 1)`）· 139 Word Break（`dp[i]` = 前 i 個字能不能切） |
-| 2D grid | `dp[r][c]` 從上面和左邊來 | 62 Unique Paths（`dp[r][c] = dp[r-1][c] + dp[r][c-1]`） |
-| 背包（選或不選） | `dp[s]` = 能不能湊出總和 s | 416 Partition Equal Subset Sum（湊出 `total / 2`） |
-| 同時記最大和最小 | 負負得正 → 兩個都要記 | 152 Maximum Product Subarray |
-| 從中間往外擴 | 每個中心往兩邊擴 | 5 Longest Palindromic Substring |
-
-**什麼時候想到它**
-- 問「**有幾種方法**」「**最少 / 最多**」「**能不能**」
-- 每一步有幾個選擇，而且選了之後剩下的問題跟原題長得一樣（只是比較小）
-- 暴力遞迴寫得出來，但會重算 → 加 memo 就是 DP
-
-**常見陷阱**
-- `dp` 長度：通常要 `n + 1`（多一格放「0 個」的情況）
-- 起始值放錯（Coin Change：`dp[0] = 0`，其他設成 `inf`，最後還是 `inf` → 回傳 -1）
-- 0/1 背包（每個只能用一次）bottom-up 時要**從大到小**跑，不然同一個數會被用兩次
-- 先講 brute force 遞迴（指數級）→ 再加 memo → 再改成填表，這個順序面試官最愛聽
 
 ---
 

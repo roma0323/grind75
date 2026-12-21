@@ -2,7 +2,8 @@
 
 - Reply to Roma in 繁體中文, concise; keep technical terms in English.
 - Folders are by data structure only, at the repo root: the **tool used to solve** the problem, not the input
-  (e.g. Valid Parentheses → `stack/`, Two Sum → `hashmap/`; no special tool → `array/`). No technique folders.
+  (e.g. Valid Parentheses → `stack/`, Two Sum → `hashmap/`; no special tool → `array/`). No technique folders,
+  except `dp/` and `backtracking/` (Roma, 2026-12-21: DP / backtracking problems go there, not `array/`).
   Each folder `README.md`: the data structure + its common techniques + a problem table with a Technique column; update the table when adding a problem.
 - Technique goes in the README table and the docstring's 2nd line: `#N Title · Difficulty · Folder DS · Technique: x`.
 - `roadmap.md` is the technique index of all 80 problems (with folder); tick ✅ when a problem file is added.
