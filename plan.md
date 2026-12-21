@@ -1,4 +1,4 @@
-# 刷題計畫：11/17 → 12/18 面試
+# 刷題計畫：11/17 → 12/23 面試
 
 - **新題日**：25 天，每天 3–4 題，照 [`roadmap.md`](roadmap.md) 的 technique 順序排
 - **週日**：複習 + 補進度，不排新題
@@ -85,7 +85,17 @@ mock 那天新題照排，但可以少做一題。
 | 12/15 (二) | [ ] 139 Word Break (M) · [ ] 416 Partition Equal Subset Sum (M) · [ ] 5 Longest Palindromic Substring (M) | DP |
 | 12/16 (三) | 🔁 **總複習 1**：`log.md` 裡所有 Fail / hint 的題目重寫；每個 technique 挑 1 題，從空白寫到 AC | |
 | 12/17 (四) | 🔁 **總複習 2**：下午雙人 mock（兩回合都是你）；複習各資料夾 README 的「常見陷阱」；早點睡 | |
-| **12/18 (五)** | 🎯 **面試** | |
+| 12/18 (五) | （原訂面試日，實際面試改到 12/23，這天當緩衝） | |
+
+## Week 6 · 衝刺：每個沒碰過的 technique 挑代表題，自己從空白寫
+
+剩下的題目寫不完，所以只挑代表題。每題計時 25 分鐘，用英文照面試流程講出來。
+
+| 日期 | 題目 | Technique |
+|---|---|---|
+| 12/21 (一) | [ ] 200 Number of Islands (M) · [ ] 994 Rotting Oranges (M) · [ ] 207 Course Schedule (M) · [ ] 56 Merge Intervals (M) · [ ] 973 K Closest Points (M) | graph DFS/BFS / multi-source BFS / topological sort / intervals / heap |
+| 12/22 (二) | [ ] 70 Climbing Stairs (E) · [ ] 198 House Robber (M) · [ ] 322 Coin Change (M) · [ ] 78 Subsets (M) · [ ] 146 LRU Cache 重寫 (M) | DP / backtracking / 從空白重寫 |
+| **12/23 (三)** | 🎯 **面試** | |
 
 ---
 

@@ -20,7 +20,7 @@
 
 ## Context
 
-- Roma: Google Taiwan SWE Intern interview on **2026-12-18** (2 coding rounds × 45 min, shared doc, no running code, English or Chinese).
+- Roma: Google Taiwan SWE Intern interview on **2026-12-23** (2 coding rounds × 45 min, shared doc, no running code, English or Chinese).
 - Day-by-day schedule: `plan.md`. Technique index: `roadmap.md`. Attempt history + spaced repetition: `log.md`.
 - Every Thursday 14:00–16:10: pair mock interview with a classmate (dates/topics in `plan.md`). Never guess or predict
   the mock problems, and never look at the classmate's material unless Roma pastes it.
