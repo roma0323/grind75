@@ -73,7 +73,7 @@ class Solution:
                 if grid[r][c] == 2:
                     queue.append((r, c))  # 所有爛橘子都是起點，一開始全部放進 queue（multi-source）
                 elif grid[r][c] == 1:
-                    fresh += 1  # 先數有幾顆新鮮的，最後看有沒有剩
+                    fresh += 1  # 先數有幾顆新鮮的；用途：① 全部爛完就立刻停，不會多算一分鐘 ② 最後不用再掃一次 grid 就知道要不要回 -1。不數也可以（見最下面 follow-up）
 
         minutes = 0
         while queue and fresh > 0:  # fresh == 0 就停，不然最後會多算一分鐘
@@ -168,5 +168,11 @@ class Solution:
 #     and I'd have to take the minimum time per cell. Multi-source does it in one pass."
 # Q: "What if you can't modify the grid?"
 #    "Keep a visited set of (r, c) for rotted cells."
+# Q: "Do you need the fresh counter?"
+#    "No. I could run BFS until the queue is empty, only add a minute when a level actually rots
+#     something, then scan the grid once more for any 1 to decide minus one. Same O of m·n.
+#     The counter just lets me stop exactly when the last orange rots and skip the final scan."
+#    （不數 fresh 的寫法：每層用 rotted = False 記這一分鐘有沒有傳染到；有才 minutes += 1；
+#      queue 空了再掃一次 grid，還有 1 → -1。）
 # Q: "Return the time each orange rots?"
 #    "Store the level in a separate dist grid when I enqueue each cell." (same idea as #542 01 Matrix)
